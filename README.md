@@ -42,6 +42,35 @@ The `preinstall` script runs `npm install` inside the `gap/` submodule first, th
 | `npm run test:ios` | Run all Maestro flows against the connected iOS simulator |
 | `npm run test:e2e` | Playwright PWA tests |
 
+## OpenSpec
+
+Behavioural specifications live under `openspec/`. The `@fission-ai/openspec` CLI is installed as a dev dependency; invoke it via `npx`:
+
+```bash
+npx openspec list                              # list active changes
+npx openspec validate <change-id>              # validate a change
+npx openspec show <change-id>                  # display a change
+```
+
+### Using OpenSpec with Claude Code
+
+Claude Code picks OpenSpec up automatically when the CLI is available. Four slash commands are available for the typical workflow:
+
+| Command | Purpose |
+|---|---|
+| `/opsx:explore <topic>` | Thinking-partner mode. Claude reads code and discusses ideas but won't implement. |
+| `/opsx:propose <description>` | Drafts a full change — proposal, design, spec deltas, tasks — in one go. |
+| `/opsx:apply` | Works through `tasks.md` of an in-flight change, editing real code. |
+| `/opsx:archive <change-id>` | Promotes a completed change's specs to `openspec/specs/` as the new baseline. |
+
+Claude treats spec files as authoritative context:
+- `openspec/specs/<capability>/spec.md` is the contract it checks behaviour against.
+- `openspec/changes/<change-id>/` is the working draft for an in-flight change.
+
+### This repo's in-flight change
+
+`document-5fish-capacitor-poc` is a **retroactive** documentation of the POC. Archiving it would make its six capability specs (`5fish-capacitor-shell`, `5fish-offline-search`, etc.) the baseline that every future change modifies. Hold off archiving until a human has reviewed the specs against real behaviour — don't let an AI archive it unilaterally.
+
 ## Notes
 
 - The `gap/` submodule currently points at the `feature-capacitor-test` branch of `grn-application-platform/framework`. Move to `dev` once the Capacitor-support changes there are merged.
