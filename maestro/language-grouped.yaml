@@ -1,0 +1,31 @@
+appId: net.globalrecordings.fivefish.dev
+name: Language page shows programs grouped by type
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Navigate to Africa > a country > a language
+- tapOn: "Africa"
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- takeScreenshot: screenshots/20-africa-countries
+
+# Tap on a country (Ghana has GRN content)
+- scroll
+- runFlow:
+    when:
+      visible: "Ghana"
+    commands:
+      - tapOn: "Ghana"
+      - waitForAnimationToEnd:
+          timeout: 8000
+      - takeScreenshot: screenshots/21-ghana-languages
+
+      # Tap on first language visible
+      - scroll
+      - takeScreenshot: screenshots/22-ghana-languages-scrolled

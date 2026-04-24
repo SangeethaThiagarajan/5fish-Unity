@@ -1,0 +1,46 @@
+appId: net.globalrecordings.fivefish.dev
+name: More page shows all menu items with GRN branding
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Navigate to More page
+- tapOn: "More"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/10-more-page
+
+# Verify all menu items
+- assertVisible: "Downloads"
+- assertVisible: "Share app"
+- assertVisible: "Settings"
+- assertVisible: "Help"
+- assertVisible: "Contact us"
+- assertVisible: "Send feedback"
+- assertVisible: "About 5fish"
+
+- takeScreenshot: screenshots/11-more-page-items
+
+# Navigate to Help
+- tapOn: "Help"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/12-help-page
+
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# Navigate to Contact
+- tapOn: "Contact us"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- assertVisible: "Contact Us"
+- takeScreenshot: screenshots/13-contact-page

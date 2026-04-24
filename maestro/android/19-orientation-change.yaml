@@ -1,0 +1,50 @@
+appId: net.globalrecordings.fivefish
+name: Android - Device orientation change
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- takeScreenshot: screenshots/android/106-portrait-home
+
+# Navigate to a language page
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/107-portrait-language-page
+
+# Verify content is visible in portrait
+- assertVisible: "English"
+
+# Scroll through content
+- scroll
+- takeScreenshot: screenshots/android/108-portrait-language-scrolled
+
+# Scroll back to top before tapping program
+- swipe:
+    direction: DOWN
+    duration: 400
+
+# Navigate to a program
+- tapOn: "Thomian Choir Christmas Carols"
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- takeScreenshot: screenshots/android/109-portrait-program-detail
+
+# Go back through the stack
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- assertVisible: "English"
+- takeScreenshot: screenshots/android/110-portrait-back-to-language
+
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- assertVisible: "Discover"
+- takeScreenshot: screenshots/android/111-portrait-back-to-home

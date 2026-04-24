@@ -1,0 +1,67 @@
+appId: net.globalrecordings.fivefish.dev
+name: DBL Bible - Luganda bible loads with books and chapters
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Navigate to Discover tab
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Search for Luganda language
+- tapOn: "Search"
+- inputText: "Luganda"
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- takeScreenshot: screenshots/bible-dbl-01-search
+
+# Tap on the Languages filter chip to dismiss keyboard, then tap Ganda
+- tapOn: "Languages (1)"
+- tapOn: "Ganda"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/bible-dbl-02-language-page
+
+# Wait for enrichment (Bible section loads asynchronously from DBP + DBL APIs)
+- extendedWaitUntil:
+    timeout: 30000
+    visible: "Scripture"
+    optional: true
+
+# Scroll down to find Scripture/Bible section
+- scrollUntilVisible:
+    element: "Scripture / Bible"
+    direction: DOWN
+    timeout: 20000
+    speed: 20
+
+- takeScreenshot: screenshots/bible-dbl-03-scripture-section
+
+# Scroll a bit more to make the bible entry fully visible and tappable
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/bible-dbl-03b-bibles-visible
+
+# Tap on the last bible entry (DBL - Luganda Bible 1968 Edition)
+- tapOn:
+    point: "50%,85%"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/bible-dbl-04-bible-reader
+
+# Wait for the bible reader to load filesets and chapters
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- takeScreenshot: screenshots/bible-dbl-05-verse-text

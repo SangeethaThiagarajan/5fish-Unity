@@ -1,0 +1,41 @@
+appId: net.globalrecordings.fivefish.dev
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Navigate to About page via More menu
+- tapOn:
+    text: "More"
+- assertVisible:
+    text: "About 5fish"
+- tapOn:
+    text: "About 5fish"
+
+# Verify About page content
+- assertVisible:
+    text: "5fish"
+- assertVisible:
+    text: "Version"
+- assertVisible:
+    text: "Platform"
+- assertVisible:
+    text: "API Status"
+- assertVisible:
+    text: "GRN GraphQL"
+- assertVisible:
+    text: "Arclight (Jesus Film)"
+- assertVisible:
+    text: "Network"
+# Scroll down to Copy diagnostics button and tap it
+- scroll
+- assertVisible:
+    text: "Copy diagnostics"
+- tapOn:
+    text: "Copy diagnostics"
+
+# Go back via navigation
+- back

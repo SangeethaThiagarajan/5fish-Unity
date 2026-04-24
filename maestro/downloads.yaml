@@ -1,0 +1,25 @@
+appId: net.globalrecordings.fivefish.dev
+name: Downloads page shows empty state
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Open More menu
+- tapOn:
+    text: "More"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# Navigate to Downloads
+- tapOn: "Downloads"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Verify downloads page loaded (empty state)
+- assertVisible: "No downloads"
+
+- takeScreenshot: screenshots/downloads-empty

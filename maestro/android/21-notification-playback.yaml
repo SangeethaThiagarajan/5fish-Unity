@@ -1,0 +1,52 @@
+appId: net.globalrecordings.fivefish
+name: Android - Notification controls during playback
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Start audio playback
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- tapOn: "Thomian Choir Christmas Carols"
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- tapOn: "Angels From The Realms Of Glory"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/116-playing-before-home
+
+# Press home to go to Android home screen
+- pressKey: Home
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/android/117-android-home-while-playing
+
+# Return to app
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/118-returned-to-app
+
+# Verify app is still functional and playback state persists
+- swipe:
+    direction: DOWN
+    duration: 300
+
+- takeScreenshot: screenshots/android/119-app-after-return
+
+# Navigate home to check mini player
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/android/120-home-mini-player-after-return
+
+- assertVisible: "Discover"

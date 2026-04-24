@@ -1,0 +1,118 @@
+appId: net.globalrecordings.fivefish
+name: Android - About, Help (FAQ + tutorial), Contact, Send Feedback
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- tapOn:
+    text: "More"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/android/72-more-menu-full
+
+# About
+- tapOn:
+    text: "About"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/73-about-top
+
+- scroll
+- takeScreenshot: screenshots/android/74-about-diagnostics
+
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 1000
+
+# Help
+- tapOn:
+    text: "More"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- tapOn:
+    text: "Help"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/75-help-hub
+
+- runFlow:
+    when:
+      visible: "FAQ"
+    commands:
+      - tapOn: "FAQ"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: screenshots/android/76-help-faq-list
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+- runFlow:
+    when:
+      visible: "Tutorial"
+    commands:
+      - tapOn: "Tutorial"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: screenshots/android/77-tutorial-slide-1
+      - swipe:
+          direction: LEFT
+          duration: 400
+      - waitForAnimationToEnd:
+          timeout: 500
+      - takeScreenshot: screenshots/android/78-tutorial-slide-2
+      - swipe:
+          direction: LEFT
+          duration: 400
+      - waitForAnimationToEnd:
+          timeout: 500
+      - takeScreenshot: screenshots/android/79-tutorial-slide-3
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 1000
+
+# Contact
+- tapOn:
+    text: "More"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- runFlow:
+    when:
+      visible: "Contact"
+    commands:
+      - tapOn: "Contact"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: screenshots/android/80-contact-regional-offices
+      - scroll
+      - takeScreenshot: screenshots/android/81-contact-scrolled
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+# Send Feedback
+- tapOn:
+    text: "More"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- runFlow:
+    when:
+      visible: "Send Feedback"
+    commands:
+      - tapOn: "Send Feedback"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: screenshots/android/82-send-feedback-form
+      - pressKey: Back

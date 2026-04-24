@@ -1,0 +1,87 @@
+appId: net.globalrecordings.fivefish.dev
+name: Mini-player stays visible while navigating between tabs
+---
+
+# Covers 5fish-audio-playback REQ 2 (persistent mini-player):
+# Start playback, navigate across Discover / My Library / More, and assert
+# the mini-player remains visible on each screen. The mini-player renders
+# the program name in a subtitle line — asserting the program name is
+# visible on non-program screens confirms the bar is still painted.
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Navigate to the Good News Swahili program — stable target used by other tests
+- tapOn: "Search"
+- inputText: "Good News Swahili"
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- tapOn: "Good News"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Wait for the program's tracks to load (GraphQL round-trip).
+# "Download All" is the accessibility label on the download button in the
+# header row that only renders after tracks are loaded, so it's a reliable
+# signal the page has fully populated.
+- extendedWaitUntil:
+    visible: "Download All"
+    timeout: 30000
+
+- takeScreenshot: screenshots/mini-01-program-loaded
+
+# Tap on the first track row in the list to start playback. Tapping a
+# track card routes through onPlayTrack → useNowPlaying.playTrack, which
+# starts audio and publishes the now-playing state that drives the
+# mini-player. The track title contains parentheses; using the unique
+# "(Picture 1" substring is reliable because no other track starts with
+# Picture 1 in parentheses.
+- tapOn:
+    text: ".*Picture 1.*Beginning.*"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/mini-02-playback-started
+
+# At this point the mini-player should be visible. On the program page
+# the program title is already on screen, so an assertVisible of the
+# program name isn't diagnostic here — move off the page first, then
+# assert.
+
+# Navigate to My Library — the mini-player should remain
+- tapOn: "My Library"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/mini-03-library-with-player
+
+# "Good News" must still be on-screen, because it's in the mini-player's
+# subtitle even though we've left the program page.
+- assertVisible: "Good News"
+
+# Navigate to More — the mini-player should remain
+- tapOn: "More"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/mini-04-more-with-player
+
+- assertVisible: "Good News"
+
+# Navigate back to Discover — the mini-player should remain
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/mini-05-discover-with-player
+
+- assertVisible: "Good News"

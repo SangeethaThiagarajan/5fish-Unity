@@ -1,0 +1,26 @@
+appId: net.globalrecordings.fivefish.dev
+name: Tap region to navigate to location page
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Verify regions loaded
+- assertVisible: "Africa"
+
+- takeScreenshot: screenshots/regions
+
+# Tap on Africa region
+- tapOn: "Africa"
+
+# Wait for navigation to location page
+- waitForAnimationToEnd:
+    timeout: 8000
+
+# Should no longer be on the home page (regions list gone)
+- assertNotVisible: "Select a Region"
+
+- takeScreenshot: screenshots/location-africa

@@ -1,0 +1,46 @@
+appId: net.globalrecordings.fivefish.dev
+name: Route restore after app kill and relaunch
+---
+
+# Step 1: Fresh launch, navigate to Settings
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- tapOn: "More"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- tapOn: "Settings"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- assertVisible: "Settings"
+- takeScreenshot: screenshots/route-01-settings-page
+
+# Wait for route to be persisted via Capacitor Preferences
+- extendedWaitUntil:
+    timeout: 2000
+    visible: "NO_SUCH_ELEMENT_JUST_WAITING"
+    optional: true
+
+# Step 2: Kill the app completely
+- stopApp
+
+- extendedWaitUntil:
+    timeout: 2000
+    visible: "NO_SUCH_ELEMENT_JUST_WAITING"
+    optional: true
+
+# Step 3: Relaunch — should restore to Settings page
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/route-02-after-relaunch
+
+# Verify we're back on the settings page
+- assertVisible: "Settings"
+- takeScreenshot: screenshots/route-03-restored

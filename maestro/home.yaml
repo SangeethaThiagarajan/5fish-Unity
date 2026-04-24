@@ -1,0 +1,25 @@
+appId: net.globalrecordings.fivefish.dev
+name: Home page loads and displays content
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Verify the search input is visible
+- assertVisible: "Search"
+
+# Verify region selector is visible
+- assertVisible: "Select a Region"
+
+# Verify some regions loaded
+- assertVisible: "Africa"
+- assertVisible: "Asia"
+
+# Verify bottom navigation tabs
+- assertVisible: "Discover"
+- assertVisible: "My Library"
+
+- takeScreenshot: screenshots/home

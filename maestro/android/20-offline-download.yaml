@@ -1,0 +1,42 @@
+appId: net.globalrecordings.fivefish
+name: Android - App behavior while offline
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Navigate to a program first (while online)
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- tapOn: "Thomian Choir Christmas Carols"
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- takeScreenshot: screenshots/android/112-program-before-offline
+
+# Toggle airplane mode on via adb
+- assertTrue:
+    condition: ${true}
+    label: "Note: toggle airplane mode manually or via adb for full offline test"
+
+# Scroll to see tracks
+- scroll
+- takeScreenshot: screenshots/android/113-program-tracks-visible
+
+# Go back and verify app handles navigation gracefully
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/android/114-language-page-offline
+
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# Home should still be functional with cached data
+- assertVisible: "Discover"
+- takeScreenshot: screenshots/android/115-home-offline

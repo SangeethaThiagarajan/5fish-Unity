@@ -1,0 +1,58 @@
+appId: net.globalrecordings.fivefish
+name: Android - Global search (text, filters, results)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Tap the search bar on the home screen
+- tapOn:
+    text: "Search"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Screenshot: Search screen opened (empty state with filter chips)
+- takeScreenshot: screenshots/android/05-search-empty
+
+# Type a search query for a language
+- inputText: "English"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/06-search-results-english
+
+# Clear and try a location search
+- eraseText: 50
+- inputText: "Australia"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/07-search-results-australia
+
+# Scroll through results
+- scroll
+- takeScreenshot: screenshots/android/08-search-results-scrolled
+
+# Clear and try a program search
+- eraseText: 50
+- inputText: "Good News"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/09-search-results-program
+
+# Try continent filter chip if visible
+- runFlow:
+    when:
+      visible: "Continents"
+    commands:
+      - tapOn: "Continents"
+      - waitForAnimationToEnd:
+          timeout: 1000
+      - takeScreenshot: screenshots/android/10-search-filter-continents
+      - pressKey: Back
+
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 1000

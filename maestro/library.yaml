@@ -1,0 +1,29 @@
+appId: net.globalrecordings.fivefish.dev
+name: Library shows Programs and Languages tabs
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Navigate to My Library
+- tapOn: "My Library"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Verify new tabs
+- assertVisible: "Programs"
+- assertVisible: "Languages"
+
+- takeScreenshot: screenshots/50-library-programs
+
+# Tap Languages tab
+- tapOn: "Languages"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- assertVisible: "No pinned languages"
+
+- takeScreenshot: screenshots/52-library-languages

@@ -1,0 +1,58 @@
+appId: net.globalrecordings.fivefish.dev
+name: Help, Contact, and Feedback pages
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Ensure we start on home page
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Navigate to More menu
+- tapOn: "More"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Navigate to Help page
+- tapOn: "Help"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/120-help-page-faqs
+
+# Tap first FAQ to expand it (use point-based tap since FAQ text is in v-card)
+- tapOn:
+    point: "50%,30%"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/121-help-faq-expanded
+
+# Go back to More menu
+- tapOn: "BACK"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Navigate to Contact Us page
+- tapOn: "Contact Us"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/122-contact-page
+
+# Go back to More menu
+- tapOn: "BACK"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Navigate to Send feedback page
+- tapOn: "Send Feedback"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/123-feedback-page

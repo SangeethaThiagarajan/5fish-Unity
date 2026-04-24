@@ -1,0 +1,97 @@
+appId: net.globalrecordings.fivefish.dev
+name: Jesus Film navigation and video page
+---
+
+# Launch the app and wait for search indexes to load
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Ensure we start on home page
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Search for Swahili to find a language with Jesus Film content
+- tapOn: "Search"
+- inputText: "Swahili"
+- hideKeyboard
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/70-jesusfilm-search-swahili
+
+# Tap on first Swahili result to go to language page
+- tapOn:
+    point: "50%,30%"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/71-jesusfilm-language-page
+
+# Wait for enrichment to load including Jesus Film section (async via Arclight API)
+- waitForAnimationToEnd:
+    timeout: 20000
+
+- takeScreenshot: screenshots/72-jesusfilm-section-visible
+
+# Scroll down to find the Jesus Film section
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/73-jesusfilm-entries
+
+# Keep scrolling until Jesus Film section is visible
+- scrollUntilVisible:
+    element: "Jesus Film"
+    direction: DOWN
+    timeout: 15000
+
+- takeScreenshot: screenshots/73b-jesusfilm-section
+
+# Tap on a Jesus Film video entry
+- tapOn: "Jesus Film"
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/73c-jesusfilm-videos
+
+# Tap the first video entry below the Jesus Film heading
+- tapOn:
+    point: "50%,45%"
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- takeScreenshot: screenshots/74-jesusfilm-video-page
+
+# Scroll down to verify quality selector and subtitles
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/75-jesusfilm-quality-selector
+
+# Verify subtitle picker is visible
+- assertVisible: "Subtitles"
+
+# Open subtitle menu and select a language
+- tapOn: "OFF"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/76-jesusfilm-subtitle-menu
+
+# Tap a subtitle language near the top of the sorted list
+- tapOn: "Bulgarian"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# Verify the button label changed from "Off" to the selected language
+- assertVisible: "Subtitles"
+- assertVisible: "Bulgarian"
+
+- takeScreenshot: screenshots/77-jesusfilm-subtitle-enabled

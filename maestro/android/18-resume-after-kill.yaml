@@ -1,0 +1,45 @@
+appId: net.globalrecordings.fivefish
+name: Android - Resume after app stop/kill
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Navigate to a language page to create some state
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/102-before-kill-language-page
+
+# Start audio playback to create active state
+- tapOn: "Thomian Choir Christmas Carols"
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- tapOn: "Angels From The Realms Of Glory"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/103-before-kill-playing
+
+# Stop the app (Maestro built-in)
+- stopApp
+
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# Relaunch the app
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/android/104-after-kill-relaunched
+
+# Verify app is functional — bottom nav should be visible
+- assertVisible: "Discover"
+- assertVisible: "My Library"
+- assertVisible: "More"
+
+- takeScreenshot: screenshots/android/105-after-kill-home-ok

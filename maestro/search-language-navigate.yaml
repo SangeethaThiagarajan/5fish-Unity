@@ -1,0 +1,71 @@
+appId: net.globalrecordings.fivefish.dev
+name: Search for various content types and navigate to location
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# --- Test 1: Search for a language ---
+
+- tapOn: "Search"
+- inputText: "Spanish"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/160-search-spanish-results
+
+# Verify language results appear (filter chip should show "Languages")
+- assertVisible:
+    text: "Languages.*"
+
+- takeScreenshot: screenshots/161-search-spanish-language-filter
+
+# Clear the search
+- eraseText: 20
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/162-search-cleared
+
+# --- Test 2: Search for a country ---
+
+- tapOn: "Search"
+- inputText: "Ghana"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/163-search-ghana-results
+
+# Verify country/location results appear
+- assertVisible:
+    text: "Countries.*"
+
+- takeScreenshot: screenshots/164-search-ghana-country-filter
+
+# Tap on Ghana to navigate to location page
+- tapOn:
+    text: "Ghana"
+    index: 0
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- takeScreenshot: screenshots/165-search-ghana-location-page
+
+# Verify location page loaded — should show the location title and language list
+# The location page shows languages for that country via gap-list
+- extendedWaitUntil:
+    visible:
+      text: "Ghana"
+    timeout: 10000
+
+- takeScreenshot: screenshots/166-search-ghana-languages-loaded
+
+# Scroll to see more languages in Ghana
+- scroll
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/167-search-ghana-languages-scrolled

@@ -1,0 +1,79 @@
+appId: net.globalrecordings.fivefish
+name: Android - Browse countries (via home region chips and country search)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- takeScreenshot: screenshots/android/11-home-country-section
+
+# ── NORTH AMERICA REGION ──────────────────────────────────────────────────────
+- tapOn: "North America"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+# Screenshot: Countries in North America (Bermuda, Canada, Greenland, USA)
+- takeScreenshot: screenshots/android/12-countries-north-america
+
+- tapOn: "United States of America"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/13-languages-in-usa
+
+- scroll
+- takeScreenshot: screenshots/android/14-languages-in-usa-scrolled
+
+# Return home via bottom nav
+- swipe:
+    direction: DOWN
+    duration: 300
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# ── SEARCH FOR AFRICA VIA SEARCH BAR ─────────────────────────────────────────
+- tapOn: "Search languages, countries, and more"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- inputText: "Nigeria"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/15-search-nigeria
+
+# Tap Nigeria country result
+- tapOn: "Nigeria"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/16-languages-in-nigeria
+
+- scroll
+- takeScreenshot: screenshots/android/17-languages-in-nigeria-scrolled
+
+# Return home
+- swipe:
+    direction: DOWN
+    duration: 300
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# ── AUSTRALIA ────────────────────────────────────────────────────────────────
+- tapOn: "Australia"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/18-languages-australia
+
+- scroll
+- takeScreenshot: screenshots/android/19-languages-australia-scrolled
+
+# Return home
+- swipe:
+    direction: DOWN
+    duration: 300
+- tapOn: "Discover"

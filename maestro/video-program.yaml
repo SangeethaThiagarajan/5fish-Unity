@@ -1,0 +1,50 @@
+appId: net.globalrecordings.fivefish.dev
+name: Video program V66238 shows video player
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Navigate to Discover tab first
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Tap the search text field and type
+- tapOn: "Search"
+- inputText: "Thembi"
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/video-01-search-results
+
+# Dismiss keyboard by tapping the filter chip area
+- tapOn: "Programs (1)"
+
+# Tap on Thembi result via its subtitle (avoids matching the search input text)
+- tapOn: "Zulu"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/video-02-program-page
+
+# Wait for program data to load (3 sequential GraphQL queries for video programs)
+- extendedWaitUntil:
+    timeout: 30000
+    visible: "Watch Video"
+
+- takeScreenshot: screenshots/video-03-watch-video
+
+# Verify the Watch Video button is visible
+- assertVisible: "Watch Video"
+
+# Tap Watch Video to scroll to player and start playback
+- tapOn: "Watch Video"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/video-04-video-player

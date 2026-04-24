@@ -1,0 +1,82 @@
+appId: net.globalrecordings.fivefish
+name: Android - Settings page (all preference options)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- tapOn:
+    text: "More"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- tapOn:
+    text: "Settings"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/65-settings-top
+
+- scroll
+- takeScreenshot: screenshots/android/66-settings-middle
+
+- scroll
+- takeScreenshot: screenshots/android/67-settings-bottom
+
+# Scroll back to top
+- swipe:
+    direction: DOWN
+    duration: 600
+
+# UI Language
+- runFlow:
+    when:
+      visible: "Language"
+    commands:
+      - tapOn: "Language"
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - takeScreenshot: screenshots/android/68-settings-language-picker
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+# Audio Quality
+- runFlow:
+    when:
+      visible: "Audio quality"
+    commands:
+      - tapOn: "Audio quality"
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - takeScreenshot: screenshots/android/69-settings-audio-quality
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+# Download Networks
+- runFlow:
+    when:
+      visible: "Download networks"
+    commands:
+      - tapOn: "Download networks"
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - takeScreenshot: screenshots/android/70-settings-download-networks
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+# Storage Location
+- runFlow:
+    when:
+      visible: "Storage"
+    commands:
+      - tapOn: "Storage"
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - takeScreenshot: screenshots/android/71-settings-storage-location
+      - pressKey: Back
+
+- pressKey: Back

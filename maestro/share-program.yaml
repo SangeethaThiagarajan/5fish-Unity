@@ -1,0 +1,52 @@
+appId: net.globalrecordings.fivefish.dev
+name: Share program functionality via share button
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Ensure we start on home page
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Search for Swahili and navigate to language page
+- tapOn: "Search"
+- inputText: "Swahili"
+- hideKeyboard
+- waitForAnimationToEnd:
+    timeout: 5000
+
+# Tap on first Swahili result
+- tapOn:
+    point: "50%,30%"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Tap on the first program
+- tapOn:
+    point: "50%,55%"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/100-share-program-detail
+
+# Tap the share button (3rd icon in play/download/share row)
+# The icons are at roughly y=30% and share is the rightmost at ~38% x
+- tapOn:
+    point: "38%,30%"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/101-share-activated
+
+# If a native share sheet appeared, dismiss it
+- tapOn:
+    point: "50%,15%"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/102-share-dismissed

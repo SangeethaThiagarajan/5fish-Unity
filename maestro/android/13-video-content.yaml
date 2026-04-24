@@ -1,0 +1,63 @@
+appId: net.globalrecordings.fivefish
+name: Android - Video content (GRN video, Jesus Film)
+---
+
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Handle permissions dialog if it appears on fresh state
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+      - waitForAnimationToEnd:
+          timeout: 2000
+
+- tapOn: "Search languages, countries, and more"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- inputText: "Hindi"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/83-search-hindi
+
+- tapOn:
+    text: "Hindi"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/84-language-info-hindi-top
+
+- scroll
+- takeScreenshot: screenshots/android/85-language-info-hindi-programs
+
+- runFlow:
+    when:
+      visible: "Jesus Film"
+    commands:
+      - tapOn: "Jesus Film"
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - takeScreenshot: screenshots/android/86-jesus-film-detail
+      - scroll
+      - takeScreenshot: screenshots/android/87-jesus-film-formats
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+- runFlow:
+    when:
+      visible: "Video"
+    commands:
+      - tapOn: "Video"
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - takeScreenshot: screenshots/android/88-grn-video-detail
+      - pressKey: Back
+
+- pressKey: Back

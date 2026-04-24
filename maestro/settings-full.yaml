@@ -1,0 +1,26 @@
+appId: net.globalrecordings.fivefish.dev
+name: Settings page shows all options
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Navigate to More > Settings
+- tapOn: "More"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- tapOn: "Settings"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Verify settings content
+- assertVisible: "Audio Quality"
+- assertVisible: "Download over WiFi only"
+- assertVisible: "Clear cached data"
+- assertVisible: "Version"
+
+- takeScreenshot: screenshots/40-settings-page

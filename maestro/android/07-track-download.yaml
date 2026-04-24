@@ -1,0 +1,67 @@
+appId: net.globalrecordings.fivefish
+name: Android - Track download (single track, download all, progress indicator)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Navigate via home English chip
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+# Scroll down to find programs
+- scroll
+- scroll
+- scroll
+- takeScreenshot: screenshots/android/52-program-list-for-download
+
+# Tap first available program
+- runFlow:
+    when:
+      visible: "Words of Life"
+    commands:
+      - tapOn: "Words of Life"
+      - waitForAnimationToEnd:
+          timeout: 8000
+
+- runFlow:
+    when:
+      visible: "Good News"
+    commands:
+      - tapOn: "Good News"
+      - waitForAnimationToEnd:
+          timeout: 8000
+
+- takeScreenshot: screenshots/android/53-program-detail-before-download
+
+# Scroll to see the track list with download icons
+- scroll
+- takeScreenshot: screenshots/android/54-track-list-download-icons
+
+# Tap first track's download button (the down-arrow icon beside a track)
+# In the Android app, each track row has a play icon and a download icon
+- takeScreenshot: screenshots/android/55-track-row-before-download
+
+# The download icon is the secondary icon on each track row
+# Use scrollUntilVisible to find the download button
+- runFlow:
+    when:
+      visible: "Download"
+    commands:
+      - tapOn: "Download"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: screenshots/android/56-track-download-started
+      - waitForAnimationToEnd:
+          timeout: 20000
+      - takeScreenshot: screenshots/android/57-track-download-complete
+
+# Scroll back to top for Download All
+- swipe:
+    direction: DOWN
+    duration: 400
+- takeScreenshot: screenshots/android/58-program-header-download-all
+
+- pressKey: Back

@@ -1,0 +1,15 @@
+appId: net.globalrecordings.fivefish
+---
+- launchApp
+
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Verify home screen elements
+- assertVisible: "Discover"
+- assertVisible: "My Library"
+- assertVisible: "More"
+- assertVisible: "Languages"
+- assertVisible: "Countries"
+
+- takeScreenshot: screenshots/android-tests/home

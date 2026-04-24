@@ -1,0 +1,58 @@
+appId: net.globalrecordings.fivefish.dev
+name: Download a program track and verify in Downloads page
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Ensure we start on home page
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Search for Good News in Swahili and navigate to program page
+- tapOn: "Search"
+- inputText: "Good News Swahili"
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 8000
+
+# Tap on Good News program result
+- tapOn: "Good News"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/90-download-program-loaded
+
+# Tap the "Download All" button using its accessibility label
+- tapOn: "Download All"
+
+- takeScreenshot: screenshots/91-download-started
+
+# Wait for all downloads to complete — the spinner animations will keep
+# the screen "animating" until they finish (~12-15s for 52 tracks)
+- waitForAnimationToEnd:
+    timeout: 60000
+
+# Additional wait to ensure markProgramDownloaded has persisted
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/92-download-complete
+
+# Navigate to More > Downloads to verify downloaded content
+- tapOn: "More"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- tapOn: "Downloads"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/93-downloads-page-with-content
+
+# Verify downloaded content appears (not empty state)
+- assertVisible: "Good News"

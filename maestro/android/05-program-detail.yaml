@@ -1,0 +1,67 @@
+appId: net.globalrecordings.fivefish
+name: Android - Program detail (track list, download controls, play/share)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Navigate: home English chip → language info → first program
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+# Screenshot: English language info page (top)
+- takeScreenshot: screenshots/android/31-language-info-english-for-program
+
+# Scroll down to reach the programs list
+- scroll
+- takeScreenshot: screenshots/android/32-language-programs-list-1
+
+- scroll
+- takeScreenshot: screenshots/android/33-language-programs-list-2
+
+- scroll
+- takeScreenshot: screenshots/android/34-language-programs-list-3
+
+# Tap the first program visible (Words of Life, Good News, etc.)
+- runFlow:
+    when:
+      visible: "Words of Life"
+    commands:
+      - tapOn: "Words of Life"
+      - waitForAnimationToEnd:
+          timeout: 8000
+      - takeScreenshot: screenshots/android/35-program-detail-top
+      - scroll
+      - takeScreenshot: screenshots/android/36-program-detail-tracks
+      - scroll
+      - takeScreenshot: screenshots/android/37-program-detail-tracks-more
+      - swipe:
+          direction: DOWN
+          duration: 400
+      - takeScreenshot: screenshots/android/38-program-detail-action-buttons
+      - runFlow:
+          when:
+            visible: "Share"
+          commands:
+            - tapOn: "Share"
+            - waitForAnimationToEnd:
+                timeout: 2000
+            - takeScreenshot: screenshots/android/39-program-share-dialog
+            - pressKey: Back
+      - pressKey: Back
+
+- runFlow:
+    when:
+      visible: "Good News"
+    commands:
+      - tapOn: "Good News"
+      - waitForAnimationToEnd:
+          timeout: 8000
+      - takeScreenshot: screenshots/android/35-program-detail-top
+      - scroll
+      - takeScreenshot: screenshots/android/36-program-detail-tracks
+      - pressKey: Back
+
+- pressKey: Back

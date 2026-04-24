@@ -1,0 +1,81 @@
+appId: net.globalrecordings.fivefish
+name: Android - Language info page (programs, alternate names, audio sample)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# ── LANGUAGE 1: English (tap chip directly on home screen) ──────────────────
+# Screenshot: Home screen showing language chips
+- takeScreenshot: screenshots/android/20-home-language-chips
+
+# Tap the "English" language chip
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+# Screenshot: Language info / programs for English
+- takeScreenshot: screenshots/android/21-language-info-english-top
+
+- scroll
+- takeScreenshot: screenshots/android/22-language-info-english-programs
+
+- scroll
+- takeScreenshot: screenshots/android/23-language-info-english-programs-more
+
+- scroll
+- takeScreenshot: screenshots/android/24-language-info-english-scrolled-deep
+
+# Try audio sample if present
+- runFlow:
+    when:
+      visible: "Audio sample"
+    commands:
+      - tapOn: "Audio sample"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: screenshots/android/25-english-audio-sample-playing
+
+# Go back to home
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# ── LANGUAGE 2: Spanish (another home chip) ──────────────────────────────────
+- tapOn: "Spanish: Mexico"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/26-language-info-spanish-top
+
+- scroll
+- takeScreenshot: screenshots/android/27-language-info-spanish-programs
+
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 1000
+
+# ── SEARCH for a specific language: Mandarin ─────────────────────────────────
+- tapOn:
+    text: "Search languages, countries, and more"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- inputText: "Mandarin"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/28-search-mandarin-results
+
+# Tap the first "Mandarin" result
+- tapOn: "Mandarin"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/29-language-info-mandarin-top
+
+- scroll
+- takeScreenshot: screenshots/android/30-language-info-mandarin-programs
+
+- pressKey: Back

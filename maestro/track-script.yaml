@@ -1,0 +1,81 @@
+appId: net.globalrecordings.fivefish.dev
+name: Track script viewer with per-picture sections (Good News)
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- extendedWaitUntil:
+    visible: "Discover"
+    timeout: 20000
+
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Search for Good News Swahili (shared scriptNo across 40+ picture tracks)
+- tapOn: "Search"
+- inputText: "Good News Swahili"
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- takeScreenshot: screenshots/script-01-search-results
+
+- tapOn: "Good News"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/script-02-program-detail
+
+# Scroll to reveal track rows with Script buttons
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- assertVisible:
+    text: "Script"
+
+- takeScreenshot: screenshots/script-03-track-list
+
+# Tap a Script button — index 1 to skip any partially-hidden top row
+- tapOn:
+    text: "Script"
+    index: 1
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- takeScreenshot: screenshots/script-04-picture-1
+
+# The script page should show a track selector (Good News has multiple tracks
+# with the same scriptNo — the viewer fetches scriptSections(scriptId) and
+# keys each track to its picNo, so each track displays its own section).
+# Note: WebView text in this view is marked important-for-accessibility=false,
+# so we assert on the chrome (BACK + Script header) to confirm we are on the
+# viewer rather than on the body text itself.
+- assertVisible: "BACK"
+- assertVisible: "Script"
+
+# Use the right-chevron to advance to the next track
+- tapOn:
+    id: ".*chevron-right.*"
+    optional: true
+
+# Swipe left as an alternative — swipe works even if chevron isn't matched by id
+- swipe:
+    start: "80%,60%"
+    end: "20%,60%"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/script-05-next-picture
+
+# Go back to program
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/script-06-back

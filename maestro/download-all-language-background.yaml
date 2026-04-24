@@ -1,0 +1,116 @@
+appId: net.globalrecordings.fivefish.dev
+name: Download all programs for a language and verify background completion
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Wait for app to fully load — look for bottom navigation
+- extendedWaitUntil:
+    visible: "Discover"
+    timeout: 20000
+
+# Ensure we start on home page
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Wait for regions to appear (confirms app is loaded)
+- extendedWaitUntil:
+    visible: "Africa"
+    timeout: 15000
+
+# Tap the search field — use a point in the center of the search bar area.
+# On iOS, the search bar is below the status bar (~10% down from top).
+- tapOn:
+    point: "50%,10%"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- inputText: "Sasak"
+
+# Wait for search results to appear (watcher auto-searches as text changes)
+- extendedWaitUntil:
+    visible: "Words of Life"
+    timeout: 20000
+
+- takeScreenshot: screenshots/bg-lang-01-search-results
+
+# Filter to languages only, then tap the result
+- tapOn:
+    text: "Languages.*"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Now "Sasak" appears as: index 0 = search input, index 1 = language card title
+- tapOn:
+    text: "Sasak"
+    index: 1
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/bg-lang-02-language-page
+
+# Wait for language page to fully load (programs listed below the button)
+- extendedWaitUntil:
+    visible: "Words of Life"
+    timeout: 30000
+
+- takeScreenshot: screenshots/bg-lang-03-before-download
+
+# Tap Download All programs button.
+# On iOS, the button text may not be in the accessibility tree.
+# The button is a full-width tonal button below "Play sample", roughly at 27% from top.
+- tapOn:
+    point: "50%,27%"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/bg-lang-04-download-started
+
+# Wait for downloads to actually start transferring before backgrounding.
+- extendedWaitUntil:
+    timeout: 30000
+    visible: "NO_SUCH_ELEMENT_JUST_WAITING"
+    optional: true
+
+- takeScreenshot: screenshots/bg-lang-05-downloading-progress
+
+# Background the app (downloads should continue via native downloader)
+- pressKey: Home
+
+# Wait 45 seconds in the background for downloads to complete
+- extendedWaitUntil:
+    timeout: 45000
+    visible: "NO_SUCH_ELEMENT_JUST_WAITING"
+    optional: true
+
+# Return to the app
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/bg-lang-06-returned-to-app
+
+# Give the app time to reconcile download states after resume
+- extendedWaitUntil:
+    timeout: 30000
+    visible: "NO_SUCH_ELEMENT_JUST_WAITING"
+    optional: true
+
+# Go to Downloads page to verify programs were downloaded
+- tapOn: "More"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- tapOn: "Downloads"
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- takeScreenshot: screenshots/bg-lang-07-downloads-page
+
+# Verify at least one Sasak program appears in downloads
+- assertVisible: "Sasak"

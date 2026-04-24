@@ -1,0 +1,62 @@
+appId: net.globalrecordings.fivefish
+name: Android - Launch, permissions, splash, and home screen
+---
+
+- clearState
+
+- launchApp
+
+# Accept location permission if it appears
+- runFlow:
+    when:
+      visible: "While using the app"
+    commands:
+      - tapOn: "While using the app"
+
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# Accept notification permission if it appears
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# Accept any other permission prompt
+- runFlow:
+    when:
+      visible: "Allow"
+    commands:
+      - tapOn: "Allow"
+
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/android/01-splash-or-home
+
+# Wait for home screen to fully load
+- waitForAnimationToEnd:
+    timeout: 20000
+
+- takeScreenshot: screenshots/android/02-home-discover
+
+# Verify bottom navigation is present
+- assertVisible: "Discover"
+- assertVisible: "My Library"
+- assertVisible: "More"
+
+- takeScreenshot: screenshots/android/03-home-bottom-nav
+
+# Scroll down to see more of the home screen
+- scroll
+
+- takeScreenshot: screenshots/android/04-home-scrolled
+
+# Scroll back to top
+- swipe:
+    direction: DOWN
+    duration: 500

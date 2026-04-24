@@ -1,0 +1,36 @@
+appId: net.globalrecordings.fivefish.dev
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Navigate to a language that has audio sample
+# Search for "Chatino" (language 4003, confirmed sample=true)
+- tapOn:
+    text: "Search"
+- inputText: "Chatino Zacatepec"
+- waitForAnimationToEnd
+- tapOn:
+    text: "Chatino, Zacatepec"
+
+# Wait for language page to load, then for GraphQL to return sample flag
+- extendedWaitUntil:
+    visible:
+      text: "Play sample"
+    timeout: 10000
+
+- tapOn:
+    text: "Play sample"
+
+# After tapping, chip should say "Stop sample"
+- assertVisible:
+    text: "Stop sample"
+
+- tapOn:
+    text: "Stop sample"
+
+- assertVisible:
+    text: "Play sample"

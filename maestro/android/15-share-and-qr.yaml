@@ -1,0 +1,65 @@
+appId: net.globalrecordings.fivefish
+name: Android - Share app, QR code generation, program sharing
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- tapOn:
+    text: "More"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- runFlow:
+    when:
+      visible: "Share app"
+    commands:
+      - tapOn: "Share app"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: screenshots/android/95-share-app-dialog
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+# QR Code for Program
+- tapOn:
+    text: "Discover"
+- waitForAnimationToEnd:
+    timeout: 1000
+- tapOn:
+    text: "Search"
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "Good News"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    text: "Good News"
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- runFlow:
+    when:
+      visible: "QR"
+    commands:
+      - tapOn: "QR"
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - takeScreenshot: screenshots/android/96-qr-code-program
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+- runFlow:
+    when:
+      visible: "Share"
+    commands:
+      - tapOn: "Share"
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - takeScreenshot: screenshots/android/97-program-share-sheet
+      - pressKey: Back
+
+- pressKey: Back

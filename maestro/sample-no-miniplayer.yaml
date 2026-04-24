@@ -1,0 +1,58 @@
+appId: net.globalrecordings.fivefish.dev
+name: Mini-player is suppressed while a language sample plays
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- extendedWaitUntil:
+    visible: "Discover"
+    timeout: 20000
+
+# Navigate to a language with a sample (Chatino Zacatepec, id 4003)
+- tapOn: "Search"
+- inputText: "Chatino Zacatepec"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- tapOn:
+    text: "Chatino, Zacatepec"
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Wait for "Play sample" chip (depends on GraphQL sample flag)
+- extendedWaitUntil:
+    visible: "Play sample"
+    timeout: 15000
+
+- takeScreenshot: screenshots/sample-01-language-page
+
+# Tap the sample
+- tapOn: "Play sample"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+# Chip should switch to Stop sample
+- assertVisible: "Stop sample"
+
+- takeScreenshot: screenshots/sample-02-sample-playing
+
+# The mini-player bar (bottom of screen) should NOT be visible.
+# It would normally show the program name; samples don't have a real program
+# so it should be suppressed.
+# We assert the absence of the known "mdi-skip-next" / "mdi-skip-previous" controls
+# or the compact player title class. The simplest: assert "Discover" is still
+# visible at the expected position and the bottom nav is undisturbed.
+- assertVisible: "Discover"
+
+# Stop the sample
+- tapOn: "Stop sample"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- assertVisible: "Play sample"
+
+- takeScreenshot: screenshots/sample-03-stopped

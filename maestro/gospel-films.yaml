@@ -1,0 +1,59 @@
+appId: net.globalrecordings.fivefish.dev
+name: Gospel Films (LUMO) section and passage playback
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- extendedWaitUntil:
+    visible: "Discover"
+    timeout: 20000
+
+# Navigate to the main English language (id 4865) — this has LUMO video
+# content via DBP. Search by ID so we skip the long list of English
+# dialects that would otherwise sort above the main entry.
+- tapOn: "Search"
+- inputText: "4865"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- tapOn:
+    text: "^English$"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/lumo-01-english-language
+
+# Wait for content to enrich — LUMO fetch is async
+- extendedWaitUntil:
+    visible: "Gospel Films"
+    timeout: 30000
+
+- takeScreenshot: screenshots/lumo-02-gospel-films-section
+
+# Tap a LUMO entry — search for any title that mentions "LUMO"
+- tapOn:
+    text: ".*LUMO.*"
+- waitForAnimationToEnd:
+    timeout: 15000
+
+- takeScreenshot: screenshots/lumo-03-passages-page
+
+# Verify we landed on the LUMO passage list (expect book names like Matthew/Mark/Luke/John)
+- extendedWaitUntil:
+    visible: "Matthew"
+    timeout: 15000
+
+- takeScreenshot: screenshots/lumo-04-passages-matthew
+
+# Tap the first passage
+- tapOn:
+    text: "Matthew.*"
+    index: 1
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- takeScreenshot: screenshots/lumo-05-playing

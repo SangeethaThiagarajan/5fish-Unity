@@ -1,0 +1,104 @@
+appId: net.globalrecordings.fivefish
+name: Android - My Library (grid/list/text views, sort, pin, multi-select)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- tapOn:
+    text: "My Library"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/52-library-empty
+
+- scroll
+- takeScreenshot: screenshots/android/53-library-scrolled
+
+# View toggle buttons
+- runFlow:
+    when:
+      visible: "Grid"
+    commands:
+      - tapOn: "Grid"
+      - waitForAnimationToEnd:
+          timeout: 1000
+      - takeScreenshot: screenshots/android/54-library-grid-view
+
+- runFlow:
+    when:
+      visible: "List"
+    commands:
+      - tapOn: "List"
+      - waitForAnimationToEnd:
+          timeout: 1000
+      - takeScreenshot: screenshots/android/55-library-list-view
+
+- runFlow:
+    when:
+      visible: "Text"
+    commands:
+      - tapOn: "Text"
+      - waitForAnimationToEnd:
+          timeout: 1000
+      - takeScreenshot: screenshots/android/56-library-text-view
+
+# Sort options
+- runFlow:
+    when:
+      visible: "Sort"
+    commands:
+      - tapOn: "Sort"
+      - waitForAnimationToEnd:
+          timeout: 1000
+      - takeScreenshot: screenshots/android/57-library-sort-options
+      - pressKey: Back
+
+# Pin a language - go to Discover first
+- tapOn:
+    text: "Discover"
+- waitForAnimationToEnd:
+    timeout: 1000
+- tapOn:
+    text: "Search"
+- waitForAnimationToEnd:
+    timeout: 3000
+- inputText: "English"
+- waitForAnimationToEnd:
+    timeout: 3000
+- tapOn:
+    text: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/58-language-pin-button
+
+- runFlow:
+    when:
+      visible: "Pin"
+    commands:
+      - tapOn: "Pin"
+      - waitForAnimationToEnd:
+          timeout: 1000
+      - takeScreenshot: screenshots/android/59-language-pinned
+
+# Back to My Library
+- pressKey: Back
+- tapOn:
+    text: "My Library"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/60-library-with-content
+
+# Multi-select if library has items
+- runFlow:
+    when:
+      visible: "English"
+    commands:
+      - longPressOn: "English"
+      - waitForAnimationToEnd:
+          timeout: 1000
+      - takeScreenshot: screenshots/android/61-library-multi-select
+      - pressKey: Back

@@ -1,0 +1,77 @@
+appId: net.globalrecordings.fivefish
+name: Android - Track script/text viewer (swipe between track scripts)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Navigate via home English chip
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+# Scroll to programs
+- scroll
+- scroll
+- scroll
+- takeScreenshot: screenshots/android/59-program-list-for-scripts
+
+- runFlow:
+    when:
+      visible: "Words of Life"
+    commands:
+      - tapOn: "Words of Life"
+      - waitForAnimationToEnd:
+          timeout: 8000
+
+- runFlow:
+    when:
+      visible: "Good News"
+    commands:
+      - tapOn: "Good News"
+      - waitForAnimationToEnd:
+          timeout: 8000
+
+- takeScreenshot: screenshots/android/60-program-detail-for-scripts
+
+- scroll
+- takeScreenshot: screenshots/android/61-track-list-with-script-icons
+
+# Look for Script button on any track
+- runFlow:
+    when:
+      visible: "Script"
+    commands:
+      - tapOn: "Script"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: screenshots/android/62-track-script-viewer-page1
+      - swipe:
+          direction: LEFT
+          duration: 400
+      - waitForAnimationToEnd:
+          timeout: 800
+      - takeScreenshot: screenshots/android/63-track-script-viewer-page2
+      - swipe:
+          direction: LEFT
+          duration: 400
+      - waitForAnimationToEnd:
+          timeout: 800
+      - takeScreenshot: screenshots/android/64-track-script-viewer-page3
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+# Tap first track to see track detail page
+- runFlow:
+    when:
+      visible: "Track 1"
+    commands:
+      - tapOn: "Track 1"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: screenshots/android/65-track-detail-page
+      - pressKey: Back
+
+- pressKey: Back

@@ -1,0 +1,93 @@
+appId: net.globalrecordings.fivefish
+name: Android - Bible viewer (audio-only and audio+text modes)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/89-language-info-english
+
+# Scroll down past GRN, Jesus Film, and Gospel Films sections to reach Bibles
+- scroll
+- scroll
+- scroll
+- scroll
+- scroll
+- takeScreenshot: screenshots/android/90-language-bibles-area
+- scroll
+- takeScreenshot: screenshots/android/90b-language-bibles-area2
+
+# --- Test 1: Audio-only Bible (Aboriginal Plain English, has_text=0 style) ---
+- runFlow:
+    when:
+      visible: "Aboriginal Plain English"
+    commands:
+      - tapOn: "Aboriginal Plain English"
+      - waitForAnimationToEnd:
+          timeout: 5000
+      - takeScreenshot: screenshots/android/91-bible-audio-only
+
+      # Verify audio player controls visible
+      - assertVisible: "Genesis 1"
+
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+# --- Test 2: Audio+Text Bible (KJV Drama, has_text=1) ---
+- runFlow:
+    when:
+      visible: "KJV King James Version Drama"
+    commands:
+      - tapOn: "KJV King James Version Drama"
+      - waitForAnimationToEnd:
+          timeout: 8000
+
+      # KJV Drama opens a text+audio view — may show loading first
+      - takeScreenshot: screenshots/android/92-bible-text-loading
+
+      # Tap play to start audio and trigger text display
+      - tapOn:
+          point: "7%,95%"
+      - waitForAnimationToEnd:
+          timeout: 8000
+
+      - takeScreenshot: screenshots/android/93-bible-text-genesis
+
+      # Scroll through Bible text
+      - scroll
+      - takeScreenshot: screenshots/android/94-bible-text-scrolled
+
+      # Tap chapter picker
+      - tapOn: "GENESIS 1"
+      - waitForAnimationToEnd:
+          timeout: 3000
+      - takeScreenshot: screenshots/android/95-bible-chapter-picker
+
+      # Dismiss chapter picker
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+      # Tap info icon (top-right)
+      - tapOn:
+          point: "93%,4%"
+      - waitForAnimationToEnd:
+          timeout: 2000
+      - takeScreenshot: screenshots/android/96-bible-info
+
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+      # Go back from Bible viewer
+      - pressKey: Back
+      - waitForAnimationToEnd:
+          timeout: 1000
+
+- pressKey: Back

@@ -1,0 +1,71 @@
+appId: net.globalrecordings.fivefish
+name: Android - Audio playback (mini player, expanded player, controls)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Navigate to English language info via home chip
+- tapOn: "English"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+- takeScreenshot: screenshots/android/40-language-info-english-programs-top
+
+# "Thomian Choir Christmas Carols" is the first GRN audio program for English
+- tapOn: "Thomian Choir Christmas Carols"
+- waitForAnimationToEnd:
+    timeout: 8000
+
+# Screenshot: Program detail page
+- takeScreenshot: screenshots/android/41-program-detail-carols-top
+
+- scroll
+- takeScreenshot: screenshots/android/42-program-detail-carols-tracks
+
+# Swipe DOWN to scroll back to top (reveal play button + track list start)
+- swipe:
+    direction: DOWN
+    duration: 400
+- takeScreenshot: screenshots/android/43-program-detail-play-button-visible
+
+# Tap the first carol track to start playback
+- tapOn: "Angels From The Realms Of Glory"
+- waitForAnimationToEnd:
+    timeout: 5000
+
+# Screenshot: Mini player at bottom of program detail page
+- takeScreenshot: screenshots/android/44-playback-mini-player-on-program
+
+# Swipe DOWN to scroll to top and reveal bottom nav / mini player
+- swipe:
+    direction: DOWN
+    duration: 400
+- takeScreenshot: screenshots/android/45-playback-mini-player-visible
+
+# Screenshot: Playback controls in the now-playing bar
+- takeScreenshot: screenshots/android/46-playback-controls
+
+# Navigate home via bottom nav (swipe down first to ensure nav is visible)
+- swipe:
+    direction: DOWN
+    duration: 200
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+# Screenshot: Home screen with mini player persisting at bottom
+- takeScreenshot: screenshots/android/47-playback-persists-on-home
+
+# Navigate to My Library with audio still playing
+- tapOn: "My Library"
+- waitForAnimationToEnd:
+    timeout: 1000
+- takeScreenshot: screenshots/android/48-playback-persists-on-library
+
+# Back to Discover
+- tapOn: "Discover"
+- waitForAnimationToEnd:
+    timeout: 1000
+- takeScreenshot: screenshots/android/49-playback-home-final

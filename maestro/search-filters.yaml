@@ -1,0 +1,47 @@
+appId: net.globalrecordings.fivefish.dev
+name: Search shows filter chips for result types
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Search for a common term
+- tapOn: "Search"
+- inputText: "English"
+- pressKey: Enter
+- waitForAnimationToEnd:
+    timeout: 8000
+
+- takeScreenshot: screenshots/60-search-results
+
+# Verify filter chips appear (text includes count e.g. "Languages (10)")
+- assertVisible:
+    text: "Languages.*"
+- assertVisible:
+    text: "Countries.*"
+
+- takeScreenshot: screenshots/61-search-filter-chips
+
+# Tap Languages filter chip
+- tapOn:
+    text: "Languages.*"
+- waitForAnimationToEnd:
+    timeout: 1000
+
+- takeScreenshot: screenshots/62-search-filtered-languages
+
+# Tap All to reset
+- tapOn:
+    text: "All.*"
+- waitForAnimationToEnd:
+    timeout: 1000
+
+# Clear search
+- eraseText: 20
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/63-search-cleared

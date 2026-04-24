@@ -1,0 +1,59 @@
+appId: net.globalrecordings.fivefish.dev
+name: Capacitor - Bible editions inline on language page
+---
+
+- stopApp
+- clearState
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 15000
+
+# Search for Spanish which has extensive Bible content in DBP
+- tapOn:
+    text: "Search"
+- inputText: "Spanish"
+
+# Wait for search results to appear
+- extendedWaitUntil:
+    visible:
+      text: "Spanish: Latin America"
+    timeout: 15000
+
+# Tap a specific Spanish result
+- tapOn:
+    text: "Spanish: Latin America"
+
+# Wait for language page to load with programs
+- extendedWaitUntil:
+    visible:
+      text: "GRN Audio"
+    timeout: 20000
+
+- takeScreenshot: screenshots/bible-01-language-page-top
+
+# Scroll down to find Scripture / Bible section (loaded async from DBP API)
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/bible-02-language-page-scrolled
+
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/bible-03-language-page-scrolled2
+
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/bible-04-language-page-scrolled3
+
+# Look for Scripture / Bible section heading (Bible editions loaded from DBP)
+# The section may take a moment to appear since it's fetched async
+- scroll
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/bible-05-language-page-scrolled4

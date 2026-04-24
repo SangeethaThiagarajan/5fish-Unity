@@ -1,0 +1,25 @@
+appId: net.globalrecordings.fivefish
+name: Android - Download Manager / Manage Downloads
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+- tapOn: "More"
+- waitForAnimationToEnd:
+    timeout: 2000
+
+- takeScreenshot: screenshots/android/66-more-menu
+
+# Navigate to Manage downloads (correct label from More menu)
+- tapOn: "Manage downloads"
+- waitForAnimationToEnd:
+    timeout: 3000
+
+- takeScreenshot: screenshots/android/67-download-manager-top
+
+- scroll
+- takeScreenshot: screenshots/android/68-download-manager-scrolled
+
+- pressKey: Back

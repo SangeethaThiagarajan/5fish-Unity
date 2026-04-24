@@ -1,0 +1,45 @@
+appId: net.globalrecordings.fivefish
+name: Android - Deep link handling (5fish:// scheme and https URLs)
+---
+
+- launchApp
+- waitForAnimationToEnd:
+    timeout: 10000
+
+# Deep link: open a specific language (English)
+- openLink: "5fish://deeplink/LANGUAGE/4437"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: screenshots/android/98-deeplink-language
+
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 1000
+
+# Deep link: open a specific program
+- openLink: "5fish://deeplink/PROGRAM/C10710"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: screenshots/android/99-deeplink-program
+
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 1000
+
+# Deep link: search
+- openLink: "5fish://deeplink/SEARCH/Hausa"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: screenshots/android/100-deeplink-search
+
+- pressKey: Back
+- waitForAnimationToEnd:
+    timeout: 1000
+
+# Deep link: location (Asia = region 3)
+- openLink: "5fish://deeplink/LOCATION/3"
+- waitForAnimationToEnd:
+    timeout: 5000
+- takeScreenshot: screenshots/android/101-deeplink-location
+
+- pressKey: Back
