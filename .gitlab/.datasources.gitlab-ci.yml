@@ -1,0 +1,26 @@
+include:
+  - local: .gitlab/.gcp-auth.gitlab-ci.yml # need to specify the full path
+
+# Build search-index data sources on a schedule. Writes msgpack/gzip indexes
+# to the `grn-5fish-datasources` GCS bucket; the client downloads them at
+# runtime via the gap-search module.
+build-datasources:
+  stage: build
+  image: node:24-alpine
+
+  variables:
+    GIT_SUBMODULE_STRATEGY: recursive
+    KUBERNETES_CPU_REQUEST: '1'
+    KUBERNETES_CPU_LIMIT: '1.5'
+    KUBERNETES_MEMORY_REQUEST: '4Gi'
+    KUBERNETES_MEMORY_LIMIT: '8Gi'
+    GOOGLE_APPLICATION_CREDENTIALS: credentials.json
+
+  needs:
+    - job: gcp-auth
+      artifacts: true
+
+  script:
+    - apk add --no-cache curl bash
+    - npm ci
+    - npm run search:build

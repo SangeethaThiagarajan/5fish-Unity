@@ -51,8 +51,10 @@ name: Track script viewer with per-picture sections (Good News)
 - takeScreenshot: screenshots/script-04-picture-1
 
 # The script page should show a track selector (Good News has multiple tracks
-# with the same scriptNo — the viewer fetches scriptSections(scriptId) and
-# keys each track to its picNo, so each track displays its own section).
+# with the same scriptNo — the viewer picks a `bestVer` script for the track's
+# language via graphql-server#147, fetches scriptSections(scriptId), and keys
+# each track to its picNo so each track displays its own section. Falls back
+# to the pre-#147 flow when the endpoint hasn't yet shipped those fields.)
 # Note: WebView text in this view is marked important-for-accessibility=false,
 # so we assert on the chrome (BACK + Script header) to confirm we are on the
 # viewer rather than on the body text itself.

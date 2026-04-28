@@ -1,0 +1,120 @@
+include:
+  - template: Auto-DevOps.gitlab-ci.yml
+  - local: .gitlab/.gcp-auth.gitlab-ci.yml
+
+default:
+  interruptible: true
+
+workflow:
+  auto_cancel:
+    on_new_commit: interruptible
+
+variables:
+  CI_DEFAULT_BRANCH: $CI_RELEASE_BRANCH
+  # Pull `gap` (and any future submodules) on every checkout so the layer's
+  # composables/components are available to the Nuxt build.
+  GIT_SUBMODULE_STRATEGY: recursive
+
+# Patch the default Auto-DevOps build job
+build:
+  variables:
+    # https://docs.gitlab.com/runner/executors/kubernetes/#overwrite-container-resources
+    KUBERNETES_CPU_REQUEST: '2'
+    KUBERNETES_CPU_LIMIT: '3'
+    KUBERNETES_MEMORY_REQUEST: '4Gi'
+    KUBERNETES_MEMORY_LIMIT: '8Gi'
+    # NPM token for @glorecnet packages, plus build-args used by the generated Dockerfile.
+    AUTO_DEVOPS_BUILD_IMAGE_EXTRA_ARGS: '--secret id=NPM_TOKEN,env=NPM_TOKEN --build-arg=CI_SERVER_HOST=$CI_SERVER_HOST --build-arg=NODE_OPTIONS=$NODE_OPTIONS'
+
+  services:
+    - name: 'docker:28-dind'
+      command: ['--tls=false', '--host=tcp://0.0.0.0:2375']
+
+# Extract the built Nuxt artifact (`.output/`) from the application image so
+# the test job can run it directly without re-building. Same pattern as
+# framework's CI — runs the just-built image as the job container and copies
+# `.output` out. Unity is a standalone app (no `.playground`), so the path
+# inside the image is `/workspace/.output`.
+extract-build-artifacts:
+  stage: build
+  image: $CI_APPLICATION_REPOSITORY:$CI_APPLICATION_TAG
+  needs:
+    - job: build
+  script:
+    - cp -r /workspace/.output .
+  artifacts:
+    paths:
+      - .output/
+    expire_in: 2 hours
+
+# Patch the default Auto-DevOps test job — install Node, npm-install, and
+# `nuxi prepare` so any later jobs that depend on `.nuxt/tsconfig.json` work.
+test:
+  variables:
+    KUBERNETES_CPU_REQUEST: '1'
+    KUBERNETES_CPU_LIMIT: '1.5'
+    KUBERNETES_MEMORY_REQUEST: '3Gi'
+    KUBERNETES_MEMORY_LIMIT: '4Gi'
+
+  needs:
+    - job: gcp-auth
+      artifacts: true
+    - job: extract-build-artifacts
+      artifacts: true
+  before_script:
+    - export BUILD_PATH=$CI_PROJECT_DIR
+    - apt-get update && apt-get install -y curl
+    - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
+    - apt-get install -y nodejs
+    - npm ci
+    - npx nuxi prepare
+
+# Run Playwright tests against the extracted `.output` bundle.
+# Match the Playwright image to the version pinned in package.json.
+run_playwright_tests:
+  stage: test
+  image: mcr.microsoft.com/playwright:v1.56.1
+  parallel:
+    matrix:
+      - SHARD: ['1/2', '2/2']
+  variables:
+    KUBERNETES_CPU_REQUEST: '2'
+    KUBERNETES_CPU_LIMIT: '3'
+    KUBERNETES_MEMORY_REQUEST: '6Gi'
+    KUBERNETES_MEMORY_LIMIT: '12Gi'
+
+    # Playwright config defaults BASE_URL to http://localhost:3000.
+    BASE_URL: http://localhost:3000
+    GCP_PROJECT_NAME: polar-pilot-148505
+
+  needs:
+    - job: gcp-auth
+      artifacts: true
+    - job: extract-build-artifacts
+      artifacts: true
+
+  script:
+    - npm ci
+    - npx nuxi prepare
+    # Place GCP creds where the gap-search worker / nitro server expect them
+    - cp credentials.json .workload_identity.token .output/
+    # Start the built Nitro server in the background, wait for it to be ready
+    - PORT=3000 node .output/server/index.mjs > nitro.log 2>&1 &
+    - echo "Waiting for app at $BASE_URL..." && for i in $(seq 1 60); do curl -sf "$BASE_URL" > /dev/null && break; sleep 2; done
+    - npx playwright test --ignore-snapshots --workers=2 --shard=$SHARD
+
+  allow_failure: false
+  rules:
+    - if: '$TEST_DISABLED'
+      when: never
+    - if: $AUTO_DEVOPS_PLATFORM_TARGET == "EC2"
+      when: never
+    - if: '$CI_COMMIT_TAG || $CI_COMMIT_BRANCH'
+
+  artifacts:
+    when: always
+    paths:
+      - playwright-report
+      - test-results
+      - nitro.log
+    expire_in: 2 days

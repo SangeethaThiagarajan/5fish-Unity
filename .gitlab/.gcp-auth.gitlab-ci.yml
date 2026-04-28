@@ -1,0 +1,29 @@
+# GCP Workload Identity federation for jobs that need to talk to GCP
+# (search-index bucket reads/writes, GraphQL endpoint configured for the project, etc.)
+gcp-auth:
+  id_tokens:
+    WORKLOAD_IDENTITY_TOKEN:
+      aud: https://gitlab.globalrecordings.net # the identity pool allows this audience
+
+  image: dwdraju/alpine-curl-jq
+  script:
+    - echo $WORKLOAD_IDENTITY_TOKEN > .workload_identity.token
+    - |-
+      cat << EOF > credentials.json
+      {
+        "type": "external_account",
+        "audience": "//iam.googleapis.com/projects/$WORKLOAD_IDENTITY_PROJECT_NUMBER/locations/global/workloadIdentityPools/$WORKLOAD_IDENTITY_POOL/providers/$WORKLOAD_IDENTITY_PROVIDER",
+        "subject_token_type": "urn:ietf:params:oauth:token-type:jwt",
+        "token_url": "https://sts.googleapis.com/v1/token",
+        "credential_source": {
+          "file": ".workload_identity.token"
+        },
+        "service_account_impersonation_url": "https://iamcredentials.googleapis.com/v1/projects/-/serviceAccounts/$WORKLOAD_IDENTITY_SERVICE_ACCOUNT:generateAccessToken"
+      }
+      EOF
+  stage: .pre
+  artifacts:
+    expire_in: 60 mins
+    paths:
+      - credentials.json
+      - .workload_identity.token

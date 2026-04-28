@@ -1,0 +1,8 @@
+include:
+  - local: .gitlab/.datasources.gitlab-ci.yml
+    rules:
+      - if: $CI_PIPELINE_SOURCE == "schedule"
+
+  - local: .5fish.gitlab-ci.yml
+    rules:
+      - if: $CI_PIPELINE_SOURCE != "schedule"
