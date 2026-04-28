@@ -55,18 +55,6 @@ test:
   rules:
     - when: never
 
-# Disable the Auto-DevOps review-app deploy. The group-level
-# AUTO_DEVOPS_CHART_REPOSITORY points at a Helm chart project (id 26)
-# that doesn't currently expose a chart for unity, so the job 404s.
-# We don't need per-MR review environments yet; production deploy
-# wiring is a separate piece of work.
-review:
-  rules:
-    - when: never
-
-stop_review:
-  rules:
-    - when: never
 
 # Run Playwright tests against the extracted `.output` bundle.
 # Match the Playwright image to the version pinned in package.json.
