@@ -22,5 +22,8 @@ build-datasources:
 
   script:
     - apk add --no-cache curl bash
-    - npm ci
+    # Skip Capacitor postinstall patches (Mac-only `sed -i ''`); we only
+    # need the Nuxt + gap deps for the search:build script.
+    - npm ci --ignore-scripts
+    - npx nuxi prepare
     - npm run search:build

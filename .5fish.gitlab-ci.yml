@@ -47,27 +47,13 @@ extract-build-artifacts:
       - .output/
     expire_in: 2 hours
 
-# Patch the default Auto-DevOps test job — install Node, npm-install, and
-# `nuxi prepare` so any later jobs that depend on `.nuxt/tsconfig.json` work.
+# Disable the default Auto-DevOps test job — unity uses Playwright (see
+# `run_playwright_tests` below) for its e2e tests and has no Vitest suite.
+# The herokuish-based test image runs `npm ci` against the project root,
+# which adds latency without producing any test value.
 test:
-  variables:
-    KUBERNETES_CPU_REQUEST: '1'
-    KUBERNETES_CPU_LIMIT: '1.5'
-    KUBERNETES_MEMORY_REQUEST: '3Gi'
-    KUBERNETES_MEMORY_LIMIT: '4Gi'
-
-  needs:
-    - job: gcp-auth
-      artifacts: true
-    - job: extract-build-artifacts
-      artifacts: true
-  before_script:
-    - export BUILD_PATH=$CI_PROJECT_DIR
-    - apt-get update && apt-get install -y curl
-    - curl -fsSL https://deb.nodesource.com/setup_22.x | bash -
-    - apt-get install -y nodejs
-    - npm ci
-    - npx nuxi prepare
+  rules:
+    - when: never
 
 # Run Playwright tests against the extracted `.output` bundle.
 # Match the Playwright image to the version pinned in package.json.
@@ -94,7 +80,10 @@ run_playwright_tests:
       artifacts: true
 
   script:
-    - npm ci
+    # `--ignore-scripts` skips the postinstall patches, which are Capacitor-
+    # only Mac/iOS/Android tweaks (and use `sed -i ''` which fails on Linux).
+    # We don't build the native shells in CI — only the Nuxt web bundle.
+    - npm ci --ignore-scripts
     - npx nuxi prepare
     # Place GCP creds where the gap-search worker / nitro server expect them
     - cp credentials.json .workload_identity.token .output/
