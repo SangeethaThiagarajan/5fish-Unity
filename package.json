@@ -9,6 +9,7 @@
     "postinstall": "nuxt prepare && find node_modules -name build.gradle -exec sed -i '' \"s/getDefaultProguardFile('proguard-android.txt')/getDefaultProguardFile('proguard-android-optimize.txt')/g\" {} + ; bash scripts/patch-native-audio.sh ; bash scripts/patch-native-audio-ios.sh ; bash scripts/patch-downloader-ios.sh",
     "dev": "nuxi dev",
     "build": "nuxi build",
+    "start": "node .output/server/index.mjs",
     "build:mobile": "NUXT_MOBILE=true nuxi generate",
     "generate": "nuxi generate",
     "preview": "nuxi preview",
