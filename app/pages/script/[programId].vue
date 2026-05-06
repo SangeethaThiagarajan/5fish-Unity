@@ -5,7 +5,10 @@
         {{ $t('back') }}
       </v-btn>
       <v-spacer />
-      <div class="text-body-2 font-weight-medium">Script</div>
+      <div class="text-body-2 font-weight-medium">
+        Script
+        <span v-if="showIds && initialScriptNo" class="text-caption text-medium-emphasis ml-2">#{{ initialScriptNo }}</span>
+      </div>
     </div>
 
     <template v-if="loading">
@@ -43,11 +46,11 @@
       <!-- Script text -->
       <div
         ref="scriptContainer"
-        class="px-4 pb-8 script-text"
         v-touch="{
           left: () => hasNext && goTrack(currentIndex + 1),
           right: () => hasPrev && goTrack(currentIndex - 1),
         }"
+        class="px-4 pb-8 script-text"
       >
         <div v-if="scriptHeading" class="text-h6 mb-1">{{ scriptHeading }}</div>
         <div v-if="scriptBibleRef" class="text-caption text-medium-emphasis mb-3">{{ scriptBibleRef }}</div>
@@ -68,6 +71,7 @@ const router = useRouter()
 const programId = route.params.programId as string
 const initialTrack = Number(route.query.track) || 1
 const initialScriptNo = (route.query.scriptNo as string) || ''
+const { showIds } = useSettings()
 
 const GQL_URL = 'https://gql.globalrecordings.net/graphql?apiKey=428f309194064f82692a11e954cdb257'
 

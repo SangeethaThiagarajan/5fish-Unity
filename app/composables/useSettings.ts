@@ -2,6 +2,7 @@ import { ref } from 'vue'
 
 const audioQuality = ref<'Auto' | 'High' | 'Low'>('Auto')
 const wifiOnlyDownloads = ref(true)
+const showIds = ref(false)
 let Preferences: any = null
 let loaded = false
 
@@ -29,6 +30,7 @@ async function loadSettings() {
       const data = JSON.parse(raw)
       if (data.audioQuality) audioQuality.value = data.audioQuality
       if (data.wifiOnlyDownloads !== undefined) wifiOnlyDownloads.value = data.wifiOnlyDownloads
+      if (data.showIds !== undefined) showIds.value = data.showIds
     } catch {}
   }
 }
@@ -38,6 +40,7 @@ async function saveSettings() {
   const data = JSON.stringify({
     audioQuality: audioQuality.value,
     wifiOnlyDownloads: wifiOnlyDownloads.value,
+    showIds: showIds.value,
   })
   if (Preferences) {
     await Preferences.set({ key: 'settings', value: data })
@@ -54,6 +57,7 @@ export function useSettings() {
   return {
     audioQuality,
     wifiOnlyDownloads,
+    showIds,
     loadSettings,
     saveSettings,
   }

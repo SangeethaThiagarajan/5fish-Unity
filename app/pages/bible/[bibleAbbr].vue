@@ -5,7 +5,10 @@
         {{ $t('back') }}
       </v-btn>
       <v-spacer />
-      <div class="text-body-2 font-weight-medium">{{ bibleName }}</div>
+      <div class="text-end">
+        <div class="text-body-2 font-weight-medium">{{ bibleName }}</div>
+        <div v-if="languageName" class="text-caption text-medium-emphasis">{{ languageName }}</div>
+      </div>
     </div>
 
     <template v-if="loading">
@@ -58,10 +61,10 @@
                 {{ isChapterDownloaded ? 'Downloaded' : 'Audio' }}
               </div>
             </div>
-            <v-btn icon size="small" variant="text" @click="prevChapter" :disabled="!hasPrevChapter">
+            <v-btn icon size="small" variant="text" :disabled="!hasPrevChapter" @click="prevChapter">
               <v-icon>mdi-skip-previous</v-icon>
             </v-btn>
-            <v-btn icon size="small" variant="text" @click="nextChapter" :disabled="!hasNextChapter">
+            <v-btn icon size="small" variant="text" :disabled="!hasNextChapter" @click="nextChapter">
               <v-icon>mdi-skip-next</v-icon>
             </v-btn>
             <!-- Download button -->
@@ -123,6 +126,7 @@
 
       <!-- Copyright -->
       <div v-if="copyright" class="px-4 pb-8">
+        <!-- eslint-disable-next-line vue/no-v-html -- copyright string from DBL/DBP Bible API; trusted source, may contain formatting markup -->
         <div class="text-caption text-medium-emphasis text-center" v-html="copyright" />
       </div>
     </template>
@@ -142,6 +146,7 @@ const loading = ref(true)
 const chapterLoading = ref(false)
 const error = ref('')
 const bibleName = ref(bibleAbbr)
+const languageName = ref('')
 const books = ref<Array<{ bookId: string; bookName: string; testament: string; chapters: number[] }>>([])
 const audioFileset = ref<string | null>(null)
 const textFileset = ref<string | null>(null)
@@ -347,7 +352,7 @@ function onTimeUpdate() {
     if (t >= timeCodes.value[i].start) {
       // Extract verse number from verseId (e.g. "GEN.1.3" → 3)
       const parts = timeCodes.value[i].verseId.split('.')
-      active = parseInt(parts[parts.length - 1], 10) || null
+      active = Number.parseInt(parts[parts.length - 1], 10) || null
       break
     }
   }
@@ -413,6 +418,7 @@ onMounted(async () => {
     books.value = data.books
     if (data.copyright) copyright.value = data.copyright
     if (data.name) bibleName.value = data.name
+    if (data.languageName) languageName.value = data.languageName
 
     if (books.value.length > 0) {
       // Default to first NT book if available, otherwise first book

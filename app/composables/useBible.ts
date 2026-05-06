@@ -47,6 +47,7 @@ interface BibleFilesets {
   source: BibleApiType
   copyright?: string
   name?: string
+  languageName?: string
 }
 
 // ── LUMO / DBP video types ──────────────────────────────────────────────
@@ -118,7 +119,7 @@ function parseDblHtmlVerses(html: string, bookId: string, chapter: number): Bibl
     // Extract verse number from the data-number attribute: ="1" ...>
     const numMatch = part.match(/="(\d+)"/)
     if (!numMatch) continue
-    const verseNum = parseInt(numMatch[1], 10)
+    const verseNum = Number.parseInt(numMatch[1], 10)
 
     // Find the end of the opening <span> tag (after the ">" that closes it)
     const closeAngle = part.indexOf('>')
@@ -158,8 +159,8 @@ function getVolumeSuffix(volumeId: string): number {
   const pos = volumeId.indexOf('-')
   if (pos > 0 && pos < volumeId.length - 1) {
     const suffix = volumeId.substring(pos + 1)
-    const n = parseInt(suffix, 10)
-    if (!isNaN(n)) return n
+    const n = Number.parseInt(suffix, 10)
+    if (!Number.isNaN(n)) return n
   }
   return 0
 }
@@ -243,7 +244,14 @@ async function getDbpFilesets(bibleAbbr: string): Promise<BibleFilesets> {
       : [],
   }))
 
-  return { audioFileset, textFileset, books, source: 'dbp' }
+  return {
+    audioFileset,
+    textFileset,
+    books,
+    source: 'dbp',
+    name: bible.name,
+    languageName: bible.language?.name || (typeof bible.language === 'string' ? bible.language : ''),
+  }
 }
 
 async function getDbpAudioChapter(
@@ -347,8 +355,8 @@ async function getDblFilesets(dblBibleId: string): Promise<BibleFilesets> {
   const books: BibleBook[] = rawBooks.map((b: any) => {
     const chapters = (b.chapters || [])
       .map((c: any) => {
-        const num = typeof c === 'object' ? parseInt(c.number, 10) : parseInt(c, 10)
-        return isNaN(num) ? 0 : num
+        const num = typeof c === 'object' ? Number.parseInt(c.number, 10) : Number.parseInt(c, 10)
+        return Number.isNaN(num) ? 0 : num
       })
       .filter((n: number) => n > 0)
     return {
@@ -371,6 +379,7 @@ async function getDblFilesets(dblBibleId: string): Promise<BibleFilesets> {
     source: 'dbl',
     copyright,
     name: bibleName,
+    languageName,
   }
 }
 
@@ -389,8 +398,8 @@ async function getDblAudioChapter(
   if (ch.timecodes && Array.isArray(ch.timecodes)) {
     timeCodes = ch.timecodes.map((tc: any) => ({
       verseId: tc.verseId || '',
-      start: parseFloat(tc.start) || 0,
-      end: parseFloat(tc.end) || 0,
+      start: Number.parseFloat(tc.start) || 0,
+      end: Number.parseFloat(tc.end) || 0,
     }))
   }
 

@@ -1,6 +1,6 @@
 <template>
   <div class="mx-auto pa-4" style="max-width: 600px">
-    <v-btn variant="text" prepend-icon="mdi-arrow-left" @click="$router.back()" class="mb-4">
+    <v-btn variant="text" prepend-icon="mdi-arrow-left" class="mb-4" @click="$router.back()">
       {{ $t('back') }}
     </v-btn>
 
@@ -35,6 +35,16 @@
       </v-list-item>
 
       <v-divider class="my-2" />
+      <v-list-subheader>Developer</v-list-subheader>
+      <v-list-item>
+        <v-list-item-title>Show IDs</v-list-item-title>
+        <v-list-item-subtitle>Display internal identifiers (script numbers, etc.) in the UI</v-list-item-subtitle>
+        <template #append>
+          <v-switch v-model="showIds" hide-details color="primary" @update:model-value="saveSettings" />
+        </template>
+      </v-list-item>
+
+      <v-divider class="my-2" />
       <v-list-subheader>Storage</v-list-subheader>
       <v-list-item @click="clearCache">
         <v-list-item-title>Clear cached data</v-list-item-title>
@@ -58,7 +68,7 @@
 </template>
 
 <script setup lang="ts">
-const { audioQuality, wifiOnlyDownloads, saveSettings, loadSettings } = useSettings()
+const { audioQuality, wifiOnlyDownloads, showIds, saveSettings, loadSettings } = useSettings()
 const platform = ref('Web')
 const cacheCleared = ref(false)
 
