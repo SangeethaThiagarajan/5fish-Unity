@@ -204,30 +204,13 @@
     <v-dialog v-model="menuOpen" max-width="300">
       <v-card v-if="menuProgram">
         <v-list density="compact">
-          <v-list-item
-            prepend-icon="mdi-play"
-            title="Play"
-            @click="
-              navigateTo(`/program/${menuProgram.id}`)
-              menuOpen = false
-            "
-          />
-          <v-list-item
-            prepend-icon="mdi-select"
-            title="Select"
-            @click="
-              enterSelect(menuProgram!.id)
-              menuOpen = false
-            "
-          />
+          <v-list-item prepend-icon="mdi-play" title="Play" @click="onMenuPlay" />
+          <v-list-item prepend-icon="mdi-select" title="Select" @click="onMenuSelect" />
           <v-list-item
             v-if="menuProgram.downloaded"
             prepend-icon="mdi-delete-outline"
             title="Delete download"
-            @click="
-              confirmDeleteOne(menuProgram!)
-              menuOpen = false
-            "
+            @click="onMenuDelete"
           />
         </v-list>
       </v-card>
@@ -250,15 +233,7 @@
 
 <script setup lang="ts">
 const { resolve: resolveThumb } = useThumbUrl()
-const {
-  init,
-  recentlyPlayed,
-  pinnedLanguages,
-  libraryLanguages,
-  unpinLanguage,
-  deleteDownloadedProgram,
-  removeProgramFromLibrary,
-} = useLibrary()
+const { init, recentlyPlayed, pinnedLanguages, libraryLanguages, unpinLanguage, deleteDownloadedProgram } = useLibrary()
 
 const tab = ref('programs')
 const gridView = ref(true)
@@ -360,6 +335,21 @@ function exitSelect() {
 function showMenu(prog: any) {
   menuProgram.value = prog
   menuOpen.value = true
+}
+
+function onMenuPlay() {
+  if (menuProgram.value) navigateTo(`/program/${menuProgram.value.id}`)
+  menuOpen.value = false
+}
+
+function onMenuSelect() {
+  if (menuProgram.value) enterSelect(menuProgram.value.id)
+  menuOpen.value = false
+}
+
+function onMenuDelete() {
+  if (menuProgram.value) confirmDeleteOne(menuProgram.value)
+  menuOpen.value = false
 }
 
 function confirmDeleteOne(prog: any) {

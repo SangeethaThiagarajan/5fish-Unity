@@ -44,10 +44,7 @@
             v-for="loc in availableLocales"
             :key="loc.code"
             :active="locale === loc.code"
-            @click="
-              setLocale(loc.code)
-              showLocaleMenu = false
-            "
+            @click="onLocalePick(loc.code)"
           >
             <v-list-item-title>{{ loc.name || loc.code }}</v-list-item-title>
           </v-list-item>
@@ -75,6 +72,11 @@ function toggleTheme(): void {
   const isDark = name.startsWith('dark')
   const suffix = name.substring(isDark ? 4 : 5)
   $vuetify.theme.global.name.value = (isDark ? 'light' : 'dark') + suffix
+}
+
+function onLocalePick(code: string) {
+  setLocale(code)
+  showLocaleMenu.value = false
 }
 
 async function shareApp() {
