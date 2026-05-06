@@ -12,7 +12,6 @@ import { test, expect } from '@playwright/test'
  */
 
 const PROG_GOOD_NEWS_SWAHILI = 'A19381'
-const PROG_GOOD_NEWS_ID = 'A19381'
 
 test.describe('program detail page', () => {
   test('Good News Swahili shows track durations and program type', async ({ page }) => {
@@ -171,7 +170,7 @@ test.describe('remove download', () => {
 
     const dlDone = new Promise<void>((resolve) => {
       page.on('console', (msg) => {
-        if (/downloadAllTracks (fetch|native) done/.test(msg.text())) resolve()
+        if (/downloadAllTracks (?:fetch|native) done/.test(msg.text())) resolve()
       })
       setTimeout(() => resolve(), 120000)
     })

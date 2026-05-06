@@ -1,6 +1,6 @@
 <template>
   <div class="mx-auto" style="max-width: 900px">
-    <v-btn variant="text" prepend-icon="mdi-arrow-left" @click="router.back()" class="mb-2 ml-2 mt-2">
+    <v-btn variant="text" prepend-icon="mdi-arrow-left" class="mb-2 ml-2 mt-2" @click="router.back()">
       {{ $t('back') }}
     </v-btn>
 
@@ -54,8 +54,8 @@
             size="large"
             :color="allDownloaded ? 'success' : 'default'"
             :loading="isDownloadingAll"
-            @click="onDownloadClick"
             :aria-label="allDownloaded ? 'Downloaded (tap to remove)' : 'Download All'"
+            @click="onDownloadClick"
           >
             <v-icon>{{ allDownloaded ? 'mdi-check-circle' : 'mdi-download' }}</v-icon>
           </v-btn>
@@ -162,25 +162,25 @@
           </div>
         </div>
         <div class="d-flex justify-center align-center pb-3">
-          <v-btn icon variant="text" :disabled="!hasPrevious" @click="playPrevious" size="small">
+          <v-btn icon variant="text" :disabled="!hasPrevious" size="small" @click="playPrevious">
             <v-icon>mdi-skip-previous</v-icon>
           </v-btn>
-          <v-btn icon variant="text" @click="seekBack" size="small">
+          <v-btn icon variant="text" size="small" @click="seekBack">
             <v-icon>mdi-rewind-10</v-icon>
           </v-btn>
-          <v-btn icon @click="togglePlayPause" size="large" color="primary">
+          <v-btn icon size="large" color="primary" @click="togglePlayPause">
             <v-icon size="32">{{ isPlaying ? 'mdi-pause' : 'mdi-play' }}</v-icon>
           </v-btn>
-          <v-btn icon variant="text" @click="seekForward" size="small">
+          <v-btn icon variant="text" size="small" @click="seekForward">
             <v-icon>mdi-fast-forward-10</v-icon>
           </v-btn>
-          <v-btn icon variant="text" :disabled="!hasNext" @click="playNext" size="small">
+          <v-btn icon variant="text" :disabled="!hasNext" size="small" @click="playNext">
             <v-icon>mdi-skip-next</v-icon>
           </v-btn>
-          <v-btn variant="text" size="x-small" class="ml-1" @click.stop="cycleSpeed" style="min-width: 40px">
+          <v-btn variant="text" size="x-small" class="ml-1" style="min-width: 40px" @click.stop="cycleSpeed">
             <span class="text-caption font-weight-bold">{{ playbackSpeed === 1 ? '1x' : playbackSpeed + 'x' }}</span>
           </v-btn>
-          <v-btn icon variant="text" @click="stopPlayback" size="x-small" class="ml-1">
+          <v-btn icon variant="text" size="x-small" class="ml-1" @click="stopPlayback">
             <v-icon size="20">mdi-stop</v-icon>
           </v-btn>
         </div>
@@ -229,8 +229,8 @@
                 icon
                 variant="text"
                 size="small"
-                @click.stop="onDownloadTrack(track)"
                 :disabled="getState(track.id).status === 'downloading'"
+                @click.stop="onDownloadTrack(track)"
               >
                 <v-icon v-if="getState(track.id).status === 'complete'" color="success" size="20"
                   >mdi-check-circle</v-icon
@@ -297,7 +297,7 @@ const {
   playbackSpeed,
   cycleSpeed,
 } = useNowPlaying()
-const { getProgram: getCachedProgram, getTracks: getCachedTracks, cacheProgram, cacheTracks } = useProgramCache()
+const { getProgram: getCachedProgram, cacheProgram, cacheTracks } = useProgramCache()
 
 const AUDIO_BASE = 'https://fivefish.org'
 

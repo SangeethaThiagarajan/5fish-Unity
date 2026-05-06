@@ -613,6 +613,7 @@ export function useTrackDownload() {
 
     // Remove manifest entry
     const manifest = await loadManifest()
+    // eslint-disable-next-line @typescript-eslint/no-dynamic-delete -- Record<string, T> needs delete to drop the key from the persisted JSON
     delete manifest[programId]
     await saveManifest(manifest)
 
@@ -709,7 +710,7 @@ export function useTrackDownload() {
     log('waitForDownloads', programId, 'count:', trackIds.length)
     const pending = new Set(trackIds)
 
-    await new Promise<void>((resolve, reject) => {
+    await new Promise<void>((resolve, _reject) => {
       let pollCount = 0
       const check = setInterval(async () => {
         pollCount++

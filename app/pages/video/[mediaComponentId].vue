@@ -1,6 +1,6 @@
 <template>
   <div class="mx-auto" style="max-width: 900px">
-    <v-btn variant="text" prepend-icon="mdi-arrow-left" @click="router.back()" class="mb-2 ml-2 mt-2">
+    <v-btn variant="text" prepend-icon="mdi-arrow-left" class="mb-2 ml-2 mt-2" @click="router.back()">
       {{ $t('back') }}
     </v-btn>
 
@@ -136,7 +136,7 @@
 const route = useRoute()
 const router = useRouter()
 const mediaComponentId = route.params.mediaComponentId as string
-const { getLanguageId, getVideos, getStreamingUrls } = useJesusFilm()
+const { getVideos, getStreamingUrls } = useJesusFilm()
 
 let hlsInstance: any = null
 

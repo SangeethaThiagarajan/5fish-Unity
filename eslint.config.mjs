@@ -18,6 +18,7 @@ export default createConfigForNuxt({
     files: ['**/*.{js,mjs,cjs,ts,vue}'],
     rules: {
       'vue/multi-word-component-names': 'off',
+      'no-empty': ['error', { allowEmptyCatch: true }],
       '@typescript-eslint/no-explicit-any': 'warn',
       '@typescript-eslint/no-unused-vars': [
         'warn',

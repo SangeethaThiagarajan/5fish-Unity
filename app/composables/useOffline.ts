@@ -4,7 +4,6 @@ const isOffline = ref(false)
 const connectionType = ref<string>('unknown')
 
 let initialized = false
-let cleanupCapacitor: (() => void) | null = null
 
 async function initCapacitorNetwork() {
   try {
@@ -13,29 +12,19 @@ async function initCapacitorNetwork() {
     isOffline.value = !status.connected
     connectionType.value = status.connectionType
 
-    const handle = await Network.addListener('networkStatusChange', (status) => {
+    await Network.addListener('networkStatusChange', (status) => {
       isOffline.value = !status.connected
       connectionType.value = status.connectionType
     })
-
-    cleanupCapacitor = () => handle.remove()
   } catch {
     // Capacitor not available — fall back to browser APIs
     isOffline.value = !navigator.onLine
-
-    const onOnline = () => {
+    window.addEventListener('online', () => {
       isOffline.value = false
-    }
-    const onOffline = () => {
+    })
+    window.addEventListener('offline', () => {
       isOffline.value = true
-    }
-    window.addEventListener('online', onOnline)
-    window.addEventListener('offline', onOffline)
-
-    cleanupCapacitor = () => {
-      window.removeEventListener('online', onOnline)
-      window.removeEventListener('offline', onOffline)
-    }
+    })
   }
 }
 

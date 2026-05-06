@@ -1,5 +1,4 @@
 import { defineNuxtConfig } from 'nuxt/config'
-import { md3 } from 'vuetify/blueprints'
 import { gapListConfig } from './config/gapList.config'
 import { gapSearchConfig } from './config/gapSearch.config'
 import { vuetifyConfig } from './config/vuetify.config'

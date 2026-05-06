@@ -127,26 +127,19 @@ const {
   isLanguagePinned,
   init: initLibrary,
   markProgramDownloaded,
-  addProgramToLibrary,
 } = useLibrary()
 const {
   prefetchPrograms,
   getCached,
-  cacheProgram,
-  cacheTracks,
   getProgram: fetchProgram,
   getTracks: fetchTracks,
 } = useProgramCache()
 const { getBibles, getLumoBibles } = useBible()
 const { getLanguageId: getArclightLangId, getVideos: getJesusFilmVideos } = useJesusFilm()
 const {
-  downloadAllTracks,
   queueNativeDownload,
   waitForDownloads,
-  checkDownloadedTracks,
   saveDownloadInfo,
-  getState: getDlState,
-  downloadStates: dlStates,
   getCompletedDownloads,
   reconcileOnResume,
 } = useTrackDownload()
