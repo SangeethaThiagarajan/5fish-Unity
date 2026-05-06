@@ -17,54 +17,22 @@
         subtitle="Manage downloaded audio"
         :to="localePath('/downloads')"
       />
-      <v-list-item
-        prepend-icon="mdi-share-variant"
-        title="Share app"
-        @click="shareApp"
-      />
+      <v-list-item prepend-icon="mdi-share-variant" title="Share app" @click="shareApp" />
 
       <v-divider class="my-1" />
 
       <!-- Settings & preferences -->
-      <v-list-item
-        prepend-icon="mdi-cog-outline"
-        title="Settings"
-        :to="localePath('/settings')"
-      />
-      <v-list-item
-        prepend-icon="mdi-translate"
-        :title="$t('language')"
-        @click="showLocaleMenu = true"
-      />
-      <v-list-item
-        prepend-icon="mdi-theme-light-dark"
-        :title="$t('toggle_theme')"
-        @click="toggleTheme"
-      />
+      <v-list-item prepend-icon="mdi-cog-outline" title="Settings" :to="localePath('/settings')" />
+      <v-list-item prepend-icon="mdi-translate" :title="$t('language')" @click="showLocaleMenu = true" />
+      <v-list-item prepend-icon="mdi-theme-light-dark" :title="$t('toggle_theme')" @click="toggleTheme" />
 
       <v-divider class="my-1" />
 
       <!-- Help & info -->
-      <v-list-item
-        prepend-icon="mdi-help-circle-outline"
-        title="Help"
-        :to="localePath('/help')"
-      />
-      <v-list-item
-        prepend-icon="mdi-phone-outline"
-        title="Contact us"
-        :to="localePath('/contact')"
-      />
-      <v-list-item
-        prepend-icon="mdi-message-text-outline"
-        title="Send feedback"
-        :to="localePath('/feedback')"
-      />
-      <v-list-item
-        prepend-icon="mdi-information-outline"
-        title="About 5fish"
-        :to="localePath('/about')"
-      />
+      <v-list-item prepend-icon="mdi-help-circle-outline" title="Help" :to="localePath('/help')" />
+      <v-list-item prepend-icon="mdi-phone-outline" title="Contact us" :to="localePath('/contact')" />
+      <v-list-item prepend-icon="mdi-message-text-outline" title="Send feedback" :to="localePath('/feedback')" />
+      <v-list-item prepend-icon="mdi-information-outline" title="About 5fish" :to="localePath('/about')" />
     </v-list>
 
     <!-- Language selector bottom sheet -->
@@ -76,7 +44,10 @@
             v-for="loc in availableLocales"
             :key="loc.code"
             :active="locale === loc.code"
-            @click="setLocale(loc.code); showLocaleMenu = false"
+            @click="
+              setLocale(loc.code)
+              showLocaleMenu = false
+            "
           >
             <v-list-item-title>{{ loc.name || loc.code }}</v-list-item-title>
           </v-list-item>
@@ -95,7 +66,7 @@ const showLocaleMenu = ref(false)
 
 const availableLocales = computed(() =>
   (locales.value as Array<{ code: string; name?: string }>)
-    .filter(l => l.code !== locale.value)
+    .filter((l) => l.code !== locale.value)
     .sort((a, b) => (a.name || a.code).localeCompare(b.name || b.code)),
 )
 
@@ -117,13 +88,15 @@ async function shareApp() {
       dialogTitle: 'Share 5fish',
     })
   } catch {
-    try { await navigator.clipboard.writeText(url) } catch {}
+    try {
+      await navigator.clipboard.writeText(url)
+    } catch {}
   }
 }
 </script>
 
 <style scoped>
 .grn-banner {
-  background-color: #00695C;
+  background-color: #00695c;
 }
 </style>

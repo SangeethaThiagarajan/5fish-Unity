@@ -1,11 +1,6 @@
 <template>
   <div class="mx-auto" style="max-width: 900px">
-    <v-btn
-      variant="text"
-      prepend-icon="mdi-arrow-left"
-      @click="router.back()"
-      class="mb-2 ml-2 mt-2"
-    >
+    <v-btn variant="text" prepend-icon="mdi-arrow-left" @click="router.back()" class="mb-2 ml-2 mt-2">
       {{ $t('back') }}
     </v-btn>
 
@@ -22,7 +17,7 @@
 
     <template v-else>
       <!-- Video Player -->
-      <div class="video-container" :class="{ 'fullscreen': isFullscreen }">
+      <div class="video-container" :class="{ fullscreen: isFullscreen }">
         <video
           ref="videoEl"
           :poster="posterUrl"
@@ -56,13 +51,7 @@
           <v-chip v-if="duration" size="small" variant="tonal" prepend-icon="mdi-clock-outline">
             {{ duration }}
           </v-chip>
-          <v-btn
-            v-if="shareUrl"
-            variant="tonal"
-            size="small"
-            prepend-icon="mdi-share-variant"
-            @click="share"
-          >
+          <v-btn v-if="shareUrl" variant="tonal" size="small" prepend-icon="mdi-share-variant" @click="share">
             Share
           </v-btn>
         </div>
@@ -163,11 +152,19 @@ const otherVideos = ref<any[]>([])
 const isFullscreen = ref(false)
 const videoEl = ref<HTMLVideoElement | null>(null)
 
-interface QualityOption { label: string; url: string }
+interface QualityOption {
+  label: string
+  url: string
+}
 const qualities = ref<QualityOption[]>([])
 const selectedQuality = ref('')
 
-interface SubtitleOption { languageId: number; languageName: string; languageTag: string; url: string }
+interface SubtitleOption {
+  languageId: number
+  languageName: string
+  languageTag: string
+  url: string
+}
 const subtitles = ref<SubtitleOption[]>([])
 const activeSubtitleIndex = ref(-1)
 
@@ -255,7 +252,9 @@ async function share() {
       dialogTitle: 'Share video',
     })
   } catch {
-    try { await navigator.clipboard.writeText(shareUrl.value) } catch {}
+    try {
+      await navigator.clipboard.writeText(shareUrl.value)
+    } catch {}
   }
 }
 
@@ -279,9 +278,9 @@ onMounted(async () => {
     shareUrl.value = urls.shareUrl
 
     // Build quality options from MP4 sources (deduplicate by URL)
-    const mp4s = urls.mp4.filter(m => m.url)
+    const mp4s = urls.mp4.filter((m) => m.url)
     const seen = new Set<string>()
-    const uniqueMp4s = mp4s.filter(m => {
+    const uniqueMp4s = mp4s.filter((m) => {
       if (seen.has(m.url)) return false
       seen.add(m.url)
       return true
@@ -311,7 +310,7 @@ onMounted(async () => {
 
     // Fetch video metadata + other videos for this language
     const videos = await getVideos(jfLanguageId.value)
-    const current = videos.find(v => v.mediaComponentId === mediaComponentId)
+    const current = videos.find((v) => v.mediaComponentId === mediaComponentId)
     if (current) {
       videoTitle.value = current.title
       videoDescription.value = current.longDescription || current.shortDescription
@@ -320,7 +319,7 @@ onMounted(async () => {
       videoTitle.value = mediaComponentId
     }
 
-    otherVideos.value = videos.filter(v => v.mediaComponentId !== mediaComponentId)
+    otherVideos.value = videos.filter((v) => v.mediaComponentId !== mediaComponentId)
   } catch (e: any) {
     error.value = e.message || 'Failed to load video'
   } finally {

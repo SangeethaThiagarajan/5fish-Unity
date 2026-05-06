@@ -30,12 +30,7 @@
         <v-list-item-title>Download over WiFi only</v-list-item-title>
         <v-list-item-subtitle>Prevent downloads on mobile data</v-list-item-subtitle>
         <template #append>
-          <v-switch
-            v-model="wifiOnlyDownloads"
-            hide-details
-            color="primary"
-            @update:model-value="saveSettings"
-          />
+          <v-switch v-model="wifiOnlyDownloads" hide-details color="primary" @update:model-value="saveSettings" />
         </template>
       </v-list-item>
 
@@ -58,9 +53,7 @@
       </v-list-item>
     </v-list>
 
-    <v-snackbar v-model="cacheCleared" color="success" :timeout="2000">
-      Cache cleared
-    </v-snackbar>
+    <v-snackbar v-model="cacheCleared" color="success" :timeout="2000"> Cache cleared </v-snackbar>
   </div>
 </template>
 
@@ -82,7 +75,9 @@ async function clearCache() {
     const { Preferences } = await import('@capacitor/preferences')
     await Preferences.remove({ key: 'programCache' })
   } catch {
-    try { localStorage.removeItem('programCache') } catch {}
+    try {
+      localStorage.removeItem('programCache')
+    } catch {}
   }
   cacheCleared.value = true
 }

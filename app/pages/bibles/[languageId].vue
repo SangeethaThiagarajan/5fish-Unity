@@ -58,7 +58,14 @@ onMounted(async () => {
     let iso = route.query.iso as string
     if (!iso) {
       const { data } = await useAsyncQuery(
-        gql`query GetLangIsoForBibles($ids: [ID]) { languages(ids: $ids) { id isoCode } }`,
+        gql`
+          query GetLangIsoForBibles($ids: [ID]) {
+            languages(ids: $ids) {
+              id
+              isoCode
+            }
+          }
+        `,
         { ids: [languageId] },
       ).catch(() => ({ data: ref(null) }))
       iso = data?.value?.languages?.[0]?.isoCode || ''

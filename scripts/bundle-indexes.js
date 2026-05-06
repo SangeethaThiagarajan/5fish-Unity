@@ -44,7 +44,9 @@ async function main() {
       const [gzipped] = await file.download()
       const contents = gunzipSync(gzipped)
       writeFileSync(outputPath, contents)
-      console.log(`  Saved ${outputPath} (${(contents.length / 1024).toFixed(0)} KB, decompressed from ${(gzipped.length / 1024).toFixed(0)} KB)`)
+      console.log(
+        `  Saved ${outputPath} (${(contents.length / 1024).toFixed(0)} KB, decompressed from ${(gzipped.length / 1024).toFixed(0)} KB)`,
+      )
     } catch (err) {
       console.error(`  Error downloading ${name}:`, err.message)
     }

@@ -23,8 +23,12 @@ async function initCapacitorNetwork() {
     // Capacitor not available — fall back to browser APIs
     isOffline.value = !navigator.onLine
 
-    const onOnline = () => { isOffline.value = false }
-    const onOffline = () => { isOffline.value = true }
+    const onOnline = () => {
+      isOffline.value = false
+    }
+    const onOffline = () => {
+      isOffline.value = true
+    }
     window.addEventListener('online', onOnline)
     window.addEventListener('offline', onOffline)
 

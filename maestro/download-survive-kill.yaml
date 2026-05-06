@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Downloaded program survives app kill and relaunch
 ---
-
 # Covers 5fish-offline-downloads REQ 3 (durability across WebView kills):
 # Download a program, force-kill the app, relaunch, confirm the downloaded
 # program still appears on the Downloads page.
@@ -14,25 +13,25 @@ name: Downloaded program survives app kill and relaunch
     timeout: 15000
 
 # Ensure we start on home page
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Step 2: Search for Good News Swahili and download it
 # (Same program as download-flow.yaml, so we know it's tractable at ~12-15s)
-- tapOn: "Search"
-- inputText: "Good News Swahili"
+- tapOn: 'Search'
+- inputText: 'Good News Swahili'
 - pressKey: Enter
 - waitForAnimationToEnd:
     timeout: 8000
 
-- tapOn: "Good News"
+- tapOn: 'Good News'
 - waitForAnimationToEnd:
     timeout: 15000
 
 - takeScreenshot: screenshots/survive-01-program-loaded
 
-- tapOn: "Download All"
+- tapOn: 'Download All'
 - takeScreenshot: screenshots/survive-02-download-started
 
 # Wait on the program page for the Download All button to flip to the
@@ -47,15 +46,15 @@ name: Downloaded program survives app kill and relaunch
 - takeScreenshot: screenshots/survive-03-download-complete
 
 # Step 3: Establish baseline — program should appear on Downloads page
-- tapOn: "More"
+- tapOn: 'More'
 - waitForAnimationToEnd:
     timeout: 3000
 
-- tapOn: "Downloads"
+- tapOn: 'Downloads'
 - waitForAnimationToEnd:
     timeout: 5000
 
-- assertVisible: "Good News"
+- assertVisible: 'Good News'
 
 - takeScreenshot: screenshots/survive-04-downloads-before-kill
 
@@ -66,7 +65,7 @@ name: Downloaded program survives app kill and relaunch
 
 - extendedWaitUntil:
     timeout: 2000
-    visible: "NO_SUCH_ELEMENT_JUST_WAITING"
+    visible: 'NO_SUCH_ELEMENT_JUST_WAITING'
     optional: true
 
 # Step 5: Relaunch. The manifest must be reloaded from durable storage
@@ -82,15 +81,15 @@ name: Downloaded program survives app kill and relaunch
 # relaunch may already land us on /downloads; in that case the taps below
 # are no-ops (Downloads/More still visible). If route-restore lands us
 # back on /downloads directly, the Downloads header is already showing.
-- tapOn: "More"
+- tapOn: 'More'
 - waitForAnimationToEnd:
     timeout: 3000
 
-- tapOn: "Downloads"
+- tapOn: 'Downloads'
 - waitForAnimationToEnd:
     timeout: 5000
 
 - takeScreenshot: screenshots/survive-06-downloads-after-relaunch
 
 # The key assertion: the downloaded program is still listed after the kill.
-- assertVisible: "Good News"
+- assertVisible: 'Good News'

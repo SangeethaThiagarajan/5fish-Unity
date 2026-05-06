@@ -16,7 +16,7 @@ let opfsRoot: FileSystemDirectoryHandle | null = null
 const logBuffer: string[] = []
 
 function log(...args: any[]) {
-  const msg = `[DL ${new Date().toISOString()}] ${args.map(a => typeof a === 'object' ? JSON.stringify(a) : String(a)).join(' ')}`
+  const msg = `[DL ${new Date().toISOString()}] ${args.map((a) => (typeof a === 'object' ? JSON.stringify(a) : String(a))).join(' ')}`
   console.log(msg)
   logBuffer.push(msg)
   if (Filesystem && Directory) {
@@ -186,7 +186,9 @@ async function ensureDownloader() {
       }
       // Other errors (e.g. invalid URL) are expected — the plugin is real
     }
-    try { await candidate.stop({ id: '__probe__' }) } catch {}
+    try {
+      await candidate.stop({ id: '__probe__' })
+    } catch {}
 
     Downloader = candidate
 
@@ -322,7 +324,9 @@ export function useTrackDownload() {
         const exists = size > 1000
         log('isDownloaded (OPFS)', trackId, '→', exists, 'size:', size)
         return exists
-      } catch { return false }
+      } catch {
+        return false
+      }
     }
     if (!Filesystem) return false
     try {
@@ -345,7 +349,9 @@ export function useTrackDownload() {
         const file = await opfsReadFile(trackPath(programId, trackId))
         if (!file || file.size < 1000) return null
         return URL.createObjectURL(file)
-      } catch { return null }
+      } catch {
+        return null
+      }
     }
     if (!Filesystem) return null
     try {
@@ -360,11 +366,7 @@ export function useTrackDownload() {
   }
 
   /** Download using native background downloader */
-  async function downloadTrackNative(
-    programId: string,
-    trackId: string,
-    audioUrl: string,
-  ): Promise<boolean> {
+  async function downloadTrackNative(programId: string, trackId: string, audioUrl: string): Promise<boolean> {
     await ensureFilesystem()
     if (!Filesystem) {
       log('downloadTrackNative ABORT: no Filesystem')
@@ -418,9 +420,23 @@ export function useTrackDownload() {
           if (pollCount <= 5 || pollCount % 20 === 0) {
             log('poll', trackId, 'count:', pollCount, 'status:', s?.status, 'progress:', s?.progress)
           }
-          if (!s) { clearInterval(check); reject(new Error('State lost')); return }
-          if (s.status === 'complete') { clearInterval(check); log('poll complete:', trackId); resolve(); return }
-          if (s.status === 'error') { clearInterval(check); log('poll error:', trackId); reject(new Error('Download failed')); return }
+          if (!s) {
+            clearInterval(check)
+            reject(new Error('State lost'))
+            return
+          }
+          if (s.status === 'complete') {
+            clearInterval(check)
+            log('poll complete:', trackId)
+            resolve()
+            return
+          }
+          if (s.status === 'error') {
+            clearInterval(check)
+            log('poll error:', trackId)
+            reject(new Error('Download failed'))
+            return
+          }
 
           // Every 5th poll, also check the filesystem directly
           // This catches downloads that completed while the app was backgrounded
@@ -441,7 +457,14 @@ export function useTrackDownload() {
         // Timeout after 10 minutes
         setTimeout(() => {
           clearInterval(check)
-          log('poll TIMEOUT:', trackId, 'status:', downloadStates[trackId]?.status, 'progress:', downloadStates[trackId]?.progress)
+          log(
+            'poll TIMEOUT:',
+            trackId,
+            'status:',
+            downloadStates[trackId]?.status,
+            'progress:',
+            downloadStates[trackId]?.progress,
+          )
           reject(new Error('Download timeout'))
         }, 600_000)
       })
@@ -457,11 +480,7 @@ export function useTrackDownload() {
   }
 
   /** Download using fetch (foreground only, works on web via OPFS) */
-  async function downloadTrackFetch(
-    programId: string,
-    trackId: string,
-    audioUrl: string,
-  ): Promise<boolean> {
+  async function downloadTrackFetch(programId: string, trackId: string, audioUrl: string): Promise<boolean> {
     await ensureFilesystem()
     if (!Filesystem && !useOpfs) {
       log('downloadTrackFetch ABORT: no Filesystem or OPFS')
@@ -544,11 +563,7 @@ export function useTrackDownload() {
     }
   }
 
-  async function downloadTrack(
-    programId: string,
-    trackId: string,
-    audioUrl: string,
-  ): Promise<boolean> {
+  async function downloadTrack(programId: string, trackId: string, audioUrl: string): Promise<boolean> {
     await ensureDownloader()
     const canNative = Downloader && Downloader !== false && typeof Downloader.download === 'function' && Filesystem
     log('downloadTrack', trackId, 'native:', !!canNative, 'opfs:', useOpfs, 'url:', audioUrl.substring(0, 60))
@@ -690,11 +705,7 @@ export function useTrackDownload() {
    * Wait for a set of tracks to all finish downloading.
    * Checks both in-memory state and the filesystem (for background completions).
    */
-  async function waitForDownloads(
-    programId: string,
-    trackIds: string[],
-    timeoutMs = 600_000,
-  ): Promise<void> {
+  async function waitForDownloads(programId: string, trackIds: string[], timeoutMs = 600_000): Promise<void> {
     log('waitForDownloads', programId, 'count:', trackIds.length)
     const pending = new Set(trackIds)
 
@@ -746,7 +757,17 @@ export function useTrackDownload() {
   ) {
     await ensureDownloader()
     const useNative = Downloader && Downloader !== false && typeof Downloader.download === 'function'
-    log('downloadAllTracks', programId, 'tracks:', tracks.length, 'native:', useNative, 'Downloader:', typeof Downloader, Downloader)
+    log(
+      'downloadAllTracks',
+      programId,
+      'tracks:',
+      tracks.length,
+      'native:',
+      useNative,
+      'Downloader:',
+      typeof Downloader,
+      Downloader,
+    )
 
     if (useNative) {
       // With native downloader, kick off all downloads concurrently

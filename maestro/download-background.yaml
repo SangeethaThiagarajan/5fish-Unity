@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Background download - verify downloads continue when app is backgrounded
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,26 +8,26 @@ name: Background download - verify downloads continue when app is backgrounded
     timeout: 15000
 
 # Ensure we start on home page
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Search for Good News in Swahili and navigate to program page
-- tapOn: "Search"
-- inputText: "Good News Swahili"
+- tapOn: 'Search'
+- inputText: 'Good News Swahili'
 - pressKey: Enter
 - waitForAnimationToEnd:
     timeout: 8000
 
 # Tap on Good News program result
-- tapOn: "Good News"
+- tapOn: 'Good News'
 - waitForAnimationToEnd:
     timeout: 15000
 
 - takeScreenshot: screenshots/bg-01-program-loaded
 
 # Tap Download All
-- tapOn: "Download All"
+- tapOn: 'Download All'
 
 - takeScreenshot: screenshots/bg-02-download-started
 
@@ -44,7 +43,7 @@ name: Background download - verify downloads continue when app is backgrounded
 # Wait 30 seconds in the background for downloads to complete
 - extendedWaitUntil:
     timeout: 30000
-    visible: "NO_SUCH_ELEMENT_JUST_WAITING"
+    visible: 'NO_SUCH_ELEMENT_JUST_WAITING'
     optional: true
 
 # Return to the app
@@ -61,15 +60,15 @@ name: Background download - verify downloads continue when app is backgrounded
 - takeScreenshot: screenshots/bg-05-after-settle
 
 # Navigate to Downloads page to verify
-- tapOn: "More"
+- tapOn: 'More'
 - waitForAnimationToEnd:
     timeout: 3000
 
-- tapOn: "Downloads"
+- tapOn: 'Downloads'
 - waitForAnimationToEnd:
     timeout: 5000
 
 - takeScreenshot: screenshots/bg-06-downloads-page
 
 # Verify downloaded content appears
-- assertVisible: "Good News"
+- assertVisible: 'Good News'

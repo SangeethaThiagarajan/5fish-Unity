@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Device orientation change between portrait and landscape
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,8 +8,8 @@ name: Device orientation change between portrait and landscape
     timeout: 15000
 
 # Verify app loaded in portrait
-- assertVisible: "Search"
-- assertVisible: "Select a Region"
+- assertVisible: 'Search'
+- assertVisible: 'Select a Region'
 
 - takeScreenshot: screenshots/140-orientation-portrait
 
@@ -21,21 +20,21 @@ name: Device orientation change between portrait and landscape
 # by testing layout stability through navigation.
 
 # Navigate to several pages to verify layout stability
-- tapOn: "More"
+- tapOn: 'More'
 - waitForAnimationToEnd:
     timeout: 3000
 
-- assertVisible: "Settings"
-- assertVisible: "Downloads"
+- assertVisible: 'Settings'
+- assertVisible: 'Downloads'
 
 - takeScreenshot: screenshots/141-orientation-more-page
 
 # Navigate to Settings to verify a detail page
-- tapOn: "Settings"
+- tapOn: 'Settings'
 - waitForAnimationToEnd:
     timeout: 3000
 
-- assertVisible: "Audio Quality"
+- assertVisible: 'Audio Quality'
 
 - takeScreenshot: screenshots/142-orientation-settings
 
@@ -45,21 +44,21 @@ name: Device orientation change between portrait and landscape
     timeout: 3000
 
 # Go to Discover
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
-- assertVisible: "Search"
-- assertVisible: "Select a Region"
+- assertVisible: 'Search'
+- assertVisible: 'Select a Region'
 
 - takeScreenshot: screenshots/143-orientation-back-to-home
 
 # Navigate to My Library to test tab layout
-- tapOn: "My Library"
+- tapOn: 'My Library'
 - waitForAnimationToEnd:
     timeout: 3000
 
-- assertVisible: "Programs"
-- assertVisible: "Languages"
+- assertVisible: 'Programs'
+- assertVisible: 'Languages'
 
 - takeScreenshot: screenshots/144-orientation-library

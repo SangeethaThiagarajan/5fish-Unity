@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Pin and unpin language, verify in My Library
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,13 +8,13 @@ name: Pin and unpin language, verify in My Library
     timeout: 15000
 
 # Ensure we start on home page
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Search for a language to pin
-- tapOn: "Search"
-- inputText: "French"
+- tapOn: 'Search'
+- inputText: 'French'
 - hideKeyboard
 - waitForAnimationToEnd:
     timeout: 5000
@@ -24,7 +23,7 @@ name: Pin and unpin language, verify in My Library
 
 # Tap on first search result (French)
 - tapOn:
-    point: "50%,30%"
+    point: '50%,30%'
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -32,19 +31,19 @@ name: Pin and unpin language, verify in My Library
 
 # Tap the pin button (top-right corner of the language page header)
 - tapOn:
-    point: "93%,8%"
+    point: '93%,8%'
 - waitForAnimationToEnd:
     timeout: 2000
 
 - takeScreenshot: screenshots/112-pin-language-pinned
 
 # Navigate to My Library to verify the pinned language appears
-- tapOn: "My Library"
+- tapOn: 'My Library'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # The Library page defaults to the Programs tab; switch to Languages tab
-- tapOn: "Languages"
+- tapOn: 'Languages'
 - waitForAnimationToEnd:
     timeout: 2000
 
@@ -58,24 +57,24 @@ name: Pin and unpin language, verify in My Library
 
 # Tap on French to go back to its language page (use point-based tap since it is in a v-card)
 - tapOn:
-    point: "50%,50%"
+    point: '50%,50%'
 - waitForAnimationToEnd:
     timeout: 15000
 
 # Tap the pin button again to unpin (now shows mdi-pin-off)
 - tapOn:
-    point: "93%,8%"
+    point: '93%,8%'
 - waitForAnimationToEnd:
     timeout: 2000
 
 - takeScreenshot: screenshots/115-pin-language-unpinned
 
 # Navigate back to My Library > Languages to verify removal
-- tapOn: "My Library"
+- tapOn: 'My Library'
 - waitForAnimationToEnd:
     timeout: 3000
 
-- tapOn: "Languages"
+- tapOn: 'Languages'
 - waitForAnimationToEnd:
     timeout: 2000
 

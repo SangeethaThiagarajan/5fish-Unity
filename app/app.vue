@@ -1,11 +1,7 @@
 <template>
   <NuxtLoadingIndicator />
   <!-- Mini Now Playing Bar -->
-  <div
-    v-if="showMiniPlayer"
-    class="now-playing-bar"
-    @click="navigateTo(`/program/${currentProgram.id}`)"
-  >
+  <div v-if="showMiniPlayer" class="now-playing-bar" @click="navigateTo(`/program/${currentProgram.id}`)">
     <div class="d-flex align-center px-3 py-2">
       <v-avatar size="36" rounded class="mr-3 flex-shrink-0">
         <img
@@ -39,8 +35,15 @@
 <script setup lang="ts">
 const { resolve: resolveThumb } = useThumbUrl()
 const {
-  currentTrack, currentProgram, isPlaying, hasNext, hasPrevious,
-  togglePlayPause, stopPlayback, playNext, playPrevious,
+  currentTrack,
+  currentProgram,
+  isPlaying,
+  hasNext,
+  hasPrevious,
+  togglePlayPause,
+  stopPlayback,
+  playNext,
+  playPrevious,
 } = useNowPlaying()
 
 const showMiniPlayer = computed(() => {

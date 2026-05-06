@@ -1,11 +1,6 @@
 <template>
   <div class="mx-auto" style="max-width: 900px">
-    <v-btn
-      variant="text"
-      prepend-icon="mdi-arrow-left"
-      @click="router.back()"
-      class="mb-2 ml-2 mt-2"
-    >
+    <v-btn variant="text" prepend-icon="mdi-arrow-left" @click="router.back()" class="mb-2 ml-2 mt-2">
       {{ $t('back') }}
     </v-btn>
 
@@ -27,7 +22,9 @@
       />
       <div class="pa-3">
         <div class="text-subtitle-1 font-weight-medium">
-          {{ currentPassage.bookName }} {{ currentPassage.chapterStart }}:{{ currentPassage.verseStart }}–{{ currentPassage.verseEnd }}
+          {{ currentPassage.bookName }} {{ currentPassage.chapterStart }}:{{ currentPassage.verseStart }}–{{
+            currentPassage.verseEnd
+          }}
         </div>
         <div class="text-caption text-medium-emphasis">
           {{ formatDuration(currentPassage.duration) }}
@@ -78,14 +75,14 @@
                 {{ formatDuration(passage.duration) }}
               </div>
             </div>
-            <v-icon size="24" class="ml-2">{{ currentPath === passage.path ? 'mdi-play-circle' : 'mdi-play-circle-outline' }}</v-icon>
+            <v-icon size="24" class="ml-2">{{
+              currentPath === passage.path ? 'mdi-play-circle' : 'mdi-play-circle-outline'
+            }}</v-icon>
           </div>
         </v-card>
       </div>
 
-      <v-alert v-if="groupedBooks.length === 0" type="info" variant="tonal">
-        No passages available.
-      </v-alert>
+      <v-alert v-if="groupedBooks.length === 0" type="info" variant="tonal"> No passages available. </v-alert>
     </div>
   </div>
 </template>
@@ -111,13 +108,72 @@ const videoEl = ref<HTMLVideoElement | null>(null)
 let hlsInstance: any = null
 
 const BOOK_ORDER = [
-  'GEN', 'EXO', 'LEV', 'NUM', 'DEU', 'JOS', 'JDG', 'RUT', '1SA', '2SA', '1KI', '2KI',
-  '1CH', '2CH', 'EZR', 'NEH', 'EST', 'JOB', 'PSA', 'PRO', 'ECC', 'SNG', 'ISA', 'JER',
-  'LAM', 'EZK', 'DAN', 'HOS', 'JOL', 'AMO', 'OBA', 'JON', 'MIC', 'NAM', 'HAB', 'ZEP',
-  'HAG', 'ZEC', 'MAL',
-  'MAT', 'MRK', 'LUK', 'JHN', 'ACT', 'ROM', '1CO', '2CO', 'GAL', 'EPH', 'PHP', 'COL',
-  '1TH', '2TH', '1TI', '2TI', 'TIT', 'PHM', 'HEB', 'JAS', '1PE', '2PE', '1JN', '2JN',
-  '3JN', 'JUD', 'REV',
+  'GEN',
+  'EXO',
+  'LEV',
+  'NUM',
+  'DEU',
+  'JOS',
+  'JDG',
+  'RUT',
+  '1SA',
+  '2SA',
+  '1KI',
+  '2KI',
+  '1CH',
+  '2CH',
+  'EZR',
+  'NEH',
+  'EST',
+  'JOB',
+  'PSA',
+  'PRO',
+  'ECC',
+  'SNG',
+  'ISA',
+  'JER',
+  'LAM',
+  'EZK',
+  'DAN',
+  'HOS',
+  'JOL',
+  'AMO',
+  'OBA',
+  'JON',
+  'MIC',
+  'NAM',
+  'HAB',
+  'ZEP',
+  'HAG',
+  'ZEC',
+  'MAL',
+  'MAT',
+  'MRK',
+  'LUK',
+  'JHN',
+  'ACT',
+  'ROM',
+  '1CO',
+  '2CO',
+  'GAL',
+  'EPH',
+  'PHP',
+  'COL',
+  '1TH',
+  '2TH',
+  '1TI',
+  '2TI',
+  'TIT',
+  'PHM',
+  'HEB',
+  'JAS',
+  '1PE',
+  '2PE',
+  '1JN',
+  '2JN',
+  '3JN',
+  'JUD',
+  'REV',
 ]
 
 const groupedBooks = computed(() => {
@@ -198,7 +254,7 @@ function onEnded() {
   // Auto-advance to next passage
   if (!currentPassage.value) return
   const flat = passages.value
-  const idx = flat.findIndex(p => p.path === currentPassage.value?.path)
+  const idx = flat.findIndex((p) => p.path === currentPassage.value?.path)
   if (idx >= 0 && idx < flat.length - 1) {
     playPassage(flat[idx + 1])
   }

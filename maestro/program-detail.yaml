@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Program detail shows track durations and type badge
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,8 +8,8 @@ name: Program detail shows track durations and type badge
     timeout: 15000
 
 # Search for a language to find programs
-- tapOn: "Search"
-- inputText: "English"
+- tapOn: 'Search'
+- inputText: 'English'
 - waitForAnimationToEnd:
     timeout: 5000
 
@@ -18,7 +17,7 @@ name: Program detail shows track durations and type badge
 
 # Tap on first English result
 - tapOn:
-    text: "English"
+    text: 'English'
     index: 0
 - waitForAnimationToEnd:
     timeout: 8000

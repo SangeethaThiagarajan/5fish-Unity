@@ -123,9 +123,9 @@ test.describe('5fish Web App', () => {
       try {
         // Verify HTMLAudioElement is available (the fallback mechanism)
         const audio = new Audio()
-        return typeof audio.play === 'function'
-          && typeof audio.pause === 'function'
-          && typeof audio.currentTime === 'number'
+        return (
+          typeof audio.play === 'function' && typeof audio.pause === 'function' && typeof audio.currentTime === 'number'
+        )
       } catch {
         return false
       }
@@ -142,7 +142,9 @@ test.describe('5fish Web App', () => {
       try {
         const root = await navigator.storage.getDirectory()
         return !!root
-      } catch { return false }
+      } catch {
+        return false
+      }
     })
     test.skip(!opfsOk, 'OPFS not available in this browser context')
 
@@ -157,9 +159,12 @@ test.describe('5fish Web App', () => {
     await expect(page.locator('[aria-label="Download All"]')).toBeVisible({ timeout: 15000 })
 
     // Click Download All and wait for completion
-    const dlDone = new Promise<void>(resolve => {
-      page.on('console', msg => {
-        if (msg.text().includes('downloadAllTracks fetch done') || msg.text().includes('downloadAllTracks native done')) {
+    const dlDone = new Promise<void>((resolve) => {
+      page.on('console', (msg) => {
+        if (
+          msg.text().includes('downloadAllTracks fetch done') ||
+          msg.text().includes('downloadAllTracks native done')
+        ) {
           resolve()
         }
       })

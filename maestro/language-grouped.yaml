@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Language page shows programs grouped by type
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,7 +8,7 @@ name: Language page shows programs grouped by type
     timeout: 15000
 
 # Navigate to Africa > a country > a language
-- tapOn: "Africa"
+- tapOn: 'Africa'
 - waitForAnimationToEnd:
     timeout: 8000
 
@@ -19,9 +18,9 @@ name: Language page shows programs grouped by type
 - scroll
 - runFlow:
     when:
-      visible: "Ghana"
+      visible: 'Ghana'
     commands:
-      - tapOn: "Ghana"
+      - tapOn: 'Ghana'
       - waitForAnimationToEnd:
           timeout: 8000
       - takeScreenshot: screenshots/21-ghana-languages

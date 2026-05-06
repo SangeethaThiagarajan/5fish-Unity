@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Back button navigation through deep app hierarchy
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,18 +8,18 @@ name: Back button navigation through deep app hierarchy
     timeout: 15000
 
 # Ensure we start on home page
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Verify we start on the home/Discover page
-- assertVisible: "Search"
+- assertVisible: 'Search'
 
 - takeScreenshot: screenshots/130-backnav-home
 
 # Search for Swahili
-- tapOn: "Search"
-- inputText: "Swahili"
+- tapOn: 'Search'
+- inputText: 'Swahili'
 - hideKeyboard
 - waitForAnimationToEnd:
     timeout: 5000
@@ -29,7 +28,7 @@ name: Back button navigation through deep app hierarchy
 
 # Tap on first search result to go to language page
 - tapOn:
-    point: "50%,30%"
+    point: '50%,30%'
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -37,7 +36,7 @@ name: Back button navigation through deep app hierarchy
 
 # Tap on a program to go to program detail (deepest page)
 - tapOn:
-    point: "50%,55%"
+    point: '50%,55%'
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -46,19 +45,19 @@ name: Back button navigation through deep app hierarchy
 # --- Begin back navigation ---
 
 # Tap app BACK button — should return to language page
-- tapOn: "BACK"
+- tapOn: 'BACK'
 - waitForAnimationToEnd:
     timeout: 5000
 
 - takeScreenshot: screenshots/134-backnav-back-to-language
 
 # Tap app BACK button — should return to home
-- tapOn: "BACK"
+- tapOn: 'BACK'
 - waitForAnimationToEnd:
     timeout: 5000
 
 - takeScreenshot: screenshots/135-backnav-back-to-home
 
 # Verify home page elements are visible
-- assertVisible: "Search"
+- assertVisible: 'Search'
 - takeScreenshot: screenshots/136-backnav-home-verified

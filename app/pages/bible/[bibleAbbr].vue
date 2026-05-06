@@ -53,9 +53,7 @@
               <v-icon size="28">{{ audioPlaying ? 'mdi-pause' : 'mdi-play' }}</v-icon>
             </v-btn>
             <div class="flex-grow-1 ml-2">
-              <div class="text-body-2 font-weight-medium">
-                {{ selectedBookName }} {{ selectedChapter }}
-              </div>
+              <div class="text-body-2 font-weight-medium">{{ selectedBookName }} {{ selectedChapter }}</div>
               <div class="text-caption text-medium-emphasis">
                 {{ isChapterDownloaded ? 'Downloaded' : 'Audio' }}
               </div>
@@ -98,7 +96,11 @@
           <span
             v-for="verse in verses"
             :key="verse.verseStart"
-            :ref="el => { if (verse.verseStart === activeVerseNum) activeVerseEl = el as Element | null }"
+            :ref="
+              (el) => {
+                if (verse.verseStart === activeVerseNum) activeVerseEl = el as Element | null
+              }
+            "
             class="verse"
             :class="{ 'verse-active': activeVerseNum === verse.verseStart }"
           >
@@ -115,12 +117,8 @@
 
       <!-- Chapter Navigation -->
       <div class="d-flex justify-center ga-4 pb-4">
-        <v-btn variant="tonal" :disabled="!hasPrevChapter" @click="prevChapter">
-          Previous Chapter
-        </v-btn>
-        <v-btn variant="tonal" :disabled="!hasNextChapter" @click="nextChapter">
-          Next Chapter
-        </v-btn>
+        <v-btn variant="tonal" :disabled="!hasPrevChapter" @click="prevChapter"> Previous Chapter </v-btn>
+        <v-btn variant="tonal" :disabled="!hasNextChapter" @click="nextChapter"> Next Chapter </v-btn>
       </div>
 
       <!-- Copyright -->
@@ -149,7 +147,9 @@ const audioFileset = ref<string | null>(null)
 const textFileset = ref<string | null>(null)
 const selectedBook = ref('')
 const selectedChapter = ref(1)
-const verses = ref<Array<{ bookId: string; bookName: string; chapter: number; verseStart: number; verseText: string }>>([])
+const verses = ref<Array<{ bookId: string; bookName: string; chapter: number; verseStart: number; verseText: string }>>(
+  [],
+)
 const audioUrl = ref<string | null>(null)
 const audioPlaying = ref(false)
 const audioEl = ref<HTMLAudioElement | null>(null)
@@ -207,7 +207,11 @@ async function downloadChapter() {
 
   downloadProgress.value = 0
   try {
-    await Filesystem.mkdir({ path: `bible/${bibleAbbr}/${selectedBook.value.split('_')[0]}`, directory: FsDirectory.Data, recursive: true }).catch(() => {})
+    await Filesystem.mkdir({
+      path: `bible/${bibleAbbr}/${selectedBook.value.split('_')[0]}`,
+      directory: FsDirectory.Data,
+      recursive: true,
+    }).catch(() => {})
 
     const response = await fetch(streamingUrl.value)
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
@@ -234,12 +238,19 @@ async function downloadChapter() {
       fr.readAsDataURL(blob)
     })
 
-    await Filesystem.writeFile({ path: chapterPath(selectedBook.value, selectedChapter.value), directory: FsDirectory.Data, data: base64 })
+    await Filesystem.writeFile({
+      path: chapterPath(selectedBook.value, selectedChapter.value),
+      directory: FsDirectory.Data,
+      data: base64,
+    })
     downloadProgress.value = null
     isChapterDownloaded.value = true
 
     // Use local file for playback
-    const uri = await Filesystem.getUri({ path: chapterPath(selectedBook.value, selectedChapter.value), directory: FsDirectory.Data })
+    const uri = await Filesystem.getUri({
+      path: chapterPath(selectedBook.value, selectedChapter.value),
+      directory: FsDirectory.Data,
+    })
     audioUrl.value = uri.uri
   } catch (e) {
     console.error('Bible chapter download failed:', e)
@@ -248,26 +259,26 @@ async function downloadChapter() {
 }
 
 const currentChapters = computed(() => {
-  const book = books.value.find(b => b.bookId === selectedBook.value)
+  const book = books.value.find((b) => b.bookId === selectedBook.value)
   return book?.chapters || []
 })
 
 const selectedBookName = computed(() => {
-  const book = books.value.find(b => b.bookId === selectedBook.value)
+  const book = books.value.find((b) => b.bookId === selectedBook.value)
   return book?.bookName || selectedBook.value
 })
 
 const hasPrevChapter = computed(() => {
   const idx = currentChapters.value.indexOf(selectedChapter.value)
   if (idx > 0) return true
-  const bookIdx = books.value.findIndex(b => b.bookId === selectedBook.value)
+  const bookIdx = books.value.findIndex((b) => b.bookId === selectedBook.value)
   return bookIdx > 0
 })
 
 const hasNextChapter = computed(() => {
   const idx = currentChapters.value.indexOf(selectedChapter.value)
   if (idx < currentChapters.value.length - 1) return true
-  const bookIdx = books.value.findIndex(b => b.bookId === selectedBook.value)
+  const bookIdx = books.value.findIndex((b) => b.bookId === selectedBook.value)
   return bookIdx < books.value.length - 1
 })
 
@@ -367,7 +378,7 @@ function prevChapter() {
     selectedChapter.value = currentChapters.value[idx - 1]
     loadChapter()
   } else {
-    const bookIdx = books.value.findIndex(b => b.bookId === selectedBook.value)
+    const bookIdx = books.value.findIndex((b) => b.bookId === selectedBook.value)
     if (bookIdx > 0) {
       const prevBook = books.value[bookIdx - 1]
       selectedBook.value = prevBook.bookId
@@ -383,7 +394,7 @@ function nextChapter() {
     selectedChapter.value = currentChapters.value[idx + 1]
     loadChapter()
   } else {
-    const bookIdx = books.value.findIndex(b => b.bookId === selectedBook.value)
+    const bookIdx = books.value.findIndex((b) => b.bookId === selectedBook.value)
     if (bookIdx < books.value.length - 1) {
       const nextBook = books.value[bookIdx + 1]
       selectedBook.value = nextBook.bookId
@@ -405,7 +416,7 @@ onMounted(async () => {
 
     if (books.value.length > 0) {
       // Default to first NT book if available, otherwise first book
-      const ntBook = books.value.find(b => b.testament === 'NT')
+      const ntBook = books.value.find((b) => b.testament === 'NT')
       const firstBook = ntBook || books.value[0]
       selectedBook.value = firstBook.bookId
       selectedChapter.value = firstBook.chapters[0] || 1

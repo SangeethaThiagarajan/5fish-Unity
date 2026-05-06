@@ -27,8 +27,18 @@
 
       <v-list-item v-for="api in apiStatus" :key="api.name">
         <template #prepend>
-          <v-icon :color="api.status === 'ok' ? 'success' : api.status === 'checking' ? 'grey' : 'error'" size="16" class="mr-3">
-            {{ api.status === 'ok' ? 'mdi-check-circle' : api.status === 'checking' ? 'mdi-progress-clock' : 'mdi-alert-circle' }}
+          <v-icon
+            :color="api.status === 'ok' ? 'success' : api.status === 'checking' ? 'grey' : 'error'"
+            size="16"
+            class="mr-3"
+          >
+            {{
+              api.status === 'ok'
+                ? 'mdi-check-circle'
+                : api.status === 'checking'
+                  ? 'mdi-progress-clock'
+                  : 'mdi-alert-circle'
+            }}
           </v-icon>
         </template>
         <v-list-item-title>{{ api.name }}</v-list-item-title>
@@ -59,13 +69,9 @@
       </v-list-item>
     </v-list>
 
-    <v-btn variant="tonal" block class="mt-4" @click="copyDiagnostics">
-      Copy diagnostics
-    </v-btn>
+    <v-btn variant="tonal" block class="mt-4" @click="copyDiagnostics"> Copy diagnostics </v-btn>
 
-    <v-snackbar v-model="copied" color="success" :timeout="2000">
-      Copied to clipboard
-    </v-snackbar>
+    <v-snackbar v-model="copied" color="success" :timeout="2000"> Copied to clipboard </v-snackbar>
   </div>
 </template>
 
@@ -75,7 +81,11 @@ const networkType = ref('checking...')
 const copied = ref(false)
 const { dataSourceLoadStates } = useGapSearch()
 
-interface ApiCheck { name: string; status: 'checking' | 'ok' | 'error'; latency?: number }
+interface ApiCheck {
+  name: string
+  status: 'checking' | 'ok' | 'error'
+  latency?: number
+}
 const apiStatus = ref<ApiCheck[]>([
   { name: 'GRN GraphQL', status: 'checking' },
   { name: 'Arclight (Jesus Film)', status: 'checking' },
@@ -84,7 +94,7 @@ const apiStatus = ref<ApiCheck[]>([
 
 const indexStatus = computed(() => {
   const states = dataSourceLoadStates.value
-  const loaded = Object.values(states).filter(s => s === 'loaded').length
+  const loaded = Object.values(states).filter((s) => s === 'loaded').length
   const total = Object.keys(states).length
   if (total === 0) return 'Not initialized'
   if (loaded === total) return `${loaded}/${total} loaded`
@@ -118,7 +128,7 @@ async function copyDiagnostics() {
     `Indexes: ${indexStatus.value}`,
     '',
     'API Status:',
-    ...apiStatus.value.map(a => `  ${a.name}: ${a.status}${a.latency ? ` (${a.latency}ms)` : ''}`),
+    ...apiStatus.value.map((a) => `  ${a.name}: ${a.status}${a.latency ? ` (${a.latency}ms)` : ''}`),
     '',
     `Date: ${new Date().toISOString()}`,
   ]

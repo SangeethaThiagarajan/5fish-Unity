@@ -25,9 +25,11 @@ We now want to consume those fields from 5fish so the viewer becomes determinist
 ## Capabilities
 
 ### New Capabilities
+
 - `track-script-viewer`: rendering per-picture script text alongside an audio track, with deterministic resolution from a `programTrack` to the matching `scriptSection` row.
 
 ### Modified Capabilities
+
 <!-- None — no prior spec for this capability exists in openspec/specs/ -->
 
 ## Impact

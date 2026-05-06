@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Audio playback flow with track list and play controls
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,13 +8,13 @@ name: Audio playback flow with track list and play controls
     timeout: 15000
 
 # Ensure we start on home page
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Search for Swahili
-- tapOn: "Search"
-- inputText: "Swahili"
+- tapOn: 'Search'
+- inputText: 'Swahili'
 - hideKeyboard
 - waitForAnimationToEnd:
     timeout: 5000
@@ -24,7 +23,7 @@ name: Audio playback flow with track list and play controls
 
 # Tap on first Swahili result
 - tapOn:
-    point: "50%,30%"
+    point: '50%,30%'
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -32,7 +31,7 @@ name: Audio playback flow with track list and play controls
 
 # Tap on a program card
 - tapOn:
-    point: "50%,55%"
+    point: '50%,55%'
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -40,7 +39,7 @@ name: Audio playback flow with track list and play controls
 
 # Look for the large play button in the program header and tap it
 - tapOn:
-    point: "35%,40%"
+    point: '35%,40%'
 - waitForAnimationToEnd:
     timeout: 5000
 

@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Home page loads and displays content
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,17 +8,17 @@ name: Home page loads and displays content
     timeout: 15000
 
 # Verify the search input is visible
-- assertVisible: "Search"
+- assertVisible: 'Search'
 
 # Verify region selector is visible
-- assertVisible: "Select a Region"
+- assertVisible: 'Select a Region'
 
 # Verify some regions loaded
-- assertVisible: "Africa"
-- assertVisible: "Asia"
+- assertVisible: 'Africa'
+- assertVisible: 'Asia'
 
 # Verify bottom navigation tabs
-- assertVisible: "Discover"
-- assertVisible: "My Library"
+- assertVisible: 'Discover'
+- assertVisible: 'My Library'
 
 - takeScreenshot: screenshots/home

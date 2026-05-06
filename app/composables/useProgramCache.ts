@@ -72,7 +72,9 @@ async function saveToStorage() {
     const { Preferences } = await import('@capacitor/preferences')
     await Preferences.set({ key: 'programCache', value: data })
   } catch {
-    try { localStorage.setItem('programCache', data) } catch {}
+    try {
+      localStorage.setItem('programCache', data)
+    } catch {}
   }
 }
 
@@ -99,15 +101,32 @@ export function useProgramCache() {
     await loadFromStorage()
 
     // Filter out already cached programs
-    const uncachedIds = programIds.filter(id => !getCached(id))
+    const uncachedIds = programIds.filter((id) => !getCached(id))
     if (uncachedIds.length === 0) return
 
     try {
-      const { data } = await useAsyncQuery<{ programs: any[] }>(gql`
-        query PrefetchPrograms($ids: [ID]) {
-          programs(ids: $ids) { id name langName progtime description thumbUrl openUrl progType progTypeId length year copyright countries }
-        }
-      `, { ids: uncachedIds })
+      const { data } = await useAsyncQuery<{ programs: any[] }>(
+        gql`
+          query PrefetchPrograms($ids: [ID]) {
+            programs(ids: $ids) {
+              id
+              name
+              langName
+              progtime
+              description
+              thumbUrl
+              openUrl
+              progType
+              progTypeId
+              length
+              year
+              copyright
+              countries
+            }
+          }
+        `,
+        { ids: uncachedIds },
+      )
 
       const programs = data.value?.programs || []
       for (const p of programs) {
@@ -126,11 +145,28 @@ export function useProgramCache() {
     if (cached) return cached
 
     try {
-      const { data } = await useAsyncQuery<{ programs: any[] }>(gql`
-        query GetProgram($ids: [ID]) {
-          programs(ids: $ids) { id name langName progtime description thumbUrl openUrl progType progTypeId length year copyright countries }
-        }
-      `, { ids: [programId] })
+      const { data } = await useAsyncQuery<{ programs: any[] }>(
+        gql`
+          query GetProgram($ids: [ID]) {
+            programs(ids: $ids) {
+              id
+              name
+              langName
+              progtime
+              description
+              thumbUrl
+              openUrl
+              progType
+              progTypeId
+              length
+              year
+              copyright
+              countries
+            }
+          }
+        `,
+        { ids: [programId] },
+      )
 
       const program = data.value?.programs?.[0]
       if (program) {
@@ -147,14 +183,25 @@ export function useProgramCache() {
     if (cached?.tracks) return cached.tracks
 
     try {
-      const { data } = await useAsyncQuery<{ programTracks: any[] }>(gql`
-        query GetTracks($progSetId: Int!) {
-          programTracks(filter: { progSetId: { eq: $progSetId } }) { id name track audioUrl thumbUrl tracktime length scriptNo }
-        }
-      `, { progSetId })
+      const { data } = await useAsyncQuery<{ programTracks: any[] }>(
+        gql`
+          query GetTracks($progSetId: Int!) {
+            programTracks(filter: { progSetId: { eq: $progSetId } }) {
+              id
+              name
+              track
+              audioUrl
+              thumbUrl
+              tracktime
+              length
+              scriptNo
+            }
+          }
+        `,
+        { progSetId },
+      )
 
-      const tracks = [...(data.value?.programTracks || [])]
-        .sort((a: any, b: any) => a.track - b.track)
+      const tracks = [...(data.value?.programTracks || [])].sort((a: any, b: any) => a.track - b.track)
 
       if (tracks.length > 0) {
         cacheTracks(programId, tracks)

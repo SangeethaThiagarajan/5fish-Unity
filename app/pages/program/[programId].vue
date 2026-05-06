@@ -1,11 +1,6 @@
 <template>
   <div class="mx-auto" style="max-width: 900px">
-    <v-btn
-      variant="text"
-      prepend-icon="mdi-arrow-left"
-      @click="router.back()"
-      class="mb-2 ml-2 mt-2"
-    >
+    <v-btn variant="text" prepend-icon="mdi-arrow-left" @click="router.back()" class="mb-2 ml-2 mt-2">
       {{ $t('back') }}
     </v-btn>
 
@@ -51,12 +46,7 @@
 
         <!-- Play All + Download All + Info Row (audio programs) -->
         <div v-if="localTracks.length > 0" class="d-flex align-center ga-4 mt-3">
-          <v-btn
-            icon
-            size="x-large"
-            color="primary"
-            @click="onPlayTrack(localTracks[0])"
-          >
+          <v-btn icon size="x-large" color="primary" @click="onPlayTrack(localTracks[0])">
             <v-icon size="36">mdi-play</v-icon>
           </v-btn>
           <v-btn
@@ -101,14 +91,7 @@
 
         <!-- Video program actions -->
         <div v-else-if="videoUrl" class="d-flex align-center ga-4 mt-3">
-          <v-btn
-            prepend-icon="mdi-video"
-            color="primary"
-            variant="tonal"
-            @click="scrollToVideo"
-          >
-            Watch Video
-          </v-btn>
+          <v-btn prepend-icon="mdi-video" color="primary" variant="tonal" @click="scrollToVideo"> Watch Video </v-btn>
           <v-menu>
             <template #activator="{ props }">
               <v-btn icon size="large" v-bind="props">
@@ -126,14 +109,25 @@
           </div>
         </div>
 
-        <div v-if="programData.description" class="text-body-2 text-medium-emphasis mt-3 text-center" style="max-width: 600px">
+        <div
+          v-if="programData.description"
+          class="text-body-2 text-medium-emphasis mt-3 text-center"
+          style="max-width: 600px"
+        >
           <template v-if="descriptionExpanded || programData.description.length <= 120">
             {{ programData.description }}
-            <a v-if="programData.description.length > 120" class="text-primary text-decoration-none cursor-pointer" @click.prevent="descriptionExpanded = false">Show less</a>
+            <a
+              v-if="programData.description.length > 120"
+              class="text-primary text-decoration-none cursor-pointer"
+              @click.prevent="descriptionExpanded = false"
+              >Show less</a
+            >
           </template>
           <template v-else>
             {{ programData.description.slice(0, 120) }}...
-            <a class="text-primary text-decoration-none cursor-pointer" @click.prevent="descriptionExpanded = true">Read more</a>
+            <a class="text-primary text-decoration-none cursor-pointer" @click.prevent="descriptionExpanded = true"
+              >Read more</a
+            >
           </template>
         </div>
       </div>
@@ -217,13 +211,7 @@
               </div>
             </div>
             <!-- Script button -->
-            <v-btn
-              v-if="track.scriptNo"
-              variant="text"
-              size="small"
-              density="compact"
-              @click.stop="openScript(track)"
-            >
+            <v-btn v-if="track.scriptNo" variant="text" size="small" density="compact" @click.stop="openScript(track)">
               <v-icon size="18" class="mr-1">mdi-script-text</v-icon>
               <span class="text-caption">Script</span>
             </v-btn>
@@ -244,7 +232,9 @@
                 @click.stop="onDownloadTrack(track)"
                 :disabled="getState(track.id).status === 'downloading'"
               >
-                <v-icon v-if="getState(track.id).status === 'complete'" color="success" size="20">mdi-check-circle</v-icon>
+                <v-icon v-if="getState(track.id).status === 'complete'" color="success" size="20"
+                  >mdi-check-circle</v-icon
+                >
                 <v-icon v-else-if="getState(track.id).status === 'downloading'" size="20">mdi-loading mdi-spin</v-icon>
                 <v-icon v-else size="20">mdi-download</v-icon>
               </v-btn>
@@ -261,9 +251,7 @@
         <div class="text-caption text-medium-emphasis mb-4">Scan to listen on 5fish</div>
         <canvas ref="qrCanvas" style="width: 200px; height: 200px; margin: 0 auto" />
         <div class="text-caption text-medium-emphasis mt-3">fivefish.org/program/{{ programId }}</div>
-        <v-btn variant="tonal" class="mt-4" @click="shareProgram">
-          Share link
-        </v-btn>
+        <v-btn variant="tonal" class="mt-4" @click="shareProgram"> Share link </v-btn>
       </v-card>
     </v-dialog>
   </div>
@@ -274,13 +262,40 @@ const route = useRoute()
 const router = useRouter()
 const programId = route.params.programId as string
 const { isOffline } = useOffline()
-const { recordRecentlyPlayed, markProgramDownloaded, addProgramToLibrary, removeProgramFromLibrary, recentlyPlayed, init: initLibrary } = useLibrary()
-const { resolve: resolveThumb } = useThumbUrl()
-const { getState, downloadTrack: dlTrack, downloadAllTracks, checkDownloadedTracks, getLocalUri, saveDownloadInfo, deleteProgramDownload } = useTrackDownload()
 const {
-  currentTrack, currentProgram, isPlaying, hasNext, hasPrevious,
-  playTrack, togglePlayPause, stopPlayback, playNext, playPrevious,
-  seekBack, seekForward, initNativeAudio, playbackSpeed, cycleSpeed,
+  recordRecentlyPlayed,
+  markProgramDownloaded,
+  addProgramToLibrary,
+  removeProgramFromLibrary,
+  recentlyPlayed,
+  init: initLibrary,
+} = useLibrary()
+const { resolve: resolveThumb } = useThumbUrl()
+const {
+  getState,
+  downloadTrack: dlTrack,
+  downloadAllTracks,
+  checkDownloadedTracks,
+  getLocalUri,
+  saveDownloadInfo,
+  deleteProgramDownload,
+} = useTrackDownload()
+const {
+  currentTrack,
+  currentProgram,
+  isPlaying,
+  hasNext,
+  hasPrevious,
+  playTrack,
+  togglePlayPause,
+  stopPlayback,
+  playNext,
+  playPrevious,
+  seekBack,
+  seekForward,
+  initNativeAudio,
+  playbackSpeed,
+  cycleSpeed,
 } = useNowPlaying()
 const { getProgram: getCachedProgram, getTracks: getCachedTracks, cacheProgram, cacheTracks } = useProgramCache()
 
@@ -336,8 +351,8 @@ watch(showQrDialog, async (show) => {
 
 const isThisProgramPlaying = computed(() => currentProgram.value?.id === programId)
 
-const allDownloaded = computed(() =>
-  localTracks.value.length > 0 && localTracks.value.every(t => getState(t.id).status === 'complete'),
+const allDownloaded = computed(
+  () => localTracks.value.length > 0 && localTracks.value.every((t) => getState(t.id).status === 'complete'),
 )
 
 function resolveImageUrl(url: string | undefined): string | undefined {
@@ -389,13 +404,7 @@ async function onPlayTrack(track: ProgramTrack) {
     addProgramToLibrary(langId, langName, program).catch(() => {})
   }
 
-  await playTrack(
-    track,
-    program,
-    localTracks.value,
-    resolveAudioUrl,
-    getLocalUri,
-  )
+  await playTrack(track, program, localTracks.value, resolveAudioUrl, getLocalUri)
 }
 
 async function onDownloadTrack(track: ProgramTrack) {
@@ -406,17 +415,13 @@ async function onDownloadTrack(track: ProgramTrack) {
 
   // Mark as partially downloaded in library
   if (programData.value) {
-    addProgramToLibrary(
-      programData.value.langNo || programId,
-      programData.value.langName || '',
-      {
-        id: programId,
-        name: programData.value.name,
-        langName: programData.value.langName,
-        thumbUrl: programData.value.thumbUrl,
-        downloaded: true,
-      },
-    ).catch(() => {})
+    addProgramToLibrary(programData.value.langNo || programId, programData.value.langName || '', {
+      id: programId,
+      name: programData.value.name,
+      langName: programData.value.langName,
+      thumbUrl: programData.value.thumbUrl,
+      downloaded: true,
+    }).catch(() => {})
   }
 }
 
@@ -430,18 +435,22 @@ function onDownloadClick() {
 
 async function onRemoveDownload() {
   showRemoveDialog.value = false
-  const trackIds = localTracks.value.map(t => t.id)
+  const trackIds = localTracks.value.map((t) => t.id)
   await deleteProgramDownload(programId, trackIds)
   if (programData.value) {
-    await removeProgramFromLibrary(
-      programData.value.langNo || programId,
-      programId,
-    ).catch(() => {})
+    await removeProgramFromLibrary(programData.value.langNo || programId, programId).catch(() => {})
   }
 }
 
 async function onDownloadAll() {
-  console.log('[DL] onDownloadAll called, isDownloadingAll:', isDownloadingAll.value, 'allDownloaded:', allDownloaded.value, 'tracks:', localTracks.value.length)
+  console.log(
+    '[DL] onDownloadAll called, isDownloadingAll:',
+    isDownloadingAll.value,
+    'allDownloaded:',
+    allDownloaded.value,
+    'tracks:',
+    localTracks.value.length,
+  )
   if (isDownloadingAll.value || allDownloaded.value) return
   isDownloadingAll.value = true
 
@@ -455,28 +464,24 @@ async function onDownloadAll() {
         langNo: programData.value.langNo,
         thumbUrl: programData.value.thumbUrl,
       },
-      localTracks.value.map(t => t.id),
+      localTracks.value.map((t) => t.id),
     )
   }
 
   await downloadAllTracks(
     programId,
-    localTracks.value.map(t => ({ id: t.id, audioUrl: t.audioUrl, name: t.name })),
+    localTracks.value.map((t) => ({ id: t.id, audioUrl: t.audioUrl, name: t.name })),
     resolveAudioUrl,
   )
   isDownloadingAll.value = false
   if (programData.value) {
-    markProgramDownloaded(
-      programData.value.langNo || programId,
-      programData.value.langName || '',
-      {
-        id: programId,
-        name: programData.value.name,
-        langName: programData.value.langName,
-        thumbUrl: programData.value.thumbUrl,
-        downloaded: true,
-      },
-    ).catch(() => {})
+    markProgramDownloaded(programData.value.langNo || programId, programData.value.langName || '', {
+      id: programId,
+      name: programData.value.name,
+      langName: programData.value.langName,
+      thumbUrl: programData.value.thumbUrl,
+      downloaded: true,
+    }).catch(() => {})
   }
 }
 
@@ -484,17 +489,13 @@ async function onDownloadAll() {
 function syncLibraryIfAllDownloaded() {
   if (!programData.value || localTracks.value.length === 0) return
   if (!allDownloaded.value) return
-  markProgramDownloaded(
-    programData.value.langNo || programId,
-    programData.value.langName || '',
-    {
-      id: programId,
-      name: programData.value.name,
-      langName: programData.value.langName,
-      thumbUrl: programData.value.thumbUrl,
-      downloaded: true,
-    },
-  ).catch(() => {})
+  markProgramDownloaded(programData.value.langNo || programId, programData.value.langName || '', {
+    id: programId,
+    name: programData.value.name,
+    langName: programData.value.langName,
+    thumbUrl: programData.value.thumbUrl,
+    downloaded: true,
+  }).catch(() => {})
 }
 
 function openScript(track: ProgramTrack) {
@@ -536,7 +537,10 @@ onMounted(async () => {
     const progSetId = getProgSetId(cached.openUrl || '')
     if (progSetId && cached.tracks) {
       localTracks.value = cached.tracks
-      await checkDownloadedTracks(programId, localTracks.value.map(t => t.id))
+      await checkDownloadedTracks(
+        programId,
+        localTracks.value.map((t) => t.id),
+      )
       syncLibraryIfAllDownloaded()
     }
   }
@@ -589,8 +593,7 @@ onMounted(async () => {
         { progSetId },
       )
 
-      localTracks.value = [...(trackData?.programTracks || [])]
-        .sort((a: any, b: any) => a.track - b.track)
+      localTracks.value = [...(trackData?.programTracks || [])].sort((a: any, b: any) => a.track - b.track)
 
       // If no audio tracks, check for video URL (video programs like V66238)
       if (localTracks.value.length === 0) {
@@ -604,7 +607,10 @@ onMounted(async () => {
         }
       } else {
         cacheTracks(programId, localTracks.value)
-        await checkDownloadedTracks(programId, localTracks.value.map(t => t.id))
+        await checkDownloadedTracks(
+          programId,
+          localTracks.value.map((t) => t.id),
+        )
         syncLibraryIfAllDownloaded()
       }
     }

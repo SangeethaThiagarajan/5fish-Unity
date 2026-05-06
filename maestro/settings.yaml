@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: More menu opens and shows options
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -10,13 +9,13 @@ name: More menu opens and shows options
 
 # Open More menu
 - tapOn:
-    text: "More"
+    text: 'More'
 - waitForAnimationToEnd:
     timeout: 2000
 
 # Verify menu items are visible
-- assertVisible: "Settings"
-- assertVisible: "Downloads"
-- assertVisible: "About 5fish"
+- assertVisible: 'Settings'
+- assertVisible: 'Downloads'
+- assertVisible: 'About 5fish'
 
 - takeScreenshot: screenshots/more-menu

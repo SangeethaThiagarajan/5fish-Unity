@@ -9,22 +9,26 @@
     <v-expansion-panels variant="accordion">
       <v-expansion-panel title="How do I find content in my language?">
         <v-expansion-panel-text>
-          Use the search bar on the Discover screen to search for your language or country. You can also browse by region using the country chips on the home screen.
+          Use the search bar on the Discover screen to search for your language or country. You can also browse by
+          region using the country chips on the home screen.
         </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel title="How do I download audio for offline listening?">
         <v-expansion-panel-text>
-          Open any program and tap the download icon next to a track, or use the download button in the program header to download all tracks at once. Downloaded tracks are available in My Library.
+          Open any program and tap the download icon next to a track, or use the download button in the program header
+          to download all tracks at once. Downloaded tracks are available in My Library.
         </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel title="How do I save a language to My Library?">
         <v-expansion-panel-text>
-          Open any language page and tap the pin icon in the top right corner. The language and its programs will appear in the Languages tab of My Library.
+          Open any language page and tap the pin icon in the top right corner. The language and its programs will appear
+          in the Languages tab of My Library.
         </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel title="Can I listen while using other apps?">
         <v-expansion-panel-text>
-          Yes. Audio continues playing in the background. You can control playback from the notification shade or lock screen.
+          Yes. Audio continues playing in the background. You can control playback from the notification shade or lock
+          screen.
         </v-expansion-panel-text>
       </v-expansion-panel>
       <v-expansion-panel title="How do I share a program with someone?">
@@ -34,7 +38,8 @@
       </v-expansion-panel>
       <v-expansion-panel title="What content is available?">
         <v-expansion-panel-text>
-          5fish provides audio and video content from Global Recordings Network in over 6,000 languages. Content includes evangelistic messages, Bible stories, songs, and Scripture readings.
+          5fish provides audio and video content from Global Recordings Network in over 6,000 languages. Content
+          includes evangelistic messages, Bible stories, songs, and Scripture readings.
         </v-expansion-panel-text>
       </v-expansion-panel>
     </v-expansion-panels>

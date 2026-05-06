@@ -1,6 +1,5 @@
 appId: net.globalrecordings.fivefish.dev
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,33 +8,33 @@ appId: net.globalrecordings.fivefish.dev
 
 # Navigate to About page via More menu
 - tapOn:
-    text: "More"
+    text: 'More'
 - assertVisible:
-    text: "About 5fish"
+    text: 'About 5fish'
 - tapOn:
-    text: "About 5fish"
+    text: 'About 5fish'
 
 # Verify About page content
 - assertVisible:
-    text: "5fish"
+    text: '5fish'
 - assertVisible:
-    text: "Version"
+    text: 'Version'
 - assertVisible:
-    text: "Platform"
+    text: 'Platform'
 - assertVisible:
-    text: "API Status"
+    text: 'API Status'
 - assertVisible:
-    text: "GRN GraphQL"
+    text: 'GRN GraphQL'
 - assertVisible:
-    text: "Arclight (Jesus Film)"
+    text: 'Arclight (Jesus Film)'
 - assertVisible:
-    text: "Network"
+    text: 'Network'
 # Scroll down to Copy diagnostics button and tap it
 - scroll
 - assertVisible:
-    text: "Copy diagnostics"
+    text: 'Copy diagnostics'
 - tapOn:
-    text: "Copy diagnostics"
+    text: 'Copy diagnostics'
 
 # Go back via navigation
 - back

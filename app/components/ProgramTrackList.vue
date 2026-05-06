@@ -1,11 +1,6 @@
 <template>
   <v-list v-if="tracks.length > 0">
-    <v-list-item
-      v-for="(track, index) in tracks"
-      :key="index"
-      :title="track.title"
-      :subtitle="track.duration"
-    >
+    <v-list-item v-for="(track, index) in tracks" :key="index" :title="track.title" :subtitle="track.duration">
       <template #prepend>
         <v-btn
           icon
@@ -18,26 +13,14 @@
         </v-btn>
       </template>
       <template #append>
-        <v-btn
-          v-if="track.downloadUrl"
-          icon
-          variant="text"
-          size="small"
-          :href="track.downloadUrl"
-          target="_blank"
-        >
+        <v-btn v-if="track.downloadUrl" icon variant="text" size="small" :href="track.downloadUrl" target="_blank">
           <v-icon>mdi-download</v-icon>
         </v-btn>
       </template>
     </v-list-item>
   </v-list>
 
-  <audio
-    ref="audioEl"
-    @play="isPlaying = true"
-    @pause="isPlaying = false"
-    @ended="onTrackEnded"
-  />
+  <audio ref="audioEl" @play="isPlaying = true" @pause="isPlaying = false" @ended="onTrackEnded" />
 </template>
 
 <script setup lang="ts">

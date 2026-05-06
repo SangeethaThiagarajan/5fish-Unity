@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Mini-player stays visible while navigating between tabs
 ---
-
 # Covers 5fish-audio-playback REQ 2 (persistent mini-player):
 # Start playback, navigate across Discover / My Library / More, and assert
 # the mini-player remains visible on each screen. The mini-player renders
@@ -14,18 +13,18 @@ name: Mini-player stays visible while navigating between tabs
 - waitForAnimationToEnd:
     timeout: 15000
 
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Navigate to the Good News Swahili program — stable target used by other tests
-- tapOn: "Search"
-- inputText: "Good News Swahili"
+- tapOn: 'Search'
+- inputText: 'Good News Swahili'
 - pressKey: Enter
 - waitForAnimationToEnd:
     timeout: 8000
 
-- tapOn: "Good News"
+- tapOn: 'Good News'
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -34,7 +33,7 @@ name: Mini-player stays visible while navigating between tabs
 # header row that only renders after tracks are loaded, so it's a reliable
 # signal the page has fully populated.
 - extendedWaitUntil:
-    visible: "Download All"
+    visible: 'Download All'
     timeout: 30000
 
 - takeScreenshot: screenshots/mini-01-program-loaded
@@ -46,7 +45,7 @@ name: Mini-player stays visible while navigating between tabs
 # "(Picture 1" substring is reliable because no other track starts with
 # Picture 1 in parentheses.
 - tapOn:
-    text: ".*Picture 1.*Beginning.*"
+    text: '.*Picture 1.*Beginning.*'
 - waitForAnimationToEnd:
     timeout: 5000
 
@@ -58,7 +57,7 @@ name: Mini-player stays visible while navigating between tabs
 # assert.
 
 # Navigate to My Library — the mini-player should remain
-- tapOn: "My Library"
+- tapOn: 'My Library'
 - waitForAnimationToEnd:
     timeout: 3000
 
@@ -66,22 +65,22 @@ name: Mini-player stays visible while navigating between tabs
 
 # "Good News" must still be on-screen, because it's in the mini-player's
 # subtitle even though we've left the program page.
-- assertVisible: "Good News"
+- assertVisible: 'Good News'
 
 # Navigate to More — the mini-player should remain
-- tapOn: "More"
+- tapOn: 'More'
 - waitForAnimationToEnd:
     timeout: 3000
 
 - takeScreenshot: screenshots/mini-04-more-with-player
 
-- assertVisible: "Good News"
+- assertVisible: 'Good News'
 
 # Navigate back to Discover — the mini-player should remain
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 - takeScreenshot: screenshots/mini-05-discover-with-player
 
-- assertVisible: "Good News"
+- assertVisible: 'Good News'

@@ -67,9 +67,7 @@ async function load() {
 }
 
 export function useLibrary() {
-  const pinnedLanguages = computed(() =>
-    libraryLanguages.value.filter(l => l.pinned),
-  )
+  const pinnedLanguages = computed(() => libraryLanguages.value.filter((l) => l.pinned))
 
   const downloadedPrograms = computed(() => {
     const programs: LibraryProgram[] = []
@@ -88,7 +86,7 @@ export function useLibrary() {
   }
 
   function getOrCreateLanguage(id: string, name: string): LibraryLanguage {
-    let lang = libraryLanguages.value.find(l => l.id === id)
+    let lang = libraryLanguages.value.find((l) => l.id === id)
     if (!lang) {
       lang = { id, name, pinned: false, programs: [] }
       libraryLanguages.value.push(lang)
@@ -103,28 +101,24 @@ export function useLibrary() {
   }
 
   async function unpinLanguage(id: string) {
-    const lang = libraryLanguages.value.find(l => l.id === id)
+    const lang = libraryLanguages.value.find((l) => l.id === id)
     if (lang) {
       lang.pinned = false
       // Remove if no programs and not pinned
       if (lang.programs.length === 0) {
-        libraryLanguages.value = libraryLanguages.value.filter(l => l.id !== id)
+        libraryLanguages.value = libraryLanguages.value.filter((l) => l.id !== id)
       }
     }
     await save()
   }
 
   function isLanguagePinned(id: string): boolean {
-    return libraryLanguages.value.find(l => l.id === id)?.pinned ?? false
+    return libraryLanguages.value.find((l) => l.id === id)?.pinned ?? false
   }
 
-  async function addProgramToLibrary(
-    languageId: string,
-    languageName: string,
-    program: LibraryProgram,
-  ) {
+  async function addProgramToLibrary(languageId: string, languageName: string, program: LibraryProgram) {
     const lang = getOrCreateLanguage(languageId, languageName)
-    const existing = lang.programs.find(p => p.id === program.id)
+    const existing = lang.programs.find((p) => p.id === program.id)
     if (existing) {
       Object.assign(existing, program)
     } else {
@@ -134,11 +128,11 @@ export function useLibrary() {
   }
 
   async function removeProgramFromLibrary(languageId: string, programId: string) {
-    const lang = libraryLanguages.value.find(l => l.id === languageId)
+    const lang = libraryLanguages.value.find((l) => l.id === languageId)
     if (lang) {
-      lang.programs = lang.programs.filter(p => p.id !== programId)
+      lang.programs = lang.programs.filter((p) => p.id !== programId)
       if (lang.programs.length === 0 && !lang.pinned) {
-        libraryLanguages.value = libraryLanguages.value.filter(l => l.id !== languageId)
+        libraryLanguages.value = libraryLanguages.value.filter((l) => l.id !== languageId)
       }
     }
     await save()
@@ -151,7 +145,7 @@ export function useLibrary() {
   async function recordRecentlyPlayed(program: LibraryProgram) {
     recentlyPlayed.value = [
       { ...program, lastPlayed: Date.now() },
-      ...recentlyPlayed.value.filter(p => p.id !== program.id),
+      ...recentlyPlayed.value.filter((p) => p.id !== program.id),
     ].slice(0, 20) // Keep last 20
     await save()
   }

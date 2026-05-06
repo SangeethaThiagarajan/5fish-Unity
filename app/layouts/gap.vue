@@ -34,7 +34,8 @@ const { loadState, loadIndexes } = useGapSearch()
 
 // Add extra bottom padding when mini player is visible so content isn't hidden
 const mainStyle = computed(() => {
-  const base = 'min-height: 300px; padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);'
+  const base =
+    'min-height: 300px; padding-top: env(safe-area-inset-top); padding-left: env(safe-area-inset-left); padding-right: env(safe-area-inset-right);'
   if (currentTrack.value) {
     return base + ' padding-bottom: 56px;'
   }

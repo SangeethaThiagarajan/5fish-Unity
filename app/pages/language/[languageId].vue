@@ -1,11 +1,7 @@
 <template>
   <div class="mx-auto pa-4" style="max-width: 900px">
     <div class="d-flex align-center mb-2">
-      <v-btn
-        variant="text"
-        prepend-icon="mdi-arrow-left"
-        @click="$router.back()"
-      >
+      <v-btn variant="text" prepend-icon="mdi-arrow-left" @click="$router.back()">
         {{ $t('back') }}
       </v-btn>
       <v-spacer />
@@ -51,12 +47,7 @@
         Downloading program {{ dlCurrentProgram }} of {{ dlTotalPrograms }}
       </div>
       <div class="text-caption text-medium-emphasis mb-2">{{ dlCurrentProgramName }}</div>
-      <v-progress-linear
-        :model-value="dlOverallProgress"
-        color="primary"
-        rounded
-        height="6"
-      />
+      <v-progress-linear :model-value="dlOverallProgress" color="primary" rounded height="6" />
       <div class="text-caption text-medium-emphasis mt-1">{{ dlOverallProgress }}% overall</div>
     </v-card>
 
@@ -85,16 +76,14 @@
         >
           <div class="d-flex align-center pa-3">
             <v-avatar size="48" rounded class="mr-3 flex-shrink-0">
-              <img
-                v-if="prog.thumbUrl"
-                :src="prog.thumbUrl"
-                style="width: 100%; height: 100%; object-fit: cover"
-              />
+              <img v-if="prog.thumbUrl" :src="prog.thumbUrl" style="width: 100%; height: 100%; object-fit: cover" />
               <v-icon v-else>{{ prog.icon }}</v-icon>
             </v-avatar>
             <div class="flex-grow-1 overflow-hidden">
               <div class="text-body-2 font-weight-medium text-truncate">{{ prog.title }}</div>
-              <div v-if="prog.subtitle" class="text-caption text-medium-emphasis text-truncate">{{ prog.subtitle }}</div>
+              <div v-if="prog.subtitle" class="text-caption text-medium-emphasis text-truncate">
+                {{ prog.subtitle }}
+              </div>
             </div>
             <v-icon size="20" class="ml-2 text-medium-emphasis">mdi-chevron-right</v-icon>
           </div>
@@ -132,11 +121,35 @@ const languageId = route.params.languageId as string
 const { loadState, loadIndexes, dataSourceLoadStates, workerFunctions, options } = useGapSearch()
 const { resolve: resolveThumb } = useThumbUrl()
 const { isOffline } = useOffline()
-const { pinLanguage, unpinLanguage, isLanguagePinned, init: initLibrary, markProgramDownloaded, addProgramToLibrary } = useLibrary()
-const { prefetchPrograms, getCached, cacheProgram, cacheTracks, getProgram: fetchProgram, getTracks: fetchTracks } = useProgramCache()
+const {
+  pinLanguage,
+  unpinLanguage,
+  isLanguagePinned,
+  init: initLibrary,
+  markProgramDownloaded,
+  addProgramToLibrary,
+} = useLibrary()
+const {
+  prefetchPrograms,
+  getCached,
+  cacheProgram,
+  cacheTracks,
+  getProgram: fetchProgram,
+  getTracks: fetchTracks,
+} = useProgramCache()
 const { getBibles, getLumoBibles } = useBible()
 const { getLanguageId: getArclightLangId, getVideos: getJesusFilmVideos } = useJesusFilm()
-const { downloadAllTracks, queueNativeDownload, waitForDownloads, checkDownloadedTracks, saveDownloadInfo, getState: getDlState, downloadStates: dlStates, getCompletedDownloads, reconcileOnResume } = useTrackDownload()
+const {
+  downloadAllTracks,
+  queueNativeDownload,
+  waitForDownloads,
+  checkDownloadedTracks,
+  saveDownloadInfo,
+  getState: getDlState,
+  downloadStates: dlStates,
+  getCompletedDownloads,
+  reconcileOnResume,
+} = useTrackDownload()
 
 const page = ref(1)
 const chips = ref<ItemType[]>([])
@@ -203,7 +216,7 @@ async function onDownloadAllPrograms() {
   isDownloadingAllLang.value = true
 
   // Get all GRN audio program IDs (not Jesus Film / Bible entries)
-  const grnPrograms = programs.value.filter(p => p.type === 'program' || p.dataType === 'program')
+  const grnPrograms = programs.value.filter((p) => p.type === 'program' || p.dataType === 'program')
   dlTotalPrograms.value = grnPrograms.length
 
   // Phase 1: Fetch metadata for all programs and queue ALL native downloads upfront.
@@ -225,13 +238,13 @@ async function onDownloadAllPrograms() {
     dlCurrentProgramName.value = `Preparing ${String(prog.title || progId)}...`
 
     try {
-      const program = getCached(progId) || await fetchProgram(progId)
+      const program = getCached(progId) || (await fetchProgram(progId))
       if (!program) continue
 
       const progSetId = getProgSetId(program.openUrl || '')
       if (!progSetId) continue
 
-      const tracks = program.tracks || await fetchTracks(progId, progSetId)
+      const tracks = program.tracks || (await fetchTracks(progId, progSetId))
       if (tracks.length === 0) continue
 
       const trackIds = tracks.map((t: any) => String(t.id))
@@ -239,11 +252,7 @@ async function onDownloadAllPrograms() {
       const langName = program.langName || languageTitle.value
 
       // Save manifest before queueing
-      await saveDownloadInfo(
-        progId,
-        { name, langName, langNo: languageId, thumbUrl: program.thumbUrl },
-        trackIds,
-      )
+      await saveDownloadInfo(progId, { name, langName, langNo: languageId, thumbUrl: program.thumbUrl }, trackIds)
 
       // Queue all tracks with native downloader (fire-and-forget, no waiting)
       for (let ti = 0; ti < tracks.length; ti++) {
@@ -289,17 +298,17 @@ async function onDownloadAllPrograms() {
  */
 async function checkAllProgramsDownloaded() {
   if (allLangDownloaded.value || isDownloadingAllLang.value) return
-  const grnPrograms = programs.value.filter(p => p.type === 'program' || p.dataType === 'program')
+  const grnPrograms = programs.value.filter((p) => p.type === 'program' || p.dataType === 'program')
   if (grnPrograms.length === 0) return
 
   const completed = await getCompletedDownloads()
-  const completedIds = new Set(completed.map(c => c.programId))
-  const allDone = grnPrograms.every(p => completedIds.has(String(p.id)))
+  const completedIds = new Set(completed.map((c) => c.programId))
+  const allDone = grnPrograms.every((p) => completedIds.has(String(p.id)))
   if (allDone) {
     allLangDownloaded.value = true
     // Also ensure they're marked in the library
     for (const entry of completed) {
-      if (grnPrograms.some(p => String(p.id) === entry.programId)) {
+      if (grnPrograms.some((p) => String(p.id) === entry.programId)) {
         markProgramDownloaded(languageId, entry.langName || languageTitle.value, {
           id: entry.programId,
           name: entry.name,
@@ -416,14 +425,12 @@ const groupedPrograms = computed(() => {
     }
   }
 
-  return TYPE_ORDER
-    .filter(t => groups[t]?.length)
-    .map(t => ({
-      type: t,
-      label: t,
-      icon: typeIcon(t),
-      programs: groups[t],
-    }))
+  return TYPE_ORDER.filter((t) => groups[t]?.length).map((t) => ({
+    type: t,
+    label: t,
+    icon: typeIcon(t),
+    programs: groups[t],
+  }))
 })
 
 async function togglePin() {
@@ -473,9 +480,7 @@ async function doSearch() {
       languageSubtitle.value = match.vernacular
     }
     if (match.isoName && match.isoName !== match.name) {
-      languageSubtitle.value = languageSubtitle.value
-        ? `${languageSubtitle.value} · ${match.isoName}`
-        : match.isoName
+      languageSubtitle.value = languageSubtitle.value ? `${languageSubtitle.value} · ${match.isoName}` : match.isoName
     }
     // Use ISO code from index immediately (avoids waiting for GraphQL)
     if (match.isoCode) languageIsoCode.value = match.isoCode
@@ -506,7 +511,18 @@ async function doSearch() {
   const programIds = results.map((r: any) => r.id)
   const [, langData] = await Promise.all([
     programIds.length > 0 ? prefetchPrograms(programIds).catch(() => {}) : Promise.resolve(),
-    useAsyncQuery(gql`query GetLangIso($ids: [ID]) { languages(ids: $ids) { id isoCode sample } }`, { ids: [languageId] }).catch(() => ({ data: ref(null) })),
+    useAsyncQuery(
+      gql`
+        query GetLangIso($ids: [ID]) {
+          languages(ids: $ids) {
+            id
+            isoCode
+            sample
+          }
+        }
+      `,
+      { ids: [languageId] },
+    ).catch(() => ({ data: ref(null) })),
   ])
   const lang = langData?.data?.value?.languages?.[0]
   if (lang?.isoCode) languageIsoCode.value = lang.isoCode
@@ -519,12 +535,16 @@ async function doSearch() {
   const iso = languageIsoCode.value
   if (iso) {
     await Promise.allSettled([
-      getBibles(iso).then(bibles => { bibleEditions.value = bibles }),
-      getLumoBibles(iso).then(lumo => { lumoBibles.value = lumo }),
+      getBibles(iso).then((bibles) => {
+        bibleEditions.value = bibles
+      }),
+      getLumoBibles(iso).then((lumo) => {
+        lumoBibles.value = lumo
+      }),
       getArclightLangId(iso).then(async (aLangId) => {
         arclightLangId.value = aLangId
         const videos = await getJesusFilmVideos(aLangId)
-        jesusFilmVideos.value = videos.map(v => ({
+        jesusFilmVideos.value = videos.map((v) => ({
           id: v.mediaComponentId,
           title: v.title,
           thumbUrl: v.imageUrls?.thumbnail || '',

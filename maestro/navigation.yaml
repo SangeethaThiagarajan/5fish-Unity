@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Bottom navigation works correctly
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,17 +8,17 @@ name: Bottom navigation works correctly
     timeout: 15000
 
 # Navigate to My Library
-- tapOn: "My Library"
+- tapOn: 'My Library'
 - waitForAnimationToEnd:
     timeout: 3000
 
 - takeScreenshot: screenshots/library
 
 # Navigate back to Discover
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Verify home content is back
-- assertVisible: "Search"
-- assertVisible: "Select a Region"
+- assertVisible: 'Search'
+- assertVisible: 'Select a Region'

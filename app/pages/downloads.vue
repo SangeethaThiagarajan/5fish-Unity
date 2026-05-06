@@ -11,13 +11,7 @@
       <h2 class="text-subtitle-1 font-weight-medium mb-2">Downloading</h2>
       <v-card v-for="dl in activeDownloads" :key="dl.id" class="mb-2" rounded="lg">
         <div class="d-flex align-center pa-3">
-          <v-progress-circular
-            :model-value="dl.progress"
-            size="40"
-            width="3"
-            color="primary"
-            class="mr-3"
-          />
+          <v-progress-circular :model-value="dl.progress" size="40" width="3" color="primary" class="mr-3" />
           <div class="flex-grow-1 overflow-hidden">
             <div class="text-body-2 font-weight-medium text-truncate">{{ dl.label || `Track ${dl.id}` }}</div>
             <div class="text-caption text-medium-emphasis">{{ dl.progress }}%</div>
@@ -54,9 +48,7 @@
       </v-card>
     </template>
 
-    <div v-if="activeDownloads.length === 0 && allPrograms.length === 0"
-      class="text-center pa-8 text-medium-emphasis"
-    >
+    <div v-if="activeDownloads.length === 0 && allPrograms.length === 0" class="text-center pa-8 text-medium-emphasis">
       <v-icon size="48" class="mb-4">mdi-download-circle-outline</v-icon>
       <div class="text-body-1">No downloads</div>
       <div class="text-body-2 mt-1">Downloaded tracks will appear here</div>
@@ -87,7 +79,7 @@ const activeDownloads = computed(() =>
 
 // Merge library-tracked downloads with manifest-discovered downloads
 const allPrograms = computed(() => {
-  const seen = new Set(downloadedPrograms.value.map(p => p.id))
+  const seen = new Set(downloadedPrograms.value.map((p) => p.id))
   const merged = [...downloadedPrograms.value]
   for (const mp of manifestPrograms.value) {
     if (!seen.has(mp.id)) {
@@ -106,7 +98,7 @@ onMounted(async () => {
   // Scan manifest for programs that completed via background download
   // but were never recorded in the library (JS context was killed)
   const completed = await getCompletedDownloads()
-  manifestPrograms.value = completed.map(c => ({
+  manifestPrograms.value = completed.map((c) => ({
     id: c.programId,
     name: c.name,
     langName: c.langName,
@@ -115,19 +107,15 @@ onMounted(async () => {
 
   // Sync any manifest-only entries into the library for future consistency
   for (const entry of completed) {
-    const inLibrary = downloadedPrograms.value.some(p => p.id === entry.programId)
+    const inLibrary = downloadedPrograms.value.some((p) => p.id === entry.programId)
     if (!inLibrary) {
-      await markProgramDownloaded(
-        entry.langNo || entry.programId,
-        entry.langName || '',
-        {
-          id: entry.programId,
-          name: entry.name,
-          langName: entry.langName,
-          thumbUrl: entry.thumbUrl,
-          downloaded: true,
-        },
-      )
+      await markProgramDownloaded(entry.langNo || entry.programId, entry.langName || '', {
+        id: entry.programId,
+        name: entry.name,
+        langName: entry.langName,
+        thumbUrl: entry.thumbUrl,
+        downloaded: true,
+      })
     }
   }
 })

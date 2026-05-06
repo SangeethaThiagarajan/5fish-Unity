@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Download a program then remove the download
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -10,29 +9,29 @@ name: Download a program then remove the download
 
 # Wait for app to load — look for Discover tab
 - extendedWaitUntil:
-    visible: "Discover"
+    visible: 'Discover'
     timeout: 20000
 
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Search for Good News Swahili (a small program)
-- tapOn: "Search"
-- inputText: "Good News Swahili"
+- tapOn: 'Search'
+- inputText: 'Good News Swahili'
 - pressKey: Enter
 - waitForAnimationToEnd:
     timeout: 8000
 
 # Tap on Good News program result
-- tapOn: "Good News"
+- tapOn: 'Good News'
 - waitForAnimationToEnd:
     timeout: 15000
 
 - takeScreenshot: screenshots/rm-01-program-loaded
 
 # Download all tracks
-- tapOn: "Download All"
+- tapOn: 'Download All'
 
 # Wait (up to 3 minutes) for the button to flip to the "downloaded" state
 # (aria-label becomes "Downloaded (tap to remove)"). Maestro matches
@@ -45,35 +44,35 @@ name: Download a program then remove the download
 
 # Tap the Download All button again — since it is now green/checked,
 # this should open the Remove confirmation dialog
-- tapOn: "Downloaded (tap to remove)"
+- tapOn: 'Downloaded (tap to remove)'
 - waitForAnimationToEnd:
     timeout: 3000
 
 - takeScreenshot: screenshots/rm-03-remove-dialog
 
 # Verify dialog is visible
-- assertVisible: "Remove download?"
+- assertVisible: 'Remove download?'
 
 # Confirm remove
-- tapOn: "Remove"
+- tapOn: 'Remove'
 - waitForAnimationToEnd:
     timeout: 5000
 
 - takeScreenshot: screenshots/rm-04-after-remove
 
 # The button should revert to "Download All" (not downloaded)
-- assertVisible: "Download All"
+- assertVisible: 'Download All'
 
 # Go to Downloads page — should no longer list this program
-- tapOn: "More"
+- tapOn: 'More'
 - waitForAnimationToEnd:
     timeout: 3000
 
-- tapOn: "Downloads"
+- tapOn: 'Downloads'
 - waitForAnimationToEnd:
     timeout: 5000
 
 - takeScreenshot: screenshots/rm-05-downloads-empty
 
 # Should show empty state — no "Good News" entry
-- assertNotVisible: "Good News"
+- assertNotVisible: 'Good News'

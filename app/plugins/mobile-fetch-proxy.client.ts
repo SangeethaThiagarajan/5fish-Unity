@@ -7,7 +7,9 @@ export default defineNuxtPlugin({
   name: 'mobile-fetch-proxy',
   enforce: 'pre',
   setup() {
-    const { public: { apiBase } } = useRuntimeConfig()
+    const {
+      public: { apiBase },
+    } = useRuntimeConfig()
     if (!apiBase) return // Only active when apiBase is set (mobile)
 
     const originalFetch = globalThis.fetch

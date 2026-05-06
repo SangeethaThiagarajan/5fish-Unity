@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Dark mode toggle via More menu
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,13 +8,13 @@ name: Dark mode toggle via More menu
     timeout: 15000
 
 # Take screenshot of default (light) theme on home page
-- assertVisible: "Search"
-- assertVisible: "Select a Region"
+- assertVisible: 'Search'
+- assertVisible: 'Select a Region'
 
 - takeScreenshot: screenshots/150-theme-light-home
 
 # Navigate to More menu
-- tapOn: "More"
+- tapOn: 'More'
 - waitForAnimationToEnd:
     timeout: 3000
 
@@ -24,37 +23,37 @@ name: Dark mode toggle via More menu
 # Tap the theme toggle button (labeled with i18n key "toggle_theme",
 # typically shows as "Toggle theme" or similar, with mdi-theme-light-dark icon)
 - tapOn:
-    text: ".*theme.*"
+    text: '.*theme.*'
 - waitForAnimationToEnd:
     timeout: 2000
 
 - takeScreenshot: screenshots/152-theme-dark-more-page
 
 # Navigate to Discover to verify dark theme applies across pages
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 - takeScreenshot: screenshots/153-theme-dark-home
 
 # Verify the home page content is still visible in dark mode
-- assertVisible: "Search"
-- assertVisible: "Select a Region"
+- assertVisible: 'Search'
+- assertVisible: 'Select a Region'
 
 # Navigate to My Library to verify dark theme there too
-- tapOn: "My Library"
+- tapOn: 'My Library'
 - waitForAnimationToEnd:
     timeout: 3000
 
 - takeScreenshot: screenshots/154-theme-dark-library
 
 # Go back to More and toggle back to light mode
-- tapOn: "More"
+- tapOn: 'More'
 - waitForAnimationToEnd:
     timeout: 3000
 
 - tapOn:
-    text: ".*theme.*"
+    text: '.*theme.*'
 - waitForAnimationToEnd:
     timeout: 2000
 

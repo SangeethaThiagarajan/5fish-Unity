@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Track script viewer with per-picture sections (Good News)
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,23 +8,23 @@ name: Track script viewer with per-picture sections (Good News)
     timeout: 15000
 
 - extendedWaitUntil:
-    visible: "Discover"
+    visible: 'Discover'
     timeout: 20000
 
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Search for Good News Swahili (shared scriptNo across 40+ picture tracks)
-- tapOn: "Search"
-- inputText: "Good News Swahili"
+- tapOn: 'Search'
+- inputText: 'Good News Swahili'
 - pressKey: Enter
 - waitForAnimationToEnd:
     timeout: 8000
 
 - takeScreenshot: screenshots/script-01-search-results
 
-- tapOn: "Good News"
+- tapOn: 'Good News'
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -37,13 +36,13 @@ name: Track script viewer with per-picture sections (Good News)
     timeout: 3000
 
 - assertVisible:
-    text: "Script"
+    text: 'Script'
 
 - takeScreenshot: screenshots/script-03-track-list
 
 # Tap a Script button — index 1 to skip any partially-hidden top row
 - tapOn:
-    text: "Script"
+    text: 'Script'
     index: 1
 - waitForAnimationToEnd:
     timeout: 10000
@@ -58,18 +57,18 @@ name: Track script viewer with per-picture sections (Good News)
 # Note: WebView text in this view is marked important-for-accessibility=false,
 # so we assert on the chrome (BACK + Script header) to confirm we are on the
 # viewer rather than on the body text itself.
-- assertVisible: "BACK"
-- assertVisible: "Script"
+- assertVisible: 'BACK'
+- assertVisible: 'Script'
 
 # Use the right-chevron to advance to the next track
 - tapOn:
-    id: ".*chevron-right.*"
+    id: '.*chevron-right.*'
     optional: true
 
 # Swipe left as an alternative — swipe works even if chevron isn't matched by id
 - swipe:
-    start: "80%,60%"
-    end: "20%,60%"
+    start: '80%,60%'
+    end: '20%,60%'
 - waitForAnimationToEnd:
     timeout: 2000
 

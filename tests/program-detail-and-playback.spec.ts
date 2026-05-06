@@ -41,8 +41,8 @@ test.describe('audio playback', () => {
     // Capture console events from the Web Audio play path so we can
     // detect that playback was initiated even when the audio element
     // doesn't actually emit sound (autoplay policy in headless Chromium).
-    const playInitiated = new Promise<void>(resolve => {
-      page.on('console', msg => {
+    const playInitiated = new Promise<void>((resolve) => {
+      page.on('console', (msg) => {
         const t = msg.text()
         if (/playTrack|web audio|HTMLAudioElement|now-playing/i.test(t)) resolve()
       })
@@ -155,7 +155,12 @@ test.describe('remove download', () => {
     await page.goto('/')
     await page.waitForTimeout(2000)
     const opfsOk = await page.evaluate(async () => {
-      try { await navigator.storage.getDirectory(); return true } catch { return false }
+      try {
+        await navigator.storage.getDirectory()
+        return true
+      } catch {
+        return false
+      }
     })
     test.skip(!opfsOk, 'OPFS not available')
 
@@ -164,8 +169,8 @@ test.describe('remove download', () => {
     await expect(page.getByRole('heading', { name: 'Words of Life' })).toBeVisible({ timeout: 60000 })
     await expect(page.locator('[aria-label="Download All"]')).toBeVisible({ timeout: 15000 })
 
-    const dlDone = new Promise<void>(resolve => {
-      page.on('console', msg => {
+    const dlDone = new Promise<void>((resolve) => {
+      page.on('console', (msg) => {
         if (/downloadAllTracks (fetch|native) done/.test(msg.text())) resolve()
       })
       setTimeout(() => resolve(), 120000)

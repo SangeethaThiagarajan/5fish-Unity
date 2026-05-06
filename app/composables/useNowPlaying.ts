@@ -21,7 +21,9 @@ function loadPersistedState() {
   try {
     const raw = sessionStorage.getItem('nowPlaying')
     return raw ? JSON.parse(raw) : null
-  } catch { return null }
+  } catch {
+    return null
+  }
 }
 
 const persisted = loadPersistedState()
@@ -36,12 +38,15 @@ function persistState() {
   if (typeof sessionStorage === 'undefined') return
   try {
     if (currentTrack.value && currentProgram.value) {
-      sessionStorage.setItem('nowPlaying', JSON.stringify({
-        track: currentTrack.value,
-        program: currentProgram.value,
-        tracks: tracks.value,
-        playing: isPlaying.value,
-      }))
+      sessionStorage.setItem(
+        'nowPlaying',
+        JSON.stringify({
+          track: currentTrack.value,
+          program: currentProgram.value,
+          tracks: tracks.value,
+          playing: isPlaying.value,
+        }),
+      )
     } else {
       sessionStorage.removeItem('nowPlaying')
     }
@@ -54,7 +59,7 @@ let useWebFallback = false
 const ASSET_ID = 'current-track'
 
 const currentTrackIndex = computed(() =>
-  currentTrack.value ? tracks.value.findIndex(t => t.id === currentTrack.value!.id) : -1,
+  currentTrack.value ? tracks.value.findIndex((t) => t.id === currentTrack.value!.id) : -1,
 )
 const hasNext = computed(() => currentTrackIndex.value >= 0 && currentTrackIndex.value < tracks.value.length - 1)
 const hasPrevious = computed(() => currentTrackIndex.value > 0)
@@ -87,9 +92,10 @@ function updateMediaSession(track: NowPlayingTrack, program: NowPlayingProgram) 
     title: track.name,
     artist: program.langName || '',
     album: program.name || '',
-    artwork: track.thumbUrl || program.thumbUrl
-      ? [{ src: track.thumbUrl || program.thumbUrl || '', sizes: '256x256', type: 'image/jpeg' }]
-      : [],
+    artwork:
+      track.thumbUrl || program.thumbUrl
+        ? [{ src: track.thumbUrl || program.thumbUrl || '', sizes: '256x256', type: 'image/jpeg' }]
+        : [],
   })
 }
 
@@ -129,11 +135,7 @@ async function resolvePlaybackUrl(
   return { url: resolveAudioUrl(track.audioUrl), isLocal: false }
 }
 
-async function playTrackWeb(
-  track: NowPlayingTrack,
-  program: NowPlayingProgram,
-  url: string,
-) {
+async function playTrackWeb(track: NowPlayingTrack, program: NowPlayingProgram, url: string) {
   if (!webAudio) return
   webAudio.src = url
   webAudio.playbackRate = playbackSpeed.value
@@ -172,10 +174,17 @@ async function playTrack(
   }
 
   // Native audio path
-  if (!NativeAudioPlugin) { isTransitioning = false; return }
+  if (!NativeAudioPlugin) {
+    isTransitioning = false
+    return
+  }
 
-  try { await NativeAudioPlugin.stop({ assetId: ASSET_ID }) } catch {}
-  try { await NativeAudioPlugin.unload({ assetId: ASSET_ID }) } catch {}
+  try {
+    await NativeAudioPlugin.stop({ assetId: ASSET_ID })
+  } catch {}
+  try {
+    await NativeAudioPlugin.unload({ assetId: ASSET_ID })
+  } catch {}
 
   try {
     await NativeAudioPlugin.preload({
@@ -253,8 +262,12 @@ async function stopPlayback() {
     webAudio.pause()
     webAudio.src = ''
   } else if (NativeAudioPlugin) {
-    try { await NativeAudioPlugin.stop({ assetId: ASSET_ID }) } catch {}
-    try { await NativeAudioPlugin.unload({ assetId: ASSET_ID }) } catch {}
+    try {
+      await NativeAudioPlugin.stop({ assetId: ASSET_ID })
+    } catch {}
+    try {
+      await NativeAudioPlugin.unload({ assetId: ASSET_ID })
+    } catch {}
   }
   isTransitioning = false
 }
@@ -262,7 +275,13 @@ async function stopPlayback() {
 function playNext() {
   if (!currentTrack.value || !currentProgram.value) return
   if (hasNext.value) {
-    playTrack(tracks.value[currentTrackIndex.value + 1], currentProgram.value, tracks.value, _resolveAudioUrl, _getLocalUri || undefined)
+    playTrack(
+      tracks.value[currentTrackIndex.value + 1],
+      currentProgram.value,
+      tracks.value,
+      _resolveAudioUrl,
+      _getLocalUri || undefined,
+    )
   } else {
     isPlaying.value = false
     currentTrack.value = null
@@ -271,7 +290,13 @@ function playNext() {
 
 function playPrevious() {
   if (!currentTrack.value || !hasPrevious.value || !currentProgram.value) return
-  playTrack(tracks.value[currentTrackIndex.value - 1], currentProgram.value, tracks.value, _resolveAudioUrl, _getLocalUri || undefined)
+  playTrack(
+    tracks.value[currentTrackIndex.value - 1],
+    currentProgram.value,
+    tracks.value,
+    _resolveAudioUrl,
+    _getLocalUri || undefined,
+  )
 }
 
 async function seekBack() {

@@ -55,7 +55,6 @@ test:
   rules:
     - when: never
 
-
 # Run Playwright tests against the extracted `.output` bundle.
 # Match the Playwright image to the version pinned in package.json.
 run_playwright_tests:

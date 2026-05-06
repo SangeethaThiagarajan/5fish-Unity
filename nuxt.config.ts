@@ -19,14 +19,7 @@ export default defineNuxtConfig({
     includeWorkspace: true,
   },
   extends: './gap',
-  modules: [
-    '@nuxt/devtools',
-    '@nuxt/icon',
-    '@nuxtjs/apollo',
-    '@vueuse/nuxt',
-    '@nuxtjs/i18n',
-    '@vite-pwa/nuxt',
-  ],
+  modules: ['@nuxt/devtools', '@nuxt/icon', '@nuxtjs/apollo', '@vueuse/nuxt', '@nuxtjs/i18n', '@vite-pwa/nuxt'],
   app: {
     head: {
       title: '5fish',
@@ -34,15 +27,16 @@ export default defineNuxtConfig({
         lang: 'en',
       },
       meta: [
-        { name: 'viewport', content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover' },
+        {
+          name: 'viewport',
+          content: 'width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover',
+        },
         { name: 'apple-mobile-web-app-capable', content: 'yes' },
         { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
         { name: 'apple-mobile-web-app-title', content: '5fish' },
         { name: 'theme-color', content: '#1565C0' },
       ],
-      link: [
-        { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' },
-      ],
+      link: [{ rel: 'icon', type: 'image/x-icon', href: '/favicon.ico' }],
     },
   },
   pwa: {

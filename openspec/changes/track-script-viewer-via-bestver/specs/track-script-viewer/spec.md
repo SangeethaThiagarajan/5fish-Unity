@@ -22,6 +22,7 @@ The script viewer SHALL resolve a `programTrack` to its matching `scriptSection`
 ### Requirement: Language preference prefers the track's native language
 
 When choosing among `bestVer` script candidates for a given `scriptNo`, the viewer SHALL prefer, in order:
+
 1. The script whose `langTag` matches the track's language (resolved from `programTrack.langNo` to ISO via the `language` type's `isoCode` field).
 2. The script whose `langTag` matches the user's UI locale (`navigator.language` first segment).
 3. The script whose `langTag` is `"en"`.

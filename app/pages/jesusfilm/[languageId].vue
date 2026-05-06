@@ -30,7 +30,13 @@
           <div v-if="video.shortDescription" class="text-body-2 text-medium-emphasis mt-1">
             {{ video.shortDescription }}
           </div>
-          <v-chip v-if="video.lengthInMilliseconds" size="x-small" variant="tonal" class="mt-2" prepend-icon="mdi-clock-outline">
+          <v-chip
+            v-if="video.lengthInMilliseconds"
+            size="x-small"
+            variant="tonal"
+            class="mt-2"
+            prepend-icon="mdi-clock-outline"
+          >
             {{ formatDuration(video.lengthInMilliseconds) }}
           </v-chip>
         </div>

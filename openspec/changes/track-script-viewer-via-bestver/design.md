@@ -25,12 +25,14 @@ The change is therefore client-side only: rewire the viewer to use these fields,
 ## Goals / Non-Goals
 
 **Goals**:
+
 - Deterministic resolution from `programTrack` to the matching `scriptSection` row, with no client-side regex.
 - Show script text in the track's native language when a `bestVer` exists for that language; otherwise fall back to the user's UI locale, then English.
 - Preserve `scriptSection.name` and `scriptSection.bibleRef` rendering already wired up.
 - Keep the viewer working against a GraphQL endpoint that hasn't yet deployed the new fields (graceful degradation while the server rollout propagates).
 
 **Non-Goals**:
+
 - Bundling / offline access to script text. (Today's behavior is online-only; that's preserved.)
 - Server-side schema work — handled in graphql-server#147.
 - Rendering inline Bible passages, picture thumbnails, or audio sync against the script. The `picture` field is fetched but not rendered in this change.
@@ -43,16 +45,18 @@ The change is therefore client-side only: rewire the viewer to use these fields,
 `programTrack.langNo` is a numeric GRN language id (e.g. 3090 for Swahili [Kenya]). The `script` type keys language by ISO `langTag` (e.g. `sw`). The `language` type already exposes `isoCode` — one extra query (cached per-progSet) maps `langNo → isoCode` so we can ask the server for the right-language script directly.
 
 Alternatives considered:
-- *Filter scripts by `langNo` directly.* Rejected: `script` does not expose `langNo`; the server silently ignores unknown filter fields, so this would look like it works but return all rows.
-- *Use `navigator.language` only.* Rejected: this is what the existing code does, and is the bug we're fixing — the user listening to Swahili audio expects Swahili script.
+
+- _Filter scripts by `langNo` directly._ Rejected: `script` does not expose `langNo`; the server silently ignores unknown filter fields, so this would look like it works but return all rows.
+- _Use `navigator.language` only._ Rejected: this is what the existing code does, and is the bug we're fixing — the user listening to Swahili audio expects Swahili script.
 
 ### D2: Use `bestVer: { eq: true }` to disambiguate among same-langTag rows
 
 With `script.bestVer` exposed, `scripts(filter: { scriptNo, langTag, bestVer: { eq: true } })` returns exactly one row per language. That collapses the "31 indistinguishable English rows" problem to a single canonical pick.
 
 Alternatives considered:
-- *Try every same-langTag candidate until one has sections.* Rejected: O(N) extra queries on every script open; depends on a `scriptSections` lookup as a side effect.
-- *Pick by `length` or `text` length.* Rejected: heuristic, not robust.
+
+- _Try every same-langTag candidate until one has sections._ Rejected: O(N) extra queries on every script open; depends on a `scriptSections` lookup as a side effect.
+- _Pick by `length` or `text` length._ Rejected: heuristic, not robust.
 
 ### D3: Order of language preference: track-language → UI locale → English → first available
 
@@ -67,8 +71,9 @@ When the track-language `bestVer` script exists, render that. If not, try the us
 Until the server rollout reaches `https://gql.globalrecordings.net/graphql`, the new fields and filter aren't available. We keep one safety net: if `scripts(... bestVer: true)` returns the GraphQL validation error "Cannot query field 'bestVer'", fall back to the current `pick first by langTag` heuristic plus the existing fallback path. The fallback can be deleted in a follow-up once the field is live in production for two weeks.
 
 Alternatives considered:
-- *Server feature-flag.* No mechanism in graphql-server.
-- *Hardcoded version cutover date.* Rejected — server release date isn't fixed.
+
+- _Server feature-flag._ No mechanism in graphql-server.
+- _Hardcoded version cutover date._ Rejected — server release date isn't fixed.
 
 ### D6: Cache shape stays per-`scriptNo`
 
@@ -76,10 +81,10 @@ The viewer continues to cache one `CachedScript` per `scriptNo` for the duration
 
 ## Risks / Trade-offs
 
-- *[Risk] Production server rollout is delayed → users see "no script text".* Mitigation: D5 keeps the existing path as fallback. Add lightweight detection so we don't make repeated `bestVer` queries that we know will fail.
-- *[Risk] `bestVer` returns multiple rows for some `(scriptNo, langTag)` combinations (data quality).* Mitigation: take the first row from the filtered set (current heuristic, but now over a much smaller candidate pool); log a one-off warning so we can flag affected scripts to GRN data team.
-- *[Risk] `picNo` is null for some tracks (music, intros).* Mitigation: render the script in unsegmented form (concatenated section texts) as a fallback. Consistent with current behavior for non-shared-script programs.
-- *[Trade-off] Two queries instead of one (`languages(langNo)` + `scripts(...)`).* Acceptable: `languages(langNo)` is small and cacheable; the dropped `scriptSections` round trip when we take the wrong `scriptId` is more expensive in practice.
+- _[Risk] Production server rollout is delayed → users see "no script text"._ Mitigation: D5 keeps the existing path as fallback. Add lightweight detection so we don't make repeated `bestVer` queries that we know will fail.
+- _[Risk] `bestVer` returns multiple rows for some `(scriptNo, langTag)` combinations (data quality)._ Mitigation: take the first row from the filtered set (current heuristic, but now over a much smaller candidate pool); log a one-off warning so we can flag affected scripts to GRN data team.
+- _[Risk] `picNo` is null for some tracks (music, intros)._ Mitigation: render the script in unsegmented form (concatenated section texts) as a fallback. Consistent with current behavior for non-shared-script programs.
+- _[Trade-off] Two queries instead of one (`languages(langNo)` + `scripts(...)`)._ Acceptable: `languages(langNo)` is small and cacheable; the dropped `scriptSections` round trip when we take the wrong `scriptId` is more expensive in practice.
 
 ## Migration Plan
 

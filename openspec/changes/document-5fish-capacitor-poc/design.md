@@ -9,11 +9,13 @@ Because the POC was built quickly and mostly through AI-assisted sessions, many 
 ## Goals / Non-Goals
 
 **Goals:**
+
 - Durably record the non-obvious decisions made while building the POC, so future changes (by humans or AI) can be evaluated against intent rather than re-derived from code.
 - Surface platform-specific gotchas (WebView lifecycle, Android APK asset transforms, full-page nav loss) that are easy to regress.
 - Make the GAP-framework deltas (`bundledIndexPath`, search worker changes) visible in one place.
 
 **Non-Goals:**
+
 - Spec the broader GAP framework. The GAP-layer changes made to support this POC are covered here incidentally; a proper GAP-layer spec is out of scope.
 - Prescribe implementation for features not yet built (pause/resume downloads, Chromecast, etc.). Those are deferred.
 - Document the Android legacy app. It is reference material, not a design target.
@@ -29,6 +31,7 @@ Because the POC was built quickly and mostly through AI-assisted sessions, many 
 **Rationale:** Keeps one codebase. The mobile build becomes a pure static directory that Capacitor can wrap; the PWA build gets Workbox and the install prompt. A split-repo layout would double maintenance for no gain — the only divergence is "is there a companion server and a service worker." `@vite-pwa/nuxt` is disabled on mobile (`pwa.disable: isMobile`) because Capacitor already provides offline delivery.
 
 **Alternatives rejected:**
+
 - React Native / Flutter rewrite — would mean no code share with the GAP web app.
 - PWA-only (no native shell) — insufficient background-capability (audio, downloads) on iOS; no app-store distribution.
 - Separate mobile repo — every UI change would need porting.
@@ -39,13 +42,13 @@ Because the POC was built quickly and mostly through AI-assisted sessions, many 
 
 **Context on what actually hits `/api/*` in the 5fish mobile build:**
 
-| Endpoint | Module | Runs in 5fish mobile? |
-|---|---|---|
-| `/api/send-log-to-gcp` | `gap-logging` | Yes — fired on every log call |
-| `/api/index`, `/api/index/:name` | `gap-search` | No — bypassed by `bundledIndexPath` (worker goes to `/indexes/*.bin`) |
-| `/api/auth/**` | `gap-auth` | No — `gapAuth.isEnabled: false` disables the handlers |
-| `/api/backup`, `/api/gap-storage/*` | `gap-storage` | No — 5fish doesn't use `gap-storage` |
-| `/api/fileRedir/...` | GAP utility | No — not referenced from 5fish pages/components |
+| Endpoint                            | Module        | Runs in 5fish mobile?                                                 |
+| ----------------------------------- | ------------- | --------------------------------------------------------------------- |
+| `/api/send-log-to-gcp`              | `gap-logging` | Yes — fired on every log call                                         |
+| `/api/index`, `/api/index/:name`    | `gap-search`  | No — bypassed by `bundledIndexPath` (worker goes to `/indexes/*.bin`) |
+| `/api/auth/**`                      | `gap-auth`    | No — `gapAuth.isEnabled: false` disables the handlers                 |
+| `/api/backup`, `/api/gap-storage/*` | `gap-storage` | No — 5fish doesn't use `gap-storage`                                  |
+| `/api/fileRedir/...`                | GAP utility   | No — not referenced from 5fish pages/components                       |
 
 So: only one endpoint actively fires today.
 
@@ -59,11 +62,12 @@ The plugin is registered with `enforce: 'pre'` to run before code that might cap
 **Rationale:** One chokepoint, invisible to the rest of the code, only active on mobile. No call-site audit. The silence-logging job is the reason it exists today; the redirect is defensive infrastructure for tomorrow.
 
 **Alternatives rejected:**
+
 - Environment-specific API URL module — every touch point must import it; easy to miss, and a GAP-layer library we don't own would never use it.
 - A native Capacitor plugin that intercepts HTTP — heavyweight for the problem.
 - Skip the redirect entirely (silence logging only) — leaves a trap for future work.
 
-**Known limitation:** Code that captures `fetch` into a variable *before* the plugin runs escapes the wrapper. The `enforce: 'pre'` setting minimises this risk, but does not fully eliminate it for code that runs at module-import time.
+**Known limitation:** Code that captures `fetch` into a variable _before_ the plugin runs escapes the wrapper. The `enforce: 'pre'` setting minimises this risk, but does not fully eliminate it for code that runs at module-import time.
 
 **Known duplication (tech-debt):** A second plugin, `disable-remote-logging.client.ts`, also wraps `globalThis.fetch` and also intercepts `/api/send-log-to-gcp`. It predates `mobile-fetch-proxy` and overlaps entirely with it. The two wrappers compose correctly (both short-circuit the log endpoint), but the redundancy is confusing and risks a future "cleanup" removing the wrong one. The intended end state is to delete `disable-remote-logging.client.ts` and keep `mobile-fetch-proxy.client.ts` as the single chokepoint. Flagged in `proposal.md` under "Deferred / Partially Implemented."
 
@@ -80,6 +84,7 @@ The plugin is registered with `enforce: 'pre'` to run before code that might cap
 - **No IndexedDB cache for bundled indexes.** Bundled indexes have no authoritative checksum at runtime; if an app update ships a newer index, a cached IDB copy from the previous version would shadow it. The worker skips IDB caching when `bundledIndexPath` is set; re-fetching from the local bundle is cheap. IDB caching stays in place for server-backed GAP apps (which carry a `crc32c` checksum).
 
 **Alternatives rejected:**
+
 - Lazy download on first launch — breaks airplane-mode first use.
 - SQLite FTS — loses the Orama-plugin scoring config (`pt15` phonetic for 5fish).
 - Ship indexes via a CDN with offline sync — all the complexity of lazy download plus a CDN to run.
@@ -91,11 +96,13 @@ The plugin is registered with `enforce: 'pre'` to run before code that might cap
 **Decision:** A bundling script (`5fish:bundle-thumbnails`) walks every `thumbUrl` in every bundled search index, fetches it, hashes the resolved URL with MD5 (12 hex chars), writes it to `.5fish/public/thumbs/{hash}.{ext}`, and emits a `mapping.json` that maps remote `thumbUrl` → local path. At runtime, `useThumbUrl()` loads `mapping.json` once in the background and exposes a synchronous resolver used by every page.
 
 **Rationale:**
+
 - **Content-derived naming** gives free deduplication (two records referencing the same remote image produce one file) and determinism (re-runs are idempotent).
 - **Synchronous resolver** avoids blocking paint on a mapping fetch. Early renders get remote URLs; subsequent renders light up local paths. The mapping is small JSON loaded once.
 - **Client-side URL rewriting** means every page uses the same shared resolver (`useThumbUrl().resolve`) without per-page branching.
 
 **Alternatives rejected:**
+
 - Hashing the file contents — requires downloading every image before we can name it, and two URLs that happen to produce the same bytes would collapse in ways that surprise.
 - Rewriting index contents at build time — couples the thumbnail bundle to the index format.
 - Service-worker intercept to redirect image URLs — only works on PWA, not native Capacitor.
@@ -105,16 +112,19 @@ The plugin is registered with `enforce: 'pre'` to run before code that might cap
 **Context:** Users download whole programs (dozens of tracks, tens of MB each) often on flaky connections. Downloads must continue while the app is backgrounded or the WebView is killed.
 
 **Decision:** Select the download mechanism at runtime:
+
 1. **Native path** — `@capgo/capacitor-downloader` drives the OS's background download service, with `@capacitor/filesystem` for destination resolution. A probe call distinguishes the real native plugin from its web stub ("Method not implemented" → stub → fall back).
 2. **Fetch fallback** — on the PWA or when the native plugin isn't present, use `fetch()` streaming into OPFS (Origin Private File System) via `FileSystemDirectoryHandle`. Falls back to base64 + Filesystem write on native if OPFS isn't available.
 
 Page code calls the same composable API (`useTrackDownload()`) regardless of path.
 
 **Non-obvious consequences:**
+
 - **Native events can fire while JS is suspended.** The native downloader emits `downloadProgress` / `downloadCompleted` events, but if the WebView is killed, those events are lost. To avoid stuck-forever "downloading" states, the download-waiting loop cross-checks the filesystem every 5 polls (every 2.5s) — a file of size > 1KB counts as complete even if the completion event never arrived.
 - **Resume reconciliation.** On app resume or cold launch, `reconcileOnResume()` walks the manifest and for each track: checks the filesystem; if absent, asks the native downloader for its task state (`checkStatus`); if no task is tracked, marks as errored. This keeps the library truthful after process kills.
 
 **Alternatives rejected:**
+
 - JS-only fetch for everything — WebView suspension stops the transfer on iOS; fails on large downloads.
 - OS-specific native code — eliminates the cross-platform benefit.
 - Workbox background-sync for downloads — PWA-only and has poor fidelity for binary streams.
@@ -128,6 +138,7 @@ Page code calls the same composable API (`useTrackDownload()`) regardless of pat
 **Rationale:** Filesystem is the primary because it's inspectable and survives everything short of an uninstall; IndexedDB survives cases where Filesystem writes have been rolled back or the plugin is temporarily unavailable. The cost of the extra write is negligible (a JSON file measured in KB).
 
 **Alternatives rejected:**
+
 - localStorage — unreliable on iOS WebView (can be purged when the process is killed).
 - Only IndexedDB — no filesystem trail for debugging; vulnerable to browser storage reset.
 - Only Filesystem — fine on native, but OPFS on web needs a different write path, complicating the single-source-of-truth story.
@@ -141,6 +152,7 @@ Page code calls the same composable API (`useTrackDownload()`) regardless of pat
 **Rationale:** `sessionStorage` is synchronous, scoped to the app session, and survives full-page loads within the same session — exactly the semantics we need.
 
 **Alternatives rejected:**
+
 - Pinia store alone — wiped on full-page nav.
 - localStorage — too durable; we'd resurrect state across app launches, which is wrong for "now playing."
 - Route-only SPA navigation — would require auditing every `router.push` / `navigateTo` for full-reload triggers; easier to make the state survive than the navigation.
@@ -152,10 +164,12 @@ Page code calls the same composable API (`useTrackDownload()`) regardless of pat
 **Decision:** `useNowPlaying` probes for `@capgo/native-audio` at first use. If present, route play/pause/seek/speed through the native plugin (which handles background + lock screen automatically). If absent (or if NativeAudio throws on init), fall back to an `HTMLAudioElement` + the MediaSession API for browser notification-shade controls. Page code is unaware of the choice.
 
 **Non-obvious consequences:**
+
 - **Stream-fallback when local playback fails.** If a downloaded-file play attempt errors (file corrupt, permission issue, codec quirk), the code retries with the remote URL. Better to fall back silently than surface a confusing "your download is broken" error while the user is online.
 - **Auto-advance uses a transition flag (`isTransitioning`).** Without it, the `complete` event fires as the next track's preload runs and causes double-skipping.
 
 **Alternatives rejected:**
+
 - HTML5 audio only — no iOS lock-screen + background audio parity.
 - Native-only — eliminates the PWA target.
 - Home-grown native plugin — reinventing what `@capgo/native-audio` does.
@@ -166,9 +180,10 @@ Page code calls the same composable API (`useTrackDownload()`) regardless of pat
 
 **Decision:** `deep-links.client.ts` exposes a single `handleUrl(url)` that parses both custom-scheme (`fivefish://deeplink/LANGUAGE/{id}` etc.) and HTTPS (`https://fivefish.org/language/{id}` etc.) and routes accordingly. All three entry points call the same function.
 
-**Non-obvious: route restoration on cold launch.**  When the native app cold-launches without a deep link, we want to restore the last route (useful on iOS where WebView process kills are frequent). We persist the current route to `@capacitor/preferences` on every `router.afterEach`, and on launch we register a one-time `addRouteMiddleware('restore-route', ...)` that redirects from `/` to the saved route once the initial navigation settles. Earlier attempts used direct `router.replace()` in the plugin body but got clobbered by Nuxt's initial navigation. Deep links take precedence — if the launch URL routes to a page, we skip route restoration.
+**Non-obvious: route restoration on cold launch.** When the native app cold-launches without a deep link, we want to restore the last route (useful on iOS where WebView process kills are frequent). We persist the current route to `@capacitor/preferences` on every `router.afterEach`, and on launch we register a one-time `addRouteMiddleware('restore-route', ...)` that redirects from `/` to the saved route once the initial navigation settles. Earlier attempts used direct `router.replace()` in the plugin body but got clobbered by Nuxt's initial navigation. Deep links take precedence — if the launch URL routes to a page, we skip route restoration.
 
 **Alternatives rejected:**
+
 - localStorage for last-route — loses state when iOS WebView is killed.
 - Writing to the URL hash — ugly and interacts with Vue Router's own state.
 
@@ -177,6 +192,7 @@ Page code calls the same composable API (`useTrackDownload()`) regardless of pat
 **Context:** Bible content comes from two independent services (DBP / Bible Brain and DBL / api.scripture.api.bible). Each service has different coverage per language; showing only one would blank the list for many languages. Each service also has its own downtime.
 
 **Decision:**
+
 - `getBibles(language)` queries both services with `Promise.allSettled` and merges successful results. A single-service outage does not blank the list if the other service has content.
 - Bible identifiers are designed to route themselves: **16-char hex = DBL, everything else = DBP** (`detectApiType()`). Runtime calls for filesets, chapters, audio, text dispatch purely on that rule — callers never pass a "source" flag.
 - DBL returns verse text as HTML; we parse with a tag-split regex rather than a full HTML parser because the structure is stable and DOMParser is unavailable in all our contexts.
@@ -184,6 +200,7 @@ Page code calls the same composable API (`useTrackDownload()`) regardless of pat
 **Rationale:** Merging expands coverage. Identifier-based routing keeps the calling code clean.
 
 **Alternatives rejected:**
+
 - DBP-only — insufficient language coverage.
 - DBL-only — DBL lacks some content and has a different API shape for audio.
 - Passing a `source` field alongside every ID — every call site would have to carry and forward it.
@@ -195,6 +212,7 @@ Page code calls the same composable API (`useTrackDownload()`) regardless of pat
 **Decision:** `getLanguageId(iso3)` looks up the Arclight language by ISO; on miss or error, returns `529` (English). Videos are fetched for that language ID; if empty, the UI shows English content rather than an empty state.
 
 **Alternatives rejected:**
+
 - No fallback — users in unmapped languages see a dead-end screen.
 - Multi-language probing — more complex and the content mostly exists in English anyway.
 
@@ -210,7 +228,7 @@ Page code calls the same composable API (`useTrackDownload()`) regardless of pat
 
 **Current state:** A user-visible setting (`wifiOnlyDownloads`) exists in `useSettings()` and persists. The download composable does not check it before starting a transfer; the native downloader is always called with `network: 'cellular'`.
 
-**Why documented anyway:** The spec (`5fish-offline-downloads` REQ: *User has control over when downloads use cellular data*) records intended behaviour so a future change closes the gap. Flagged in `proposal.md` under "Deferred / Partially Implemented."
+**Why documented anyway:** The spec (`5fish-offline-downloads` REQ: _User has control over when downloads use cellular data_) records intended behaviour so a future change closes the gap. Flagged in `proposal.md` under "Deferred / Partially Implemented."
 
 **Closing the gap (sketch):** Before starting a download, consult `@capacitor/network`'s `connectionType`. If `wifiOnlyDownloads === true` and `connectionType !== 'wifi'`, queue and wait for a Wi-Fi event rather than transferring.
 
@@ -219,6 +237,7 @@ Page code calls the same composable API (`useTrackDownload()`) regardless of pat
 **Context:** The POC integrates across many asynchronous, lifecycle-sensitive surfaces: WebView process kills, native downloader callbacks that fire while JS is suspended, background audio, deep links, SSG full-page navs. A unit test of a composable cannot exercise any of these — the interesting failures only appear on a real device.
 
 **Decision:** Use two complementary test harnesses:
+
 - **Maestro flows** under `.5fish/maestro/*.yaml` (33 flows, `appId: net.globalrecordings.fivefish.dev`) — real-device end-to-end tests of the Capacitor app. Each flow launches the app (or force-kills and relaunches it), drives it like a user would (`tapOn`, `inputText`, `scroll`), and asserts on visible text (`assertVisible`) plus screenshots. This is the main behavioural test suite.
 - **Playwright tests** at `.5fish/tests/web-app.spec.ts` (14 tests, Chromium against `localhost:3000`) — cover the PWA target, including web-specific paths that Maestro cannot exercise on a device: OPFS-backed downloads, `HTMLAudioElement` fallback initialisation, SPA routing, presence of page chrome.
 
@@ -229,23 +248,24 @@ A third directory, `.5fish/maestro/android/*.yaml`, is **not** a test suite for 
 **Rationale:** Behavioural (device-level) coverage catches the kill-resilience, background-completion, deep-link, and full-page-nav bugs that are the actual hazards of this app. Unit tests would give false confidence — a mocked `NativeAudio` tells you nothing about whether real audio survives a real screen lock. Maestro is low-friction for Claude sessions to author because the DSL is short and the assertions are visual.
 
 **Alternatives rejected:**
+
 - Vitest + happy-dom unit coverage of composables — catches logic bugs but none of the lifecycle bugs, which is where risk actually lives.
-- Playwright on the PWA as the *only* harness — covers the web target but misses native-only behaviour (NativeAudio, background downloads, custom URL schemes). Used alongside Maestro, not instead of it.
+- Playwright on the PWA as the _only_ harness — covers the web target but misses native-only behaviour (NativeAudio, background downloads, custom URL schemes). Used alongside Maestro, not instead of it.
 
 **Implication for future spec work:** OpenSpec scenarios and Maestro flows should be cross-linked as the spec/test pair matures. A scenario without a Maestro flow is a testability gap; a flow without a spec is an untyped behaviour. Cross-linking is tracked as a future task in `tasks.md` rather than attempted in this change.
 
 ## Risks / Trade-offs
 
-| Risk | Mitigation |
-|---|---|
-| **Bundled indexes grow unbounded with catalogue size.** The msgpack + `.bin` bundle is already ~MB-scale; many more datasources would bloat the APK/IPA. | Keep bundled datasources to what the home/search flows need. Large or auth-gated datasets must stay server-backed. |
-| **Thumbnail bundle likewise grows.** Thousands of small files are already present. | Bundling script deduplicates by content-hash; if bundle size becomes an issue, a future change can introduce tiered quality (small bundled, large on-demand). |
-| **App-update shipping a new index but not the matching thumbnails.** Index references a URL whose local copy isn't in the bundle. | Thumbnails MUST be rebundled whenever indexes are rebundled. Spec REQ: "Bundled thumbnails cover all images referenced by bundled indexes" catches this. Worth adding a build-time check that every `thumbUrl` in every bundled index has a local copy. |
-| **Download reliability hinges on filesystem cross-check.** If the filesystem check is removed, backgrounded-completed downloads will stay stuck "downloading" forever. | Captured as a design decision here and mirrored in `5fish-offline-downloads` REQ: "Foreground resume reflects background progress." |
-| **`sessionStorage` isn't shared across full-page navs in every runtime.** If a Capacitor future release changes WebView behaviour, now-playing state could drop. | Covered by REQ: "Now-playing state survives full-page navigation" — a scenario breaking this requirement would be caught in testing. |
-| **DBL HTML parsing is tag-structure-dependent.** If DBL changes its response HTML shape, verse extraction breaks silently (verses go missing). | Parsing is confined to one function; a smoke-test per Bible edition would be a cheap safeguard. |
-| **Hardcoded English fallback for Arclight.** A power user in an unmapped language would see English content without explanation. | Spec REQ: "Language has no Arclight content" codifies the behaviour. UI could be clearer ("Jesus Film isn't translated into your language yet — here's English"), but that's a UX change, not a design one. |
-| **Retroactive specs may embed accidents as requirements.** Something that landed as a bug might be spec'd as intended behaviour. | Two flags already surfaced: Wi-Fi-only non-enforcement (REQ 9), and playback behaviour on offline-plus-non-downloaded tracks (REQ 2). Both are in the "Deferred / Partially Implemented" section of the proposal. |
+| Risk                                                                                                                                                                   | Mitigation                                                                                                                                                                                                                                              |
+| ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Bundled indexes grow unbounded with catalogue size.** The msgpack + `.bin` bundle is already ~MB-scale; many more datasources would bloat the APK/IPA.               | Keep bundled datasources to what the home/search flows need. Large or auth-gated datasets must stay server-backed.                                                                                                                                      |
+| **Thumbnail bundle likewise grows.** Thousands of small files are already present.                                                                                     | Bundling script deduplicates by content-hash; if bundle size becomes an issue, a future change can introduce tiered quality (small bundled, large on-demand).                                                                                           |
+| **App-update shipping a new index but not the matching thumbnails.** Index references a URL whose local copy isn't in the bundle.                                      | Thumbnails MUST be rebundled whenever indexes are rebundled. Spec REQ: "Bundled thumbnails cover all images referenced by bundled indexes" catches this. Worth adding a build-time check that every `thumbUrl` in every bundled index has a local copy. |
+| **Download reliability hinges on filesystem cross-check.** If the filesystem check is removed, backgrounded-completed downloads will stay stuck "downloading" forever. | Captured as a design decision here and mirrored in `5fish-offline-downloads` REQ: "Foreground resume reflects background progress."                                                                                                                     |
+| **`sessionStorage` isn't shared across full-page navs in every runtime.** If a Capacitor future release changes WebView behaviour, now-playing state could drop.       | Covered by REQ: "Now-playing state survives full-page navigation" — a scenario breaking this requirement would be caught in testing.                                                                                                                    |
+| **DBL HTML parsing is tag-structure-dependent.** If DBL changes its response HTML shape, verse extraction breaks silently (verses go missing).                         | Parsing is confined to one function; a smoke-test per Bible edition would be a cheap safeguard.                                                                                                                                                         |
+| **Hardcoded English fallback for Arclight.** A power user in an unmapped language would see English content without explanation.                                       | Spec REQ: "Language has no Arclight content" codifies the behaviour. UI could be clearer ("Jesus Film isn't translated into your language yet — here's English"), but that's a UX change, not a design one.                                             |
+| **Retroactive specs may embed accidents as requirements.** Something that landed as a bug might be spec'd as intended behaviour.                                       | Two flags already surfaced: Wi-Fi-only non-enforcement (REQ 9), and playback behaviour on offline-plus-non-downloaded tracks (REQ 2). Both are in the "Deferred / Partially Implemented" section of the proposal.                                       |
 
 ## Migration Plan
 

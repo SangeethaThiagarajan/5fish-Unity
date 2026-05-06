@@ -38,13 +38,7 @@
       <!-- Select mode actions -->
       <template v-if="selecting">
         <v-btn variant="text" size="small" @click="exitSelect">Cancel</v-btn>
-        <v-btn
-          v-if="selected.size > 0"
-          color="error"
-          variant="text"
-          size="small"
-          @click="confirmBulkDelete"
-        >
+        <v-btn v-if="selected.size > 0" color="error" variant="text" size="small" @click="confirmBulkDelete">
           Delete ({{ selected.size }})
         </v-btn>
       </template>
@@ -58,19 +52,14 @@
           <v-icon size="56" class="mb-4 text-medium-emphasis">mdi-bookshelf</v-icon>
           <div class="text-body-1 font-weight-medium mb-2">Your library is empty</div>
           <div class="text-body-2 text-medium-emphasis">
-            A language will be added to your Library once you play or download it.
-            Use Discover to choose a language.
+            A language will be added to your Library once you play or download it. Use Discover to choose a language.
           </div>
           <v-btn variant="tonal" class="mt-4" @click="navigateTo('/')">Go to Discover</v-btn>
         </div>
 
         <template v-else>
           <!-- Grouped by language -->
-          <div
-            v-for="group in groupedPrograms"
-            :key="group.languageId"
-            class="mb-2"
-          >
+          <div v-for="group in groupedPrograms" :key="group.languageId" class="mb-2">
             <!-- Language header -->
             <div class="d-flex align-center justify-space-between px-4 pt-3 pb-1">
               <div class="text-subtitle-2 font-weight-medium">{{ group.languageName }}</div>
@@ -86,10 +75,7 @@
             </div>
 
             <!-- Grid view -->
-            <div
-              v-if="gridView"
-              class="px-3 d-flex flex-wrap ga-2"
-            >
+            <div v-if="gridView" class="px-3 d-flex flex-wrap ga-2">
               <div
                 v-for="prog in visiblePrograms(group)"
                 :key="prog.id"
@@ -108,11 +94,7 @@
                       style="width: 100%; aspect-ratio: 3/2; object-fit: cover; display: block"
                       @error="($event.target as HTMLImageElement).style.display = 'none'"
                     />
-                    <div
-                      v-else
-                      class="d-flex align-center justify-center bg-surface-variant"
-                      style="aspect-ratio: 3/2"
-                    >
+                    <div v-else class="d-flex align-center justify-center bg-surface-variant" style="aspect-ratio: 3/2">
                       <v-icon size="28">mdi-music-note</v-icon>
                     </div>
                     <v-icon
@@ -120,16 +102,26 @@
                       style="position: absolute; top: 4px; right: 4px"
                       color="primary"
                       size="20"
-                    >mdi-check-circle</v-icon>
+                      >mdi-check-circle</v-icon
+                    >
                     <v-icon
                       v-if="prog.downloaded"
                       style="position: absolute; bottom: 4px; left: 4px"
                       color="white"
                       size="16"
-                    >mdi-check-circle</v-icon>
+                      >mdi-check-circle</v-icon
+                    >
                   </div>
                   <div class="pa-1">
-                    <div class="text-caption font-weight-medium" style="overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical">
+                    <div
+                      class="text-caption font-weight-medium"
+                      style="
+                        overflow: hidden;
+                        display: -webkit-box;
+                        -webkit-line-clamp: 2;
+                        -webkit-box-orient: vertical;
+                      "
+                    >
                       {{ prog.name }}
                     </div>
                   </div>
@@ -179,9 +171,7 @@
         <div v-if="pinnedLanguages.length === 0" class="text-center pa-10">
           <v-icon size="56" class="mb-4 text-medium-emphasis">mdi-translate</v-icon>
           <div class="text-body-1 font-weight-medium mb-2">No pinned languages</div>
-          <div class="text-body-2 text-medium-emphasis">
-            Pin a language from its page to find it quickly here.
-          </div>
+          <div class="text-body-2 text-medium-emphasis">Pin a language from its page to find it quickly here.</div>
         </div>
         <div v-else class="pa-3">
           <v-card
@@ -217,18 +207,27 @@
           <v-list-item
             prepend-icon="mdi-play"
             title="Play"
-            @click="navigateTo(`/program/${menuProgram.id}`); menuOpen = false"
+            @click="
+              navigateTo(`/program/${menuProgram.id}`)
+              menuOpen = false
+            "
           />
           <v-list-item
             prepend-icon="mdi-select"
             title="Select"
-            @click="enterSelect(menuProgram!.id); menuOpen = false"
+            @click="
+              enterSelect(menuProgram!.id)
+              menuOpen = false
+            "
           />
           <v-list-item
             v-if="menuProgram.downloaded"
             prepend-icon="mdi-delete-outline"
             title="Delete download"
-            @click="confirmDeleteOne(menuProgram!); menuOpen = false"
+            @click="
+              confirmDeleteOne(menuProgram!)
+              menuOpen = false
+            "
           />
         </v-list>
       </v-card>
@@ -308,8 +307,8 @@ const groupedPrograms = computed(() => {
 
   const sorted = [...allPrograms.value].sort((a, b) => {
     if (sortBy.value === 'name') return (a.name || '').localeCompare(b.name || '')
-    const aRecent = recentlyPlayed.value.find(r => r.id === a.id)?.lastPlayed || 0
-    const bRecent = recentlyPlayed.value.find(r => r.id === b.id)?.lastPlayed || 0
+    const aRecent = recentlyPlayed.value.find((r) => r.id === a.id)?.lastPlayed || 0
+    const bRecent = recentlyPlayed.value.find((r) => r.id === b.id)?.lastPlayed || 0
     return bRecent - aRecent
   })
 
@@ -367,7 +366,7 @@ function confirmDeleteOne(prog: any) {
   deleteDialogTitle.value = 'Delete download?'
   deleteDialogText.value = `Remove downloaded audio for "${prog.name}"? You can still stream it online.`
   pendingDelete = async () => {
-    const lang = libraryLanguages.value.find(l => l.programs.some(p => p.id === prog.id))
+    const lang = libraryLanguages.value.find((l) => l.programs.some((p) => p.id === prog.id))
     if (lang) await deleteDownloadedProgram(lang.id, prog.id)
   }
   deleteDialog.value = true
@@ -379,7 +378,7 @@ function confirmBulkDelete() {
   deleteDialogText.value = `Remove ${count} program${count > 1 ? 's' : ''} from your library? Downloaded audio will also be deleted.`
   pendingDelete = async () => {
     for (const id of selected.value) {
-      const lang = libraryLanguages.value.find(l => l.programs.some(p => p.id === id))
+      const lang = libraryLanguages.value.find((l) => l.programs.some((p) => p.id === id))
       if (lang) await deleteDownloadedProgram(lang.id, id)
     }
     exitSelect()

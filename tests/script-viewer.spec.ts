@@ -62,39 +62,89 @@ test.describe('track script viewer', () => {
     await page.route('**/graphql**', async (route) => {
       const post = route.request().postData() || ''
       let body: any = {}
-      try { body = JSON.parse(post) } catch {}
+      try {
+        body = JSON.parse(post)
+      } catch {}
       const q: string = body.query || ''
       if (q.includes('GetProgram')) {
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          data: { programs: [{ id: 'A19381', name: 'Good News', openUrl: 'gp/19381' }] },
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: { programs: [{ id: 'A19381', name: 'Good News', openUrl: 'gp/19381' }] },
+          }),
+        })
       } else if (q.includes('GetTracks') && q.includes('picNo')) {
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          data: { programTracks: [
-            { id: '4898909', name: 'Introduction (Picture 1: In the Beginning)', track: 1, scriptNo: '395', langNo: 3090, picNo: 1 },
-            { id: '4898910', name: 'Picture 1 (2) The Word of God',              track: 2, scriptNo: '395', langNo: 3090, picNo: 2 },
-          ] },
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: {
+              programTracks: [
+                {
+                  id: '4898909',
+                  name: 'Introduction (Picture 1: In the Beginning)',
+                  track: 1,
+                  scriptNo: '395',
+                  langNo: 3090,
+                  picNo: 1,
+                },
+                {
+                  id: '4898910',
+                  name: 'Picture 1 (2) The Word of God',
+                  track: 2,
+                  scriptNo: '395',
+                  langNo: 3090,
+                  picNo: 2,
+                },
+              ],
+            },
+          }),
+        })
       } else if (q.includes('GetLangIso')) {
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          data: { languages: [{ isoCode: 'swh' }] },
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: { languages: [{ isoCode: 'swh' }] },
+          }),
+        })
       } else if (q.includes('GetBestScripts')) {
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          data: { scripts: [
-            // No Swahili bestVer in our canned data — picker should fall back to en
-            { id: '6763', langTag: 'en', bestVer: true },
-          ] },
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: {
+              scripts: [
+                // No Swahili bestVer in our canned data — picker should fall back to en
+                { id: '6763', langTag: 'en', bestVer: true },
+              ],
+            },
+          }),
+        })
       } else if (q.includes('GetScriptSections')) {
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          data: { scriptSections: [
-            { picNo: 1, name: 'In the Beginning', bibleRef: 'Genesis 1:1-5; Psalm 90:2',
-              text: 'In the beginning of time, only God existed.' },
-            { picNo: 2, name: 'The Word of God',  bibleRef: 'Isaiah 45:18-19; Hebrews 4:12; Psalm 19:7-10',
-              text: 'The Book in this picture is a Bible.' },
-          ] },
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: {
+              scriptSections: [
+                {
+                  picNo: 1,
+                  name: 'In the Beginning',
+                  bibleRef: 'Genesis 1:1-5; Psalm 90:2',
+                  text: 'In the beginning of time, only God existed.',
+                },
+                {
+                  picNo: 2,
+                  name: 'The Word of God',
+                  bibleRef: 'Isaiah 45:18-19; Hebrews 4:12; Psalm 19:7-10',
+                  text: 'The Book in this picture is a Bible.',
+                },
+              ],
+            },
+          }),
+        })
       } else {
         await route.continue()
       }
@@ -124,47 +174,84 @@ test.describe('track script viewer', () => {
     await page.route('**/graphql**', async (route) => {
       const post = route.request().postData() || ''
       let body: any = {}
-      try { body = JSON.parse(post) } catch {}
+      try {
+        body = JSON.parse(post)
+      } catch {}
       const q: string = body.query || ''
       if (q.includes('GetProgram')) {
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          data: { programs: [{ id: 'A19381', name: 'Good News', openUrl: 'gp/19381' }] },
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: { programs: [{ id: 'A19381', name: 'Good News', openUrl: 'gp/19381' }] },
+          }),
+        })
       } else if (q.includes('GetTracks') && q.includes('picNo')) {
         tracksWithPicNoCalls++
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          errors: [{ message: 'Cannot query field "picNo" on type "programTrack".' }],
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            errors: [{ message: 'Cannot query field "picNo" on type "programTrack".' }],
+          }),
+        })
       } else if (q.includes('GetTracks')) {
         tracksLegacyCalls++
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          data: { programTracks: [
-            { id: '4898910', name: 'Picture 2: The Word of God', track: 1, scriptNo: '395', langNo: 3090 },
-          ] },
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: {
+              programTracks: [
+                { id: '4898910', name: 'Picture 2: The Word of God', track: 1, scriptNo: '395', langNo: 3090 },
+              ],
+            },
+          }),
+        })
       } else if (q.includes('GetLangIso')) {
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          data: { languages: [{ isoCode: 'swh' }] },
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: { languages: [{ isoCode: 'swh' }] },
+          }),
+        })
       } else if (q.includes('GetBestScripts')) {
         bestVerCalls++
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          errors: [{ message: 'Cannot query field "bestVer" on type "script".' }],
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            errors: [{ message: 'Cannot query field "bestVer" on type "script".' }],
+          }),
+        })
       } else if (q.includes('GetScriptsByNo')) {
         legacyScriptsCalls++
         // Legacy path returns an old-format response: full scripts.text blob, no sections.
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          data: { scripts: [{
-            id: '5746', langTag: 'en',
-            text: 'Picture 1: In the Beginning\nIn the beginning of time, only God existed.\n\nPicture 2: The Word of God\nThe Book in this picture is a Bible. (Isaiah 45)\n',
-          }] },
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: {
+              scripts: [
+                {
+                  id: '5746',
+                  langTag: 'en',
+                  text: 'Picture 1: In the Beginning\nIn the beginning of time, only God existed.\n\nPicture 2: The Word of God\nThe Book in this picture is a Bible. (Isaiah 45)\n',
+                },
+              ],
+            },
+          }),
+        })
       } else if (q.includes('GetScriptSections')) {
         // Server returns no sections for the picked legacy script — drives splitByPicture
-        await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
-          data: { scriptSections: [] },
-        }) })
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({
+            data: { scriptSections: [] },
+          }),
+        })
       } else {
         await route.continue()
       }

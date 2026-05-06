@@ -28,7 +28,7 @@ _None._ The 5fish work is the first time this codebase has adopted OpenSpec, so 
 
 Requirements captured in these specs that the POC does **not** fully satisfy today. They are documented as intended behavior so future work can close the gaps.
 
-- **`5fish-offline-downloads`: Wi-Fi-only download restriction.** A user-visible setting exists and persists, but the download layer does not currently enforce it — downloads proceed regardless of network type. (REQ: *User has control over when downloads use cellular data*.)
+- **`5fish-offline-downloads`: Wi-Fi-only download restriction.** A user-visible setting exists and persists, but the download layer does not currently enforce it — downloads proceed regardless of network type. (REQ: _User has control over when downloads use cellular data_.)
 - **`5fish-offline-downloads`: Pause / resume / cancel individual downloads.** The native Android app exposes these controls; the Capacitor POC does not. No requirement is yet written for this; it would be added when the feature is designed.
 - **`5fish-capacitor-shell`: Duplicate `fetch` wrappers.** Two plugins (`disable-remote-logging.client.ts` and `mobile-fetch-proxy.client.ts`) both wrap `globalThis.fetch` and both silence `/api/send-log-to-gcp`. The intended end state is a single wrapper (`mobile-fetch-proxy`); the older one should be deleted. Behaviour is correct today but the redundancy is a cleanup hazard.
 
@@ -38,5 +38,5 @@ Items from `.5fish/docs/ROADMAP.md` that are deferred entirely (Chromecast, flip
 
 - **Documentation only.** No application code changes.
 - **Consumers of the spec:** future Claude Code sessions working on 5fish; GRN developers extending or forking the POC; the author, after chat-session memory has decayed.
-- **Relationship to existing docs:** `.5fish/docs/ROADMAP.md` and `.5fish/docs/android-app-catalog.md` remain useful feature inventories but are not behavioral contracts. The OpenSpec capabilities supersede them as the source of truth for *what must be true* about the POC; those docs stay as discovery/reference material.
+- **Relationship to existing docs:** `.5fish/docs/ROADMAP.md` and `.5fish/docs/android-app-catalog.md` remain useful feature inventories but are not behavioral contracts. The OpenSpec capabilities supersede them as the source of truth for _what must be true_ about the POC; those docs stay as discovery/reference material.
 - **Relationship to GAP framework:** small additions already merged (`bundledIndexPath`, extra search types) are documented under the 5fish capabilities rather than as retroactive specs for the GAP layer itself. Spec'ing the broader GAP framework is deliberately deferred to avoid scope creep.

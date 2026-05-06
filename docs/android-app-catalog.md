@@ -41,104 +41,117 @@ Permissions → Splash → Launch Router
 ## Screens/Activities (47 total)
 
 ### A. App Startup
-| Screen | Purpose |
-|--------|---------|
-| PermissionsActivity | Entry point, requests location + notification permissions |
-| SplashscreenActivity | Database setup, migration, version check, animated splash |
-| LaunchActivity | Headless router, clears stack, launches home or notification target |
+
+| Screen               | Purpose                                                             |
+| -------------------- | ------------------------------------------------------------------- |
+| PermissionsActivity  | Entry point, requests location + notification permissions           |
+| SplashscreenActivity | Database setup, migration, version check, animated splash           |
+| LaunchActivity       | Headless router, clears stack, launches home or notification target |
 
 ### B. Discovery / Browse
-| Screen | Purpose |
-|--------|---------|
-| IntroV2Activity | HOME screen - search box, language chips, country chips, recently played, bottom nav |
-| SearchActivity | Global unified search - languages + locations, voice input, filter chips (continents/regions/countries/languages), phonetic matching |
-| FindCountryActivity | Browse countries alphabetically with flags, section index, map button |
-| FindLanguageActivity | Browse languages within a country, content type icons, phonetic search |
-| MapCountriesActivity | Google Maps view for selecting a country, custom info windows |
-| LanguageInfoActivity | Language detail - alternate names, countries, audio sample, links to programs |
+
+| Screen               | Purpose                                                                                                                              |
+| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| IntroV2Activity      | HOME screen - search box, language chips, country chips, recently played, bottom nav                                                 |
+| SearchActivity       | Global unified search - languages + locations, voice input, filter chips (continents/regions/countries/languages), phonetic matching |
+| FindCountryActivity  | Browse countries alphabetically with flags, section index, map button                                                                |
+| FindLanguageActivity | Browse languages within a country, content type icons, phonetic search                                                               |
+| MapCountriesActivity | Google Maps view for selecting a country, custom info windows                                                                        |
+| LanguageInfoActivity | Language detail - alternate names, countries, audio sample, links to programs                                                        |
 
 ### C. Program/Content Detail
-| Screen | Purpose |
-|--------|---------|
-| ProgramDetailActivity | GRN audio program detail - track list, download controls, play/download/delete/share |
-| TrackDetailActivity | Single track detail - title, duration, size, bible reference |
-| TrackScriptActivity | Track scripts (text) with ViewPager, swipe between tracks |
-| GrnVideoDetailActivity | GRN video program detail with Cast support |
-| JFVideoDetailActivity | Jesus Film video detail, Arclight API, multiple formats |
-| DbpVideoDetailActivity | DBP video bible (LUMO Gospels), book/chapter selection |
+
+| Screen                 | Purpose                                                                              |
+| ---------------------- | ------------------------------------------------------------------------------------ |
+| ProgramDetailActivity  | GRN audio program detail - track list, download controls, play/download/delete/share |
+| TrackDetailActivity    | Single track detail - title, duration, size, bible reference                         |
+| TrackScriptActivity    | Track scripts (text) with ViewPager, swipe between tracks                            |
+| GrnVideoDetailActivity | GRN video program detail with Cast support                                           |
+| JFVideoDetailActivity  | Jesus Film video detail, Arclight API, multiple formats                              |
+| DbpVideoDetailActivity | DBP video bible (LUMO Gospels), book/chapter selection                               |
 
 ### D. Bible Viewer
-| Screen | Purpose |
-|--------|---------|
-| DbpViewerActivity | Full bible reader/player - synchronized audio-text, verse highlighting, custom fonts, Cast |
-| DbpChapterPickerActivity | Book and chapter navigation |
-| DbpInfoActivity | Bible copyright and metadata |
-| DbpDownloadsActivity | Per-book/chapter download management |
+
+| Screen                   | Purpose                                                                                    |
+| ------------------------ | ------------------------------------------------------------------------------------------ |
+| DbpViewerActivity        | Full bible reader/player - synchronized audio-text, verse highlighting, custom fonts, Cast |
+| DbpChapterPickerActivity | Book and chapter navigation                                                                |
+| DbpInfoActivity          | Bible copyright and metadata                                                               |
+| DbpDownloadsActivity     | Per-book/chapter download management                                                       |
 
 ### E. Audio Playback
-| Screen | Purpose |
-|--------|---------|
-| ActivityBase | Persistent bottom drawer player on all screens - contracted mini player + expanded full player |
-| PlayerFullScreenActivity | Full-screen player with track pictures, controls, popup menu |
-| ExpandedMediaControlsActivity | Google Cast expanded controller |
+
+| Screen                        | Purpose                                                                                        |
+| ----------------------------- | ---------------------------------------------------------------------------------------------- |
+| ActivityBase                  | Persistent bottom drawer player on all screens - contracted mini player + expanded full player |
+| PlayerFullScreenActivity      | Full-screen player with track pictures, controls, popup menu                                   |
+| ExpandedMediaControlsActivity | Google Cast expanded controller                                                                |
 
 ### F. Video Playback
-| Screen | Purpose |
-|--------|---------|
+
+| Screen                   | Purpose                                                                 |
+| ------------------------ | ----------------------------------------------------------------------- |
 | VideoMediaPlayerActivity | ExoPlayer (Media3) video player - local + streaming, preview thumbnails |
 
 ### G. Downloads
-| Screen | Purpose |
-|--------|---------|
-| DownloadManagerActivity | Manage all downloads - progress, pause/resume, cancel, delete |
-| DownloadLanguageActivity | Download all audio for a language as zip |
-| Download3gpFileAndShareActivity | Download 3gp video and share |
+
+| Screen                          | Purpose                                                       |
+| ------------------------------- | ------------------------------------------------------------- |
+| DownloadManagerActivity         | Manage all downloads - progress, pause/resume, cancel, delete |
+| DownloadLanguageActivity        | Download all audio for a language as zip                      |
+| Download3gpFileAndShareActivity | Download 3gp video and share                                  |
 
 ### H. My Library
-| Screen | Purpose |
-|--------|---------|
-| MyLibraryActivity | Pinned languages/programs, multiple views (grid/list/text), sort/group, multi-select batch ops |
-| LocalLibraryActivity | Content from GRN WiFi hotspot |
+
+| Screen               | Purpose                                                                                        |
+| -------------------- | ---------------------------------------------------------------------------------------------- |
+| MyLibraryActivity    | Pinned languages/programs, multiple views (grid/list/text), sort/group, multi-select batch ops |
+| LocalLibraryActivity | Content from GRN WiFi hotspot                                                                  |
 
 ### I. Sharing
-| Screen | Purpose |
-|--------|---------|
+
+| Screen           | Purpose                                      |
+| ---------------- | -------------------------------------------- |
 | AppShareActivity | Share app via Bluetooth/nearby or store link |
-| QrCodeActivity | Generate QR code for program URL |
+| QrCodeActivity   | Generate QR code for program URL             |
 
 ### J. Settings
-| Screen | Purpose |
-|--------|---------|
-| SettingsActivity | UI language, audio/image quality, download networks, storage location, analytics |
-| ChangeAudioFilesLocationActivity | Move audio between internal/external storage |
-| ChooseDirectoryActivity | File/directory picker |
+
+| Screen                           | Purpose                                                                          |
+| -------------------------------- | -------------------------------------------------------------------------------- |
+| SettingsActivity                 | UI language, audio/image quality, download networks, storage location, analytics |
+| ChangeAudioFilesLocationActivity | Move audio between internal/external storage                                     |
+| ChooseDirectoryActivity          | File/directory picker                                                            |
 
 ### K. Help & Support
-| Screen | Purpose |
-|--------|---------|
-| HelpActivity | Help hub - FAQ, tutorial, online help |
-| HelpTutorialActivity | Swipeable tutorial slides |
-| HelpFAQActivity | Expandable FAQ list |
-| AboutActivity | App version, diagnostics, API status, network info |
-| ContactActivity | Regional GRN office contact info |
+
+| Screen               | Purpose                                             |
+| -------------------- | --------------------------------------------------- |
+| HelpActivity         | Help hub - FAQ, tutorial, online help               |
+| HelpTutorialActivity | Swipeable tutorial slides                           |
+| HelpFAQActivity      | Expandable FAQ list                                 |
+| AboutActivity        | App version, diagnostics, API status, network info  |
+| ContactActivity      | Regional GRN office contact info                    |
 | SendFeedbackActivity | Email feedback with screenshot capture + annotation |
-| RateAppActivity | In-app review prompt (after 5th launch) |
+| RateAppActivity      | In-app review prompt (after 5th launch)             |
 
 ### L. Other
-| Screen | Purpose |
-|--------|---------|
-| AppUpgradeActivity | Self-update for non-Play-Store distributions |
-| ImportActivity | Import GRN audio from device storage via ID3 tags |
-| ProcessImportFileActivity | Process imported zip files |
-| HotspotChangeoverActivity | Detect/configure GRN WiFi hotspot |
-| Track404ResolverActivity | Recovery when download URLs change |
-| DeepLinkHandlerActivity | Handle deep links (5fish://, https://fivefish.org, etc.) |
+
+| Screen                    | Purpose                                                  |
+| ------------------------- | -------------------------------------------------------- |
+| AppUpgradeActivity        | Self-update for non-Play-Store distributions             |
+| ImportActivity            | Import GRN audio from device storage via ID3 tags        |
+| ProcessImportFileActivity | Process imported zip files                               |
+| HotspotChangeoverActivity | Detect/configure GRN WiFi hotspot                        |
+| Track404ResolverActivity  | Recovery when download URLs change                       |
+| DeepLinkHandlerActivity   | Handle deep links (5fish://, https://fivefish.org, etc.) |
 
 ---
 
 ## Services
 
 ### PlaybackService
+
 - Foreground service with `mediaPlayback` type
 - Android MediaPlayer-based audio playback
 - Playlist support (PlayableList)
@@ -150,6 +163,7 @@ Permissions → Splash → Launch Router
 - Broadcasts: CHANGE, CLOSE, UPDATE, ERROR
 
 ### DownloadService
+
 - Background service with queue
 - Sequential download processing
 - Per-track and per-program progress broadcasting
@@ -164,15 +178,18 @@ Permissions → Splash → Launch Router
 ## Data Models
 
 ### LanguageDataType
+
 - languageName, languageId, phoneticCode1/2
 - Content flags: hasGrn, hasJf, hasDbp, hasDbl, hasGrnAudio, hasGrnVideo, hasDbpVideo
 - numPrograms, hasAudioSample
 
 ### LocationDataType
+
 - locationName, countryCode, locationId
 - locationType (1=continent, 2=region, 3=country)
 
 ### ProgramDataType
+
 - programName, programId, orgId, programTypeId/Description
 - languageId, languageName, languageNames, numLanguages
 - downloaded flag, numTracksInProgram, numTracksDownloaded
@@ -182,6 +199,7 @@ Permissions → Splash → Launch Router
 - videoId (YouTube), jfMediaComponentId, videoFormats
 
 ### TrackDataType
+
 - trackId, trackTitle, trackBibleRef
 - trackAudioUrl, trackAudioFileName
 - trackDuration, trackSize (with quality variants)
@@ -189,14 +207,17 @@ Permissions → Splash → Launch Router
 - trackDownloaded flag
 
 ### TrackPictureDataType
+
 - pictureFileName, percentageOfTrackDuration
 - Used for flipchart-style image sequences during playback
 
 ### Playable (for PlaybackService)
+
 - resourceUrl (stream), localPath (downloaded file)
 - Program/language/track metadata for notification display
 
 ### Downloadable (for DownloadService)
+
 - sourceUrl, destinationFilePath, expectedFileSize
 - Status enum: None, NotDownloaded, BeingDownloaded, Error, Success, Cancelled
 
@@ -205,6 +226,7 @@ Permissions → Splash → Launch Router
 ## Key Features to Replicate
 
 ### Priority 1 - Core Features
+
 - [x] Browse by region/country/language
 - [x] Search (text-based)
 - [x] Audio playback with controls
@@ -222,6 +244,7 @@ Permissions → Splash → Launch Router
 - [ ] Auto-advance to next track ✓ (already implemented)
 
 ### Priority 2 - Important Features
+
 - [ ] Language info page (alternate names, countries, audio sample)
 - [ ] Program description display
 - [ ] Track scripts / text display
@@ -233,6 +256,7 @@ Permissions → Splash → Launch Router
 - [ ] Nearby language suggestions (via device location/locale)
 
 ### Priority 3 - Nice to Have
+
 - [ ] Bible viewer (DBP/DBL) with synchronized audio-text
 - [ ] Google Cast / Chromecast support
 - [ ] Playback speed control
@@ -257,6 +281,7 @@ Permissions → Splash → Launch Router
 ## Deep Linking Schemes
 
 ### Custom Scheme
+
 - `5fish://deeplink/LANGUAGE/{languageId}`
 - `5fish://deeplink/LOCATION/{locationId}`
 - `5fish://deeplink/PROGRAM/{programId}`
@@ -265,6 +290,7 @@ Permissions → Splash → Launch Router
 - `5fish://deeplink/JESUSFILM/{params}`
 
 ### HTTP URLs
+
 - `https://fivefish.org/...`
 - `https://5fish.mobi/...`
 - `https://5fi.sh/...`
@@ -276,18 +302,18 @@ Permissions → Splash → Launch Router
 
 ## Settings/Preferences
 
-| Setting | Options | Default |
-|---------|---------|---------|
-| UI Language | System locale + available translations | System |
-| Audio Quality | Low / High / Auto | Auto |
-| Image Quality | Low / High | High |
-| Check for upgrades | On/Off | On |
-| Download networks | WiFi only / WiFi+fast mobile / All | WiFi only |
-| Background data networks | Same options | WiFi only |
-| Show GRN IDs | On/Off (debug) | Off |
-| Analytics | On/Off | Off |
-| Experimental features | On/Off | Off |
-| Audio storage location | Internal / External / Custom | Internal |
+| Setting                  | Options                                | Default   |
+| ------------------------ | -------------------------------------- | --------- |
+| UI Language              | System locale + available translations | System    |
+| Audio Quality            | Low / High / Auto                      | Auto      |
+| Image Quality            | Low / High                             | High      |
+| Check for upgrades       | On/Off                                 | On        |
+| Download networks        | WiFi only / WiFi+fast mobile / All     | WiFi only |
+| Background data networks | Same options                           | WiFi only |
+| Show GRN IDs             | On/Off (debug)                         | Off       |
+| Analytics                | On/Off                                 | Off       |
+| Experimental features    | On/Off                                 | Off       |
+| Audio storage location   | Internal / External / Custom           | Internal  |
 
 ---
 
@@ -296,6 +322,7 @@ Permissions → Splash → Launch Router
 See `ROADMAP.md` for the detailed feature roadmap with Android comparisons.
 
 ### Implemented (as of 2026-04-02)
+
 - Browse by region → country → language
 - Search (Orama-based, covers languages + locations + programs)
 - Audio streaming + local file playback
@@ -313,6 +340,7 @@ See `ROADMAP.md` for the detailed feature roadmap with Android comparisons.
 - Dark/light theme toggle, UI language switching
 
 ### Key gaps vs Android (see ROADMAP.md for full details)
+
 - No persistent mini player — controls disappear when navigating away from program page
 - No locale-based language chips on home screen
 - Track list missing duration/size

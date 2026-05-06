@@ -58,7 +58,9 @@ async function main() {
     })
     const data = await resp.json()
     const records = data.data?.[feed.name] || []
-    records.forEach((r) => { if (r.thumbUrl) allThumbUrls.add(r.thumbUrl) })
+    records.forEach((r) => {
+      if (r.thumbUrl) allThumbUrls.add(r.thumbUrl)
+    })
     console.log(`  ${feed.name}: found ${records.length} records`)
   }
 

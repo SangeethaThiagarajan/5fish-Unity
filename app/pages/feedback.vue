@@ -22,20 +22,11 @@
           class="mb-4"
         />
 
-        <v-btn
-          color="primary"
-          block
-          :disabled="!feedbackText.trim()"
-          @click="sendFeedback"
-        >
-          Send feedback
-        </v-btn>
+        <v-btn color="primary" block :disabled="!feedbackText.trim()" @click="sendFeedback"> Send feedback </v-btn>
       </v-card-text>
     </v-card>
 
-    <v-snackbar v-model="sent" color="success" :timeout="3000">
-      Feedback sent. Thank you!
-    </v-snackbar>
+    <v-snackbar v-model="sent" color="success" :timeout="3000"> Feedback sent. Thank you! </v-snackbar>
   </div>
 </template>
 

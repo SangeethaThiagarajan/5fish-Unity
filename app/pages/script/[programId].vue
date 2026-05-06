@@ -20,13 +20,7 @@
       <!-- Track selector -->
       <div class="px-4 pb-2">
         <div class="d-flex align-center ga-2">
-          <v-btn
-            icon
-            variant="text"
-            size="small"
-            :disabled="!hasPrev"
-            @click="goTrack(currentIndex - 1)"
-          >
+          <v-btn icon variant="text" size="small" :disabled="!hasPrev" @click="goTrack(currentIndex - 1)">
             <v-icon>mdi-chevron-left</v-icon>
           </v-btn>
           <v-select
@@ -40,13 +34,7 @@
             class="flex-grow-1"
             @update:model-value="goTrack"
           />
-          <v-btn
-            icon
-            variant="text"
-            size="small"
-            :disabled="!hasNext"
-            @click="goTrack(currentIndex + 1)"
-          >
+          <v-btn icon variant="text" size="small" :disabled="!hasNext" @click="goTrack(currentIndex + 1)">
             <v-icon>mdi-chevron-right</v-icon>
           </v-btn>
         </div>
@@ -63,7 +51,9 @@
       >
         <div v-if="scriptHeading" class="text-h6 mb-1">{{ scriptHeading }}</div>
         <div v-if="scriptBibleRef" class="text-caption text-medium-emphasis mb-3">{{ scriptBibleRef }}</div>
-        <div v-if="scriptText" class="text-body-1" style="white-space: pre-wrap; line-height: 1.8">{{ scriptText }}</div>
+        <div v-if="scriptText" class="text-body-1" style="white-space: pre-wrap; line-height: 1.8">
+          {{ scriptText }}
+        </div>
         <div v-else class="text-body-2 text-medium-emphasis text-center pa-8">
           No script text available for this track.
         </div>
@@ -95,7 +85,9 @@ interface CachedScript {
 
 const loading = ref(true)
 const error = ref('')
-const tracks = ref<Array<{ id: string; name: string; track: number; scriptNo: string; langNo?: number | null; picNo?: number | null }>>([])
+const tracks = ref<
+  Array<{ id: string; name: string; track: number; scriptNo: string; langNo?: number | null; picNo?: number | null }>
+>([])
 const scriptCache = ref<Record<string, CachedScript>>({})
 const currentIndex = ref(0)
 const scriptContainer = ref<HTMLElement | null>(null)
@@ -171,7 +163,7 @@ const sharedScript = computed(() => {
   if (tracks.value.length <= 1) return false
   const first = tracks.value[0]?.scriptNo
   if (!first) return false
-  return tracks.value.every(t => t.scriptNo === first)
+  return tracks.value.every((t) => t.scriptNo === first)
 })
 
 async function gqlFetch<T = any>(query: string, variables: Record<string, any>): Promise<T> {
@@ -184,7 +176,10 @@ async function gqlFetch<T = any>(query: string, variables: Record<string, any>):
   return json.data
 }
 
-interface GqlResult<T> { data: T | null; errors: Array<{ message: string }> | null }
+interface GqlResult<T> {
+  data: T | null
+  errors: Array<{ message: string }> | null
+}
 
 async function gqlFetchWithErrors<T = any>(query: string, variables: Record<string, any>): Promise<GqlResult<T>> {
   const res = await fetch(GQL_URL, {
@@ -221,7 +216,7 @@ async function resolveIsoCode(langNo: number | null | undefined): Promise<string
 
 function isUnknownFieldError(errors: Array<{ message: string }> | null, field: string): boolean {
   if (!errors) return false
-  return errors.some(e => /Cannot query field/i.test(e.message) && e.message.includes(`"${field}"`))
+  return errors.some((e) => /Cannot query field/i.test(e.message) && e.message.includes(`"${field}"`))
 }
 
 function goTrack(index: number) {
@@ -256,9 +251,12 @@ function splitByPicture(fullText: string): Map<number, ScriptSection> {
     const end = i + 1 < matches.length ? matches[i + 1].start : fullText.length
     const text = fullText.slice(matches[i].start, end).trim()
     const existing = sections.get(matches[i].num)
-    sections.set(matches[i].num, existing
-      ? { ...existing, text: `${existing.text}\n\n${text}` }
-      : { picNo: matches[i].num, name: '', bibleRef: '', text })
+    sections.set(
+      matches[i].num,
+      existing
+        ? { ...existing, text: `${existing.text}\n\n${text}` }
+        : { picNo: matches[i].num, name: '', bibleRef: '', text },
+    )
   }
   return sections
 }
@@ -270,7 +268,7 @@ function splitByPicture(fullText: string): Map<number, ScriptSection> {
 function buildCachedScript(
   rows: Array<{ picNo: number; name: string; bibleRef: string; text: string }>,
 ): CachedScript | null {
-  const filtered = rows.filter(r => r?.text)
+  const filtered = rows.filter((r) => r?.text)
   if (filtered.length === 0) return null
   const sections = new Map<number, ScriptSection>()
   for (const r of filtered) {
@@ -281,7 +279,7 @@ function buildCachedScript(
       sections.set(r.picNo, { picNo: r.picNo, name: r.name || '', bibleRef: r.bibleRef || '', text: r.text })
     }
   }
-  const combined = filtered.map(r => r.text).join('\n\n')
+  const combined = filtered.map((r) => r.text).join('\n\n')
   return { sections, combined }
 }
 
@@ -310,10 +308,10 @@ async function fetchScriptViaBestVer(scriptNo: string, trackLangNo: number | nul
   const trackIso = await resolveIsoCode(trackLangNo)
   const uiLang = (typeof navigator !== 'undefined' ? navigator.language : 'en').split('-')[0]
   const pick =
-    (trackIso ? candidates.find(s => s.langTag === trackIso) : undefined)
-    ?? candidates.find(s => s.langTag === uiLang)
-    ?? candidates.find(s => s.langTag === 'en')
-    ?? candidates[0]
+    (trackIso ? candidates.find((s) => s.langTag === trackIso) : undefined) ??
+    candidates.find((s) => s.langTag === uiLang) ??
+    candidates.find((s) => s.langTag === 'en') ??
+    candidates[0]
   if (!pick?.id) return true
 
   const sectionsData = await gqlFetch<{
@@ -341,10 +339,10 @@ async function fetchScriptLegacy(scriptNo: string) {
   const scripts = scriptsData?.scripts || []
   if (scripts.length === 0) return
   const pick =
-    scripts.find(s => s.langTag === uiLang && s.text)
-    ?? scripts.find(s => s.langTag === 'en' && s.text)
-    ?? scripts.find(s => s.text)
-    ?? scripts[0]
+    scripts.find((s) => s.langTag === uiLang && s.text) ??
+    scripts.find((s) => s.langTag === 'en' && s.text) ??
+    scripts.find((s) => s.text) ??
+    scripts[0]
   if (!pick?.id) return
 
   const sectionsData = await gqlFetch<{
@@ -353,7 +351,7 @@ async function fetchScriptLegacy(scriptNo: string) {
     'query GetScriptSections($scriptId: ID!) { scriptSections(filter: { scriptId: { eq: $scriptId } }) { picNo name bibleRef text } }',
     { scriptId: pick.id },
   )
-  const rows = (sectionsData?.scriptSections || []).filter(r => r?.text)
+  const rows = (sectionsData?.scriptSections || []).filter((r) => r?.text)
   if (rows.length > 0) {
     const cached = buildCachedScript(rows)
     if (cached) scriptCache.value[scriptNo] = cached

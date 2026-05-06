@@ -23,7 +23,7 @@ Pick one representative scenario per capability and run it on a physical device 
 ## 3. Design-doc review
 
 - [ ] 3.1 Read `design.md` end-to-end and confirm each Decision is accurate against the current code (the previous audit found one oversell and one duplicate plugin — treat this as a second pass to catch anything else).
-- [ ] 3.2 Confirm every "Deferred / Partially Implemented" entry in `proposal.md` corresponds to a real gap in the code, and that nothing that *is* a gap has been omitted from that list.
+- [ ] 3.2 Confirm every "Deferred / Partially Implemented" entry in `proposal.md` corresponds to a real gap in the code, and that nothing that _is_ a gap has been omitted from that list.
 - [ ] 3.3 Confirm the Open Questions in `design.md` are still open (none have been silently resolved).
 
 ## 4. Cross-capability consistency

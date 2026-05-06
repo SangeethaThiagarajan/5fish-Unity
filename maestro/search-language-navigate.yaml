@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Search for various content types and navigate to location
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -10,8 +9,8 @@ name: Search for various content types and navigate to location
 
 # --- Test 1: Search for a language ---
 
-- tapOn: "Search"
-- inputText: "Spanish"
+- tapOn: 'Search'
+- inputText: 'Spanish'
 - waitForAnimationToEnd:
     timeout: 5000
 
@@ -19,7 +18,7 @@ name: Search for various content types and navigate to location
 
 # Verify language results appear (filter chip should show "Languages")
 - assertVisible:
-    text: "Languages.*"
+    text: 'Languages.*'
 
 - takeScreenshot: screenshots/161-search-spanish-language-filter
 
@@ -32,8 +31,8 @@ name: Search for various content types and navigate to location
 
 # --- Test 2: Search for a country ---
 
-- tapOn: "Search"
-- inputText: "Ghana"
+- tapOn: 'Search'
+- inputText: 'Ghana'
 - waitForAnimationToEnd:
     timeout: 5000
 
@@ -41,13 +40,13 @@ name: Search for various content types and navigate to location
 
 # Verify country/location results appear
 - assertVisible:
-    text: "Countries.*"
+    text: 'Countries.*'
 
 - takeScreenshot: screenshots/164-search-ghana-country-filter
 
 # Tap on Ghana to navigate to location page
 - tapOn:
-    text: "Ghana"
+    text: 'Ghana'
     index: 0
 - waitForAnimationToEnd:
     timeout: 8000
@@ -58,7 +57,7 @@ name: Search for various content types and navigate to location
 # The location page shows languages for that country via gap-list
 - extendedWaitUntil:
     visible:
-      text: "Ghana"
+      text: 'Ghana'
     timeout: 10000
 
 - takeScreenshot: screenshots/166-search-ghana-languages-loaded

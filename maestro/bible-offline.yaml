@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Capacitor - Bible editions inline on language page
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -10,23 +9,23 @@ name: Capacitor - Bible editions inline on language page
 
 # Search for Spanish which has extensive Bible content in DBP
 - tapOn:
-    text: "Search"
-- inputText: "Spanish"
+    text: 'Search'
+- inputText: 'Spanish'
 
 # Wait for search results to appear
 - extendedWaitUntil:
     visible:
-      text: "Spanish: Latin America"
+      text: 'Spanish: Latin America'
     timeout: 15000
 
 # Tap a specific Spanish result
 - tapOn:
-    text: "Spanish: Latin America"
+    text: 'Spanish: Latin America'
 
 # Wait for language page to load with programs
 - extendedWaitUntil:
     visible:
-      text: "GRN Audio"
+      text: 'GRN Audio'
     timeout: 20000
 
 - takeScreenshot: screenshots/bible-01-language-page-top

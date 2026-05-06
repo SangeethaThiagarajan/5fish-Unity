@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: DBL Bible - Luganda bible loads with books and chapters
 ---
-
 - stopApp
 - clearState
 - launchApp
@@ -9,13 +8,13 @@ name: DBL Bible - Luganda bible loads with books and chapters
     timeout: 15000
 
 # Navigate to Discover tab
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Search for Luganda language
-- tapOn: "Search"
-- inputText: "Luganda"
+- tapOn: 'Search'
+- inputText: 'Luganda'
 - pressKey: Enter
 - waitForAnimationToEnd:
     timeout: 8000
@@ -23,8 +22,8 @@ name: DBL Bible - Luganda bible loads with books and chapters
 - takeScreenshot: screenshots/bible-dbl-01-search
 
 # Tap on the Languages filter chip to dismiss keyboard, then tap Ganda
-- tapOn: "Languages (1)"
-- tapOn: "Ganda"
+- tapOn: 'Languages (1)'
+- tapOn: 'Ganda'
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -33,12 +32,12 @@ name: DBL Bible - Luganda bible loads with books and chapters
 # Wait for enrichment (Bible section loads asynchronously from DBP + DBL APIs)
 - extendedWaitUntil:
     timeout: 30000
-    visible: "Scripture"
+    visible: 'Scripture'
     optional: true
 
 # Scroll down to find Scripture/Bible section
 - scrollUntilVisible:
-    element: "Scripture / Bible"
+    element: 'Scripture / Bible'
     direction: DOWN
     timeout: 20000
     speed: 20
@@ -54,7 +53,7 @@ name: DBL Bible - Luganda bible loads with books and chapters
 
 # Tap on the last bible entry (DBL - Luganda Bible 1968 Edition)
 - tapOn:
-    point: "50%,85%"
+    point: '50%,85%'
 - waitForAnimationToEnd:
     timeout: 15000
 

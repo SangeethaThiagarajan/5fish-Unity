@@ -1,12 +1,12 @@
 {
-	"folders": [
-		{
-			"path": "."
-		},
-		{
-			"name": "unity.wiki",
-			"path": "../unity.wiki"
-		}
-	],
-	"settings": {}
+  "folders": [
+    {
+      "path": ".",
+    },
+    {
+      "name": "unity.wiki",
+      "path": "../unity.wiki",
+    },
+  ],
+  "settings": {},
 }

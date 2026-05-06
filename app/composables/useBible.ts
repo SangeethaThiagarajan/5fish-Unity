@@ -11,7 +11,7 @@ const DBL_KEY = '1dd87bac1341f2f357d5e4a73994cb95'
 type BibleApiType = 'dbp' | 'dbl'
 
 interface BibleEdition {
-  abbr: string         // DBP abbreviation or DBL dblId (16-char hex)
+  abbr: string // DBP abbreviation or DBL dblId (16-char hex)
   name: string
   language: string
   source: BibleApiType
@@ -52,21 +52,21 @@ interface BibleFilesets {
 // ── LUMO / DBP video types ──────────────────────────────────────────────
 
 export interface LumoBible {
-  abbr: string            // DBP bible abbr (e.g. 'ENGLCF' for LUMO Christmas Film)
-  name: string            // e.g. 'Holy Bible, New International Version® - LUMO Christmas Film'
+  abbr: string // DBP bible abbr (e.g. 'ENGLCF' for LUMO Christmas Film)
+  name: string // e.g. 'Holy Bible, New International Version® - LUMO Christmas Film'
   language: string
-  filesetId: string       // dbp-vid fileset id (e.g. 'ENGLCFP2DV')
+  filesetId: string // dbp-vid fileset id (e.g. 'ENGLCFP2DV')
 }
 
 export interface LumoPassage {
-  bookId: string          // e.g. 'MAT'
-  bookName: string        // e.g. 'Matthew'
+  bookId: string // e.g. 'MAT'
+  bookName: string // e.g. 'Matthew'
   chapterStart: number
   verseStart: number
   verseEnd: number
-  path: string            // HLS .m3u8 URL
+  path: string // HLS .m3u8 URL
   thumbnail: string
-  duration: number        // seconds
+  duration: number // seconds
   youtubeUrl?: string
 }
 
@@ -132,7 +132,10 @@ function parseDblHtmlVerses(html: string, bookId: string, chapter: number): Bibl
     }
 
     // Strip all remaining HTML tags and clean up whitespace
-    const text = remainder.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()
+    const text = remainder
+      .replace(/<[^>]+>/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
 
     if (text && verseNum > 0) {
       verses.push({
@@ -164,8 +167,8 @@ function getVolumeSuffix(volumeId: string): number {
 // ── DBL caches (module-level, persist for session) ────────────────────
 
 interface DblBibleInfo {
-  id: string       // volume ID (e.g. "abc123-01")
-  dblId: string    // 16-char hex bible ID
+  id: string // volume ID (e.g. "abc123-01")
+  dblId: string // 16-char hex bible ID
   name: string
   languageId: string
   languageName: string
@@ -198,10 +201,7 @@ function decodeDblBible(b: any): DblBibleInfo {
 
 async function ensureDblCache(): Promise<void> {
   if (dblBiblesCache && dblAudioBiblesCache && Date.now() - dblCacheTime < DBL_CACHE_TTL) return
-  const [biblesRes, audioBiblesRes] = await Promise.all([
-    fetchDbl('bibles'),
-    fetchDbl('audio-bibles'),
-  ])
+  const [biblesRes, audioBiblesRes] = await Promise.all([fetchDbl('bibles'), fetchDbl('audio-bibles')])
   dblBiblesCache = (biblesRes?.data || []).map(decodeDblBible)
   dblAudioBiblesCache = (audioBiblesRes?.data || []).map(decodeDblBible)
   dblCacheTime = Date.now()
@@ -239,14 +239,18 @@ async function getDbpFilesets(bibleAbbr: string): Promise<BibleFilesets> {
     bookName: b.name || b.book_id,
     testament: b.testament || '',
     chapters: Array.isArray(b.chapters)
-      ? b.chapters.map((c: any) => typeof c === 'number' ? c : c.number || 0).filter(Boolean)
+      ? b.chapters.map((c: any) => (typeof c === 'number' ? c : c.number || 0)).filter(Boolean)
       : [],
   }))
 
   return { audioFileset, textFileset, books, source: 'dbp' }
 }
 
-async function getDbpAudioChapter(filesetId: string, bookId: string, chapter: number): Promise<BibleAudioChapter | null> {
+async function getDbpAudioChapter(
+  filesetId: string,
+  bookId: string,
+  chapter: number,
+): Promise<BibleAudioChapter | null> {
   const data = await fetchDbp(`bibles/filesets/${filesetId}/${bookId}/${chapter}`)
   const items = data?.data || []
   if (items.length > 0) {
@@ -286,7 +290,7 @@ async function getDblBibles(languageCode: string): Promise<BibleEdition[]> {
     }
   }
 
-  return [...seen.values()].map(b => ({
+  return [...seen.values()].map((b) => ({
     abbr: b.dblId,
     name: b.name,
     language: b.languageName,
@@ -335,9 +339,7 @@ async function getDblFilesets(dblBibleId: string): Promise<BibleFilesets> {
   if (!volumeForBooks) return { audioFileset: null, textFileset: null, books: [], source: 'dbl' }
 
   const isAudio = volumeForBooks === audioVolumeId
-  const booksEndpoint = isAudio
-    ? `audio-bibles/${volumeForBooks}/books`
-    : `bibles/${volumeForBooks}/books`
+  const booksEndpoint = isAudio ? `audio-bibles/${volumeForBooks}/books` : `bibles/${volumeForBooks}/books`
 
   const booksData = await fetchDbl(booksEndpoint, { 'include-chapters': 'true' })
   const rawBooks = booksData?.data || []
@@ -372,7 +374,11 @@ async function getDblFilesets(dblBibleId: string): Promise<BibleFilesets> {
   }
 }
 
-async function getDblAudioChapter(audioVolumeId: string, bookId: string, chapter: number): Promise<BibleAudioChapter | null> {
+async function getDblAudioChapter(
+  audioVolumeId: string,
+  bookId: string,
+  chapter: number,
+): Promise<BibleAudioChapter | null> {
   const chapterId = `${bookId}.${chapter}`
   const data = await fetchDbl(`audio-bibles/${audioVolumeId}/chapters/${chapterId}`)
   const ch = data?.data
@@ -407,10 +413,45 @@ async function getDblTextChapter(textVolumeId: string, bookId: string, chapter: 
 // ── Canonical Bible book order (for testament assignment) ─────────────
 
 const OT_BOOKS = new Set([
-  'GEN', 'EXO', 'LEV', 'NUM', 'DEU', 'JOS', 'JDG', 'RUT', '1SA', '2SA',
-  '1KI', '2KI', '1CH', '2CH', 'EZR', 'NEH', 'EST', 'JOB', 'PSA', 'PRO',
-  'ECC', 'SNG', 'ISA', 'JER', 'LAM', 'EZK', 'DAN', 'HOS', 'JOL', 'AMO',
-  'OBA', 'JON', 'MIC', 'NAM', 'HAB', 'ZEP', 'HAG', 'ZEC', 'MAL',
+  'GEN',
+  'EXO',
+  'LEV',
+  'NUM',
+  'DEU',
+  'JOS',
+  'JDG',
+  'RUT',
+  '1SA',
+  '2SA',
+  '1KI',
+  '2KI',
+  '1CH',
+  '2CH',
+  'EZR',
+  'NEH',
+  'EST',
+  'JOB',
+  'PSA',
+  'PRO',
+  'ECC',
+  'SNG',
+  'ISA',
+  'JER',
+  'LAM',
+  'EZK',
+  'DAN',
+  'HOS',
+  'JOL',
+  'AMO',
+  'OBA',
+  'JON',
+  'MIC',
+  'NAM',
+  'HAB',
+  'ZEP',
+  'HAG',
+  'ZEC',
+  'MAL',
 ])
 
 function getTestament(bookId: string): string {
@@ -471,10 +512,7 @@ export function useBible() {
    * Get audio Bibles for a language from BOTH DBP and DBL, merged.
    */
   async function getBibles(languageCode: string): Promise<BibleEdition[]> {
-    const [dbpResult, dblResult] = await Promise.allSettled([
-      getDbpBibles(languageCode),
-      getDblBibles(languageCode),
-    ])
+    const [dbpResult, dblResult] = await Promise.allSettled([getDbpBibles(languageCode), getDblBibles(languageCode)])
     return [
       ...(dbpResult.status === 'fulfilled' ? dbpResult.value : []),
       ...(dblResult.status === 'fulfilled' ? dblResult.value : []),
@@ -494,7 +532,11 @@ export function useBible() {
   /**
    * Get audio URL for a chapter, auto-detecting the API source.
    */
-  async function getAudioChapter(filesetId: string, bookId: string, chapter: number): Promise<BibleAudioChapter | null> {
+  async function getAudioChapter(
+    filesetId: string,
+    bookId: string,
+    chapter: number,
+  ): Promise<BibleAudioChapter | null> {
     try {
       if (detectApiType(filesetId) === 'dbl') {
         return await getDblAudioChapter(filesetId, bookId, chapter)

@@ -81,10 +81,9 @@ export function useJesusFilm() {
    * Get streaming URLs for a specific video in a specific language.
    */
   async function getStreamingUrls(mediaComponentId: string, languageId: number): Promise<JFStreamingUrls> {
-    const data = await fetchArclight(
-      `media-components/${mediaComponentId}/languages/${languageId}`,
-      { platform: 'android' },
-    )
+    const data = await fetchArclight(`media-components/${mediaComponentId}/languages/${languageId}`, {
+      platform: 'android',
+    })
 
     const hls = data?.streamingUrls?.hls?.[0]?.url || null
     const mp4 = (data?.streamingUrls?.http || []).map((h: any) => ({

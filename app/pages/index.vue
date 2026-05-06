@@ -57,18 +57,9 @@
 
     <!-- Search Results -->
     <div v-if="filteredResults.length > 0" class="px-4 pt-4">
-      <v-virtual-scroll
-        :items="filteredResults"
-        :item-height="80"
-        :height="virtualScrollHeight"
-      >
+      <v-virtual-scroll :items="filteredResults" :item-height="80" :height="virtualScrollHeight">
         <template #default="{ item: result }">
-          <v-card
-            :key="result.id + result.dataType"
-            class="mb-2"
-            rounded="lg"
-            @click="navigateTo(result.openUrl)"
-          >
+          <v-card :key="result.id + result.dataType" class="mb-2" rounded="lg" @click="navigateTo(result.openUrl)">
             <div class="d-flex align-center pa-3">
               <v-avatar size="40" rounded class="mr-3 flex-shrink-0">
                 <v-icon v-if="result.dataType === 'language'">mdi-translate</v-icon>
@@ -77,7 +68,9 @@
               </v-avatar>
               <div class="flex-grow-1 overflow-hidden">
                 <div class="text-body-2 font-weight-medium text-truncate">{{ result.title }}</div>
-                <div v-if="result.subtitle" class="text-caption text-medium-emphasis text-truncate">{{ result.subtitle }}</div>
+                <div v-if="result.subtitle" class="text-caption text-medium-emphasis text-truncate">
+                  {{ result.subtitle }}
+                </div>
               </div>
               <v-btn
                 v-if="result.dataType === 'language' && result.sample"
@@ -217,7 +210,7 @@ const resultCounts = computed(() => {
 
 const filteredResults = computed(() => {
   if (activeFilter.value === 'all') return allResults.value
-  return allResults.value.filter(r => r.dataType === activeFilter.value)
+  return allResults.value.filter((r) => r.dataType === activeFilter.value)
 })
 
 async function queryWorker(datasourceName: string, where: Record<string, any> = {}, term?: string) {
@@ -237,7 +230,14 @@ async function queryWorker(datasourceName: string, where: Record<string, any> = 
   }
 
   const result = await fn.searchIndex(datasourceName, searchParams)
-  console.log(`[search] ${datasourceName}: term="${term}" params=`, JSON.stringify(searchParams), 'count:', result?.count, 'hits:', result?.hits?.length)
+  console.log(
+    `[search] ${datasourceName}: term="${term}" params=`,
+    JSON.stringify(searchParams),
+    'count:',
+    result?.count,
+    'hits:',
+    result?.hits?.length,
+  )
   if (!result?.hits) return []
 
   return result.hits.map((hit: any) => ({

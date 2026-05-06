@@ -1,7 +1,6 @@
 appId: net.globalrecordings.fivefish.dev
 name: Jesus Film navigation and video page
 ---
-
 # Launch the app and wait for search indexes to load
 - stopApp
 - clearState
@@ -10,13 +9,13 @@ name: Jesus Film navigation and video page
     timeout: 15000
 
 # Ensure we start on home page
-- tapOn: "Discover"
+- tapOn: 'Discover'
 - waitForAnimationToEnd:
     timeout: 3000
 
 # Search for Swahili to find a language with Jesus Film content
-- tapOn: "Search"
-- inputText: "Swahili"
+- tapOn: 'Search'
+- inputText: 'Swahili'
 - hideKeyboard
 - waitForAnimationToEnd:
     timeout: 5000
@@ -25,7 +24,7 @@ name: Jesus Film navigation and video page
 
 # Tap on first Swahili result to go to language page
 - tapOn:
-    point: "50%,30%"
+    point: '50%,30%'
 - waitForAnimationToEnd:
     timeout: 15000
 
@@ -46,14 +45,14 @@ name: Jesus Film navigation and video page
 
 # Keep scrolling until Jesus Film section is visible
 - scrollUntilVisible:
-    element: "Jesus Film"
+    element: 'Jesus Film'
     direction: DOWN
     timeout: 15000
 
 - takeScreenshot: screenshots/73b-jesusfilm-section
 
 # Tap on a Jesus Film video entry
-- tapOn: "Jesus Film"
+- tapOn: 'Jesus Film'
 - scroll
 - waitForAnimationToEnd:
     timeout: 3000
@@ -62,7 +61,7 @@ name: Jesus Film navigation and video page
 
 # Tap the first video entry below the Jesus Film heading
 - tapOn:
-    point: "50%,45%"
+    point: '50%,45%'
 - waitForAnimationToEnd:
     timeout: 10000
 
@@ -76,22 +75,22 @@ name: Jesus Film navigation and video page
 - takeScreenshot: screenshots/75-jesusfilm-quality-selector
 
 # Verify subtitle picker is visible
-- assertVisible: "Subtitles"
+- assertVisible: 'Subtitles'
 
 # Open subtitle menu and select a language
-- tapOn: "OFF"
+- tapOn: 'OFF'
 - waitForAnimationToEnd:
     timeout: 3000
 
 - takeScreenshot: screenshots/76-jesusfilm-subtitle-menu
 
 # Tap a subtitle language near the top of the sorted list
-- tapOn: "Bulgarian"
+- tapOn: 'Bulgarian'
 - waitForAnimationToEnd:
     timeout: 2000
 
 # Verify the button label changed from "Off" to the selected language
-- assertVisible: "Subtitles"
-- assertVisible: "Bulgarian"
+- assertVisible: 'Subtitles'
+- assertVisible: 'Bulgarian'
 
 - takeScreenshot: screenshots/77-jesusfilm-subtitle-enabled

@@ -15,7 +15,9 @@ export default defineNuxtPlugin(async () => {
     if (Preferences) {
       await Preferences.set({ key: '5fish_last_route', value: route })
     } else {
-      try { localStorage.setItem('5fish_last_route', route) } catch {}
+      try {
+        localStorage.setItem('5fish_last_route', route)
+      } catch {}
     }
   }
 
@@ -24,7 +26,11 @@ export default defineNuxtPlugin(async () => {
       const result = await Preferences.get({ key: '5fish_last_route' })
       return result.value || null
     }
-    try { return localStorage.getItem('5fish_last_route') } catch { return null }
+    try {
+      return localStorage.getItem('5fish_last_route')
+    } catch {
+      return null
+    }
   }
 
   function handleUrl(url: string) {
@@ -138,13 +144,17 @@ export default defineNuxtPlugin(async () => {
     const savedRoute = await loadRoute()
     if (savedRoute && savedRoute !== '/') {
       let restored = false
-      addRouteMiddleware('restore-route', (to) => {
-        if (restored) return
-        restored = true
-        if (to.fullPath === '/' || to.fullPath === '/index.html') {
-          return navigateTo(savedRoute, { replace: true })
-        }
-      }, { global: true })
+      addRouteMiddleware(
+        'restore-route',
+        (to) => {
+          if (restored) return
+          restored = true
+          if (to.fullPath === '/' || to.fullPath === '/index.html') {
+            return navigateTo(savedRoute, { replace: true })
+          }
+        },
+        { global: true },
+      )
     }
   } catch {
     // Capacitor App plugin not available (web)
