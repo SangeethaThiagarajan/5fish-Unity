@@ -44,7 +44,7 @@ test.describe('track script viewer', () => {
     const body = page.locator('.script-text')
     await expect(body).toBeVisible({ timeout: 30000 })
     // Some script body must appear within 30s
-    await expect(body).toContainText(/[A-Za-z]/, { timeout: 30000 })
+    await expect(body).toContainText(/[A-Z]/i, { timeout: 30000 })
     // The "no script text available" empty-state must NOT be shown
     await expect(page.getByText('No script text available')).toHaveCount(0)
   })

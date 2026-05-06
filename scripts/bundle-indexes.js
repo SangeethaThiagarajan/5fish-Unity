@@ -7,10 +7,10 @@
  * Requires: gcloud auth application-default login
  */
 import { Storage } from '@google-cloud/storage'
-import { writeFileSync, mkdirSync, existsSync } from 'fs'
-import { gunzipSync } from 'zlib'
-import { join, dirname } from 'path'
-import { fileURLToPath } from 'url'
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { gunzipSync } from 'node:zlib'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const outputDir = join(__dirname, '..', 'public', 'indexes')

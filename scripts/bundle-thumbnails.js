@@ -7,10 +7,10 @@
  * Usage: node scripts/bundle-thumbnails.js
  * Requires: gcloud auth application-default login (for GQL API key)
  */
-import { writeFileSync, mkdirSync, existsSync } from 'fs'
-import { join, dirname, extname } from 'path'
-import { fileURLToPath } from 'url'
-import { createHash } from 'crypto'
+import { writeFileSync, mkdirSync, existsSync } from 'node:fs'
+import { join, dirname, extname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const outputDir = join(__dirname, '..', 'public', 'thumbs')

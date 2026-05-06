@@ -15,13 +15,13 @@
         <div class="text-body-2 font-weight-medium text-truncate">{{ currentTrack.name }}</div>
         <div class="text-caption text-medium-emphasis text-truncate">{{ currentProgram.name }}</div>
       </div>
-      <v-btn icon variant="text" size="small" @click.stop="playPrevious" :disabled="!hasPrevious">
+      <v-btn icon variant="text" size="small" :disabled="!hasPrevious" @click.stop="playPrevious">
         <v-icon size="20">mdi-skip-previous</v-icon>
       </v-btn>
       <v-btn icon variant="text" size="small" @click.stop="togglePlayPause">
         <v-icon size="24">{{ isPlaying ? 'mdi-pause' : 'mdi-play' }}</v-icon>
       </v-btn>
-      <v-btn icon variant="text" size="small" @click.stop="playNext" :disabled="!hasNext">
+      <v-btn icon variant="text" size="small" :disabled="!hasNext" @click.stop="playNext">
         <v-icon size="20">mdi-skip-next</v-icon>
       </v-btn>
       <v-btn icon variant="text" size="x-small" @click.stop="stopPlayback">

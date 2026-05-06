@@ -1,6 +1,6 @@
 <template>
   <div class="mx-auto pa-4" style="max-width: 600px">
-    <v-btn variant="text" prepend-icon="mdi-arrow-left" @click="$router.back()" class="mb-4">
+    <v-btn variant="text" prepend-icon="mdi-arrow-left" class="mb-4" @click="$router.back()">
       {{ $t('back') }}
     </v-btn>
 
