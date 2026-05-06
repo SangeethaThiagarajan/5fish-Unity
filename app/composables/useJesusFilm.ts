@@ -1,5 +1,7 @@
-const ARCLIGHT_API = 'https://api.arclight.org/v2'
-const ARCLIGHT_KEY = '55f6e09eadeaf1.19492573'
+// Calls go through the Nitro proxy at server/api/arclight/[...path].get.ts
+// to avoid browser CORS — Arclight's preflight does not include
+// Access-Control-Allow-Origin, which blocks direct fetches.
+const ARCLIGHT_API = '/api/arclight'
 
 interface JFVideo {
   mediaComponentId: string
@@ -26,12 +28,9 @@ interface JFStreamingUrls {
 }
 
 async function fetchArclight(path: string, params: Record<string, string> = {}) {
-  const query = new URLSearchParams({
-    apiKey: ARCLIGHT_KEY,
-    metadataLanguageTags: 'en',
-    ...params,
-  })
-  const url = `${ARCLIGHT_API}/${path}?${query}`
+  const query = new URLSearchParams(params)
+  const qs = query.toString()
+  const url = `${ARCLIGHT_API}/${path}${qs ? `?${qs}` : ''}`
   const res = await fetch(url)
   if (!res.ok) throw new Error(`Arclight API error: ${res.status}`)
   return res.json()
