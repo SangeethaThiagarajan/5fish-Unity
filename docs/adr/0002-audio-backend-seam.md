@@ -1,0 +1,18 @@
+# Audio playback split into PlaybackController + AudioBackend seam
+
+`useNowPlaying` is split into a `PlaybackController` (owns queue, current track, position-persistence policy, URL resolution) and an `AudioBackend` interface with platform-specific implementations: `WebAudioBackend` (HTMLAudioElement + MediaSession API) and `CapgoAudioBackend` (`@capgo/native-audio`). The composable becomes a thin Vue wrapper over the controller. Position persistence routes through `$storage` per [ADR-0001](./0001-storage-via-gap-storage.md) — one record per program, `persist: true`. All lives under `app/composables/audio/`.
+
+## Considered options
+
+- **Keep the bundled composable.** Rejected: stateful closures (`_resolveAudioUrl`, `_getLocalUri`) leaked into the original `useNowPlaying.ts` to make `playNext`/`playPrevious` work, because state lived in three places (Vue refs, plugin state, closure variables) and any reorder of calls drifted them. Three planned player views (mini, expanded, full-screen — wiki Phase 3.3) need a single source of state.
+- **Put the seam in GAP.** Deferred (not rejected outright): Rekordo is planned to play audio too, but its requirements are likely to differ from 5fish's (Rekordo may be web-only, in which case it never needs the Capacitor adapter), and they aren't yet specified. Designing a GAP-shared interface against unspecified needs risks getting it wrong; promoting the seam to GAP later — once Rekordo's audio scope crystallises — is mechanical because the seam already exists. If/when promoted, the pattern mirrors [ADR-0001](./0001-storage-via-gap-storage.md): interface and `WebAudioBackend` move to GAP; `CapgoAudioBackend` (and the future custom Phase 2.1 plugin) stay in 5fish.
+- **Design the `AudioBackend` interface to be Vue-free now (subscribe/snapshot in place of `Ref<T>`) for a future relocation to a non-Nuxt package.** Deferred: the directory structure for non-Vue code is being reconsidered (see Features.md Phase 1.1). The seam itself is in place, so a later relocation is mechanical — `Ref<T>` → `subscribe(cb)` is ~30 lines across the audio folder.
+
+## Consequences
+
+- Two real adapters at one seam — meets the "two adapters = real seam" criterion (one would be hypothetical).
+- The wiki Phase 2.1 custom Capacitor plugin (replacing `@capgo/native-audio` for production-quality interruption, route-change, and lock-screen control) slots in as a third adapter at the same seam — no caller changes when it lands.
+- The three player views (mini, expanded, full-screen, per wiki Phase 3.3) consume one controller state; "lossless transitions" between views becomes structural rather than coordinated by hand.
+- `AudioUrlResolver` consumes `useTrackDownload.getLocalUri` today; switches to consuming `DownloadSession` if and when the download-session deepening (candidate #3 in this architecture pass) lands. The audio module doesn't need to change either way — only the resolver's dependency does.
+- Adapters translate domain terms to platform terms at the boundary (`PlayableTrack.language` → MediaSession `artist`, `program` → `album`, `picture` → `artwork`). The mapping lives only in the adapter; controllers and the composable speak the domain vocabulary throughout (see [`docs/agents/domain.md`](../agents/domain.md)).
+- Revisit when Rekordo's audio requirements crystallise. If they overlap meaningfully with 5fish's (queue, position persistence, lock-screen control), promote the seam to GAP per the pattern in "Considered options" above. If Rekordo's needs are narrow (e.g. simple web-only stream playback with no queue), Rekordo may build its own audio module without sharing this seam.

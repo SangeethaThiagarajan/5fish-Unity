@@ -20,3 +20,7 @@ ADRs live in [`docs/adr/`](./docs/adr/) (created lazily as decisions get recorde
 ## Vocabulary
 
 When naming domain concepts in issues, refactor proposals, hypotheses, or tests, use the terms as defined in the wiki Spec. If a concept isn't there yet, that's a signal — either reconsider the framing, or note it for the next pass through `/grill-with-docs`.
+
+### Spelling: program, not programme
+
+The codebase, UI, and these agent docs use **American "program"** consistently. The wiki Spec.md still uses British "programme" in places — that's pending an update; do not propagate it into new code or docs. When in doubt, follow the codebase, not the wiki.

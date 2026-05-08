@@ -33,13 +33,25 @@ If `docs/adr/` is empty or missing, **proceed silently**. Don't flag its absence
 
 When your output names a domain concept (issue title, refactor proposal, hypothesis, test name), use the term as defined in `../5fish.wiki/Spec.md`. Examples of vocabulary the wiki uses deliberately:
 
-- **Programme** (not "program" — note the British spelling), **track**, **illustration**, **slide**
+- **Program** (American spelling — used consistently in code, UI, and docs; note that the wiki Spec.md still uses British "programme" pending an update), **track**, **illustration**, **slide**
 - **Language**, **dialect**, **region**, **country**
 - **Field evangelist** (primary user), **end listener** (secondary user)
 - **Core / Standard / Future** (priority tiers, not generic terms)
 - **GAP** (the GRN Application Platform Nuxt layer)
 
 Don't drift to synonyms the glossary avoids. If the concept you need isn't in the wiki yet, that's a signal — either you're inventing language the project doesn't use (reconsider) or there's a real gap (note it for `/grill-with-docs`).
+
+### Platform terms map to domain terms at the seam
+
+When a platform API (MediaSession, lock-screen notifications, native audio plugins, etc.) uses generic music-industry vocabulary, internal code uses the 5fish domain term and the adapter translates at the boundary. Established mappings:
+
+| Platform term (e.g. MediaSession) | 5fish domain term |
+| --- | --- |
+| `artist` | `language` |
+| `album` | `program` |
+| `artwork` | `picture` |
+
+The pattern: types, function parameters, state shapes, and tests all use the domain term. Only the adapter that talks to the platform knows about the platform term, and the mapping happens in one place — the adapter. New seams (sharing, search, push-notification metadata, etc.) should follow the same discipline.
 
 ## Reference syntax used in the wiki
 

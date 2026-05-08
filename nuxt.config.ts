@@ -18,6 +18,9 @@ export default defineNuxtConfig({
     includeWorkspace: true,
   },
   extends: './gap',
+  devServer: {
+    port: 3030,
+  },
   modules: ['@nuxt/devtools', '@nuxt/icon', '@nuxtjs/apollo', '@vueuse/nuxt', '@nuxtjs/i18n', '@vite-pwa/nuxt'],
   app: {
     head: {
